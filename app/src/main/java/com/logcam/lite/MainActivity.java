@@ -2,6 +2,7 @@ package com.logcam.lite;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -38,6 +39,7 @@ import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.ImageView;
 import android.widget.SeekBar;
 import android.widget.TextView;
@@ -76,6 +78,9 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
     private TextView chipFps;
     private TextView chipStab;
     private TextView chipLog;
+    private TextView chipFilter;
+    private View filterStrip;
+    private LinearLayout filterList;
     private TextView chipZoom;
     private TextView chipEv;
     private TextView txtTemp;
@@ -121,6 +126,10 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
     private int pendingPhotos;
     private boolean idlePaused;
     private boolean errorShown;
+    private boolean filtersDisabled;
+    private String filterId;
+    private LutStore lutStore;
+    private static final int REQ_IMPORT = 9;
     private boolean askedPerms;
     private boolean permDeniedForever;
     private boolean scaling;
@@ -151,7 +160,10 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         loadPrefs();
         handleIntent(getIntent());
 
-        engine = new CameraEngine(this, this);
+        lutStore = new LutStore(this);
+        if (filterId != null && !lutStore.exists(filterId)) filterId = null;
+        engine = new CameraEngine(this, lutStore, this);
+        warmUpFilter();
         preview.getHolder().addCallback(this);
         setupControls();
         setupGestures();
@@ -273,6 +285,9 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         chipRes = (TextView) findViewById(R.id.chip_res);
         chipFps = (TextView) findViewById(R.id.chip_fps);
         chipStab = (TextView) findViewById(R.id.chip_stab);
+        chipFilter = (TextView) findViewById(R.id.chip_filter);
+        filterStrip = findViewById(R.id.filter_strip);
+        filterList = (LinearLayout) findViewById(R.id.filter_list);
         chipLog = (TextView) findViewById(R.id.chip_log);
         chipZoom = (TextView) findViewById(R.id.chip_zoom);
         chipEv = (TextView) findViewById(R.id.chip_ev);
@@ -354,6 +369,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
             savePrefs();
         });
         chipLog.setOnClickListener(v -> toggleLog());
+        chipFilter.setOnClickListener(v -> toggleFilterStrip());
         chipZoom.setOnClickListener(v -> cycleZoom());
         chipEv.setOnClickListener(v -> toggleEvPanel());
         chipRes.setOnClickListener(v -> cycleResolution());
@@ -463,7 +479,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
             if (pendingPhotos >= 2) return;
             pendingPhotos++;
             ui.removeCallbacks(photoTimeout);
-            ui.postDelayed(photoTimeout, 6000);
+            ui.postDelayed(photoTimeout, 15000);
             engine.takePhoto(deviceOrientation);
             shutter.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
         } else if (recording) {
@@ -560,6 +576,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
             hideEvPanel();
             return;
         }
+        filterStrip.setVisibility(View.GONE);
         evBar.setMax(cur.evMax - cur.evMin);
         evBar.setProgress(ev - cur.evMin);
         evPanel.setVisibility(View.VISIBLE);
@@ -599,7 +616,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
 
     private void cycleFps() {
         if (cur == null || recording || recPending || videoSize == null) return;
-        List<Integer> opts = cur.fpsOptions(videoSize, previewSizeFor(CameraEngine.MODE_VIDEO));
+        List<Integer> opts = fpsOptions();
         if (opts.size() < 2) {
             updateVideoChips();
             return;
@@ -640,13 +657,17 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         if (errorShown) hideMessage();
         Size p = previewSizeFor(mode);
         boolean swap = ((cur.sensorOrientation + displayDegrees()) % 180) != 0;
-        previewFrame.setAspect(swap ? p.getHeight() : p.getWidth(), swap ? p.getWidth() : p.getHeight());
-        if (!p.equals(fixedSize)) {
-            fixedSize = p;
-            preview.getHolder().setFixedSize(p.getWidth(), p.getHeight());
+        Size view = swap ? new Size(p.getHeight(), p.getWidth()) : p;
+        previewFrame.setAspect(view.getWidth(), view.getHeight());
+        // Tanpa filter: kamera menulis langsung ke surface (diputar sistem) -> ukuran = stream kamera.
+        // Dengan filter: GPU menggambar gambar yang sudah tegak -> ukuran = orientasi layar.
+        Size want = useGl() ? view : p;
+        if (!want.equals(fixedSize)) {
+            fixedSize = want;
+            preview.getHolder().setFixedSize(want.getWidth(), want.getHeight());
         }
         if (!surfaceOk) return; // tunggu surfaceChanged
-        if (surfW != p.getWidth() || surfH != p.getHeight()) {
+        if (surfW != want.getWidth() || surfH != want.getHeight()) {
             // Ukuran surface belum berubah; tunggu surfaceChanged (dengan batas waktu cadangan).
             ui.removeCallbacks(forceStart);
             ui.postDelayed(forceStart, 800);
@@ -656,12 +677,20 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
     }
 
     private final Runnable forceStart = () -> {
-        if (resumed && surfaceOk && !idlePaused && fixedSize != null && cur != null) startEngine(fixedSize);
+        if (resumed && surfaceOk && !idlePaused && fixedSize != null && cur != null) startEngine(previewSizeFor(mode));
     };
+
+    private boolean useGl() {
+        return filterId != null && !filtersDisabled;
+    }
+
+    private String engineKey(Size p) {
+        return cur.id + "|" + mode + "|" + p + "|" + videoSize + "|" + eis + "|" + useGl();
+    }
 
     private void startEngine(Size p) {
         ui.removeCallbacks(forceStart);
-        String key = cur.id + "|" + mode + "|" + p + "|" + videoSize + "|" + eis;
+        String key = engineKey(p);
         if (key.equals(startedKey)) return;
         startedKey = key;
         ready = false;
@@ -679,6 +708,8 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         c.zoom = zoom;
         c.videoSize = videoSize;
         c.fps = fps;
+        c.filter = useGl() ? filterId : null;
+        c.displayDeg = displayDegrees();
         return c;
     }
 
@@ -738,8 +769,20 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
     }
 
     private void validateFps() {
-        List<Integer> opts = cur.fpsOptions(videoSize, previewSizeFor(CameraEngine.MODE_VIDEO));
+        List<Integer> opts = fpsOptions();
         if (!opts.contains(fps)) fps = opts.contains(30) ? 30 : opts.get(0);
+    }
+
+    /** Pilihan FPS; dengan filter di atas 1080p dibatasi 30 fps supaya GPU tidak panas. */
+    private List<Integer> fpsOptions() {
+        List<Integer> opts = new ArrayList<>(cur.fpsOptions(videoSize, previewSizeFor(CameraEngine.MODE_VIDEO)));
+        if (useGl() && videoSize != null && videoSize.getWidth() > 1920) {
+            for (int i = opts.size() - 1; i >= 0; i--) {
+                if (opts.get(i) > 30) opts.remove(i);
+            }
+            if (opts.isEmpty()) opts.add(30);
+        }
+        return opts;
     }
 
     // =========================================================================== callback engine
@@ -793,6 +836,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
     public void onPhotoSaved(MediaSaver.Saved saved) {
         pendingPhotos = Math.max(0, pendingPhotos - 1);
         setLast(saved);
+        if (saved.filterFailed) toast(R.string.t_filter_photo_failed);
     }
 
     @Override
@@ -830,7 +874,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         validateFps();
         savePrefs();
         if (fixedSize != null && cur != null) {
-            startedKey = cur.id + "|" + mode + "|" + fixedSize + "|" + videoSize + "|" + eis;
+            startedKey = engineKey(previewSizeFor(mode));
         }
         updateVideoChips();
     }
@@ -846,6 +890,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         updateTorchUi();
         updateGridUi();
         updateLogUi();
+        updateFilterUi();
         updateZoomUi();
         updateEvUi();
         updateVideoChips();
@@ -923,8 +968,11 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         chipStab.setAlpha(a);
         if (busy) {
             chipLog.setAlpha(0.6f);
+            chipFilter.setAlpha(0.6f);
+            filterStrip.setVisibility(View.GONE);
         } else {
             updateLogUi();
+            chipFilter.setAlpha(filtersDisabled ? 0.4f : 1f);
         }
         txtRec.setVisibility(recording ? View.VISIBLE : View.GONE);
     }
@@ -991,9 +1039,165 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
     }
 
     private void toast(int res) {
+        toastText(getString(res));
+    }
+
+    private void toastText(String text) {
         if (toast != null) toast.cancel();
-        toast = Toast.makeText(this, res, Toast.LENGTH_SHORT);
+        toast = Toast.makeText(this, text, Toast.LENGTH_SHORT);
         toast.show();
+    }
+
+    // =========================================================================== filter LUT
+
+    private void updateFilterUi() {
+        boolean on = useGl();
+        String name = on ? lutStore.nameOf(filterId) : null;
+        chipFilter.setText(name != null ? name : getString(R.string.filter));
+        chipFilter.setBackgroundResource(on ? R.drawable.bg_chip_on : R.drawable.bg_chip);
+        chipFilter.setTextColor(on ? 0xFF000000 : 0xFFFFFFFF);
+        chipFilter.setAlpha(filtersDisabled ? 0.4f : 1f);
+        if (filterStrip.getVisibility() == View.VISIBLE) buildFilterStrip();
+    }
+
+    private void toggleFilterStrip() {
+        if (filtersDisabled) {
+            toast(R.string.t_filter_unsupported);
+            return;
+        }
+        if (filterStrip.getVisibility() == View.VISIBLE) {
+            filterStrip.setVisibility(View.GONE);
+            return;
+        }
+        hideEvPanel();
+        buildFilterStrip();
+        filterStrip.setVisibility(View.VISIBLE);
+    }
+
+    private void buildFilterStrip() {
+        filterList.removeAllViews();
+        addFilterChip(null, getString(R.string.filter_none), false);
+        for (LutStore.Item it : lutStore.items()) addFilterChip(it.id, it.name, it.imported);
+        TextView add = makeChip(getString(R.string.filter_import), false);
+        add.setOnClickListener(v -> pickCubeFile());
+        filterList.addView(add);
+    }
+
+    private void addFilterChip(final String id, final String name, boolean imported) {
+        boolean selected = id == null ? filterId == null : id.equals(filterId);
+        TextView chip = makeChip(name, selected);
+        chip.setOnClickListener(v -> selectFilter(id));
+        if (imported) {
+            chip.setOnLongClickListener(v -> {
+                confirmDelete(id, name);
+                return true;
+            });
+        }
+        filterList.addView(chip);
+    }
+
+    private TextView makeChip(String text, boolean selected) {
+        TextView t = new TextView(this, null, 0, R.style.Chip);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, dp(34));
+        lp.rightMargin = dp(8);
+        t.setLayoutParams(lp);
+        t.setText(text);
+        t.setBackgroundResource(selected ? R.drawable.bg_chip_on : R.drawable.bg_chip);
+        t.setTextColor(selected ? 0xFF000000 : 0xFFFFFFFF);
+        return t;
+    }
+
+    private void selectFilter(String id) {
+        if (recording || recPending) {
+            toast(R.string.t_stop_first);
+            return;
+        }
+        if (pendingPhotos > 0) return;
+        boolean wasGl = useGl();
+        filterId = id;
+        savePrefs();
+        validateFps();
+        updateFilterUi();
+        updateVideoChips();
+        if (wasGl != useGl()) {
+            restartCamera(); // pindah jalur: langsung <-> GPU
+        } else {
+            pushUpdate();    // ganti LUT saja, instan
+        }
+        if (id != null) warmUpFilter();
+    }
+
+    /** Hitung LUT di latar supaya saat dipakai tidak ada jeda. */
+    private void warmUpFilter() {
+        final String id = filterId;
+        if (id == null) return;
+        new Thread(() -> {
+            lutStore.get(id, true);
+            lutStore.get(id, false);
+        }, "LogCamLut").start();
+    }
+
+    private void pickCubeFile() {
+        try {
+            Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            i.addCategory(Intent.CATEGORY_OPENABLE);
+            i.setType("*/*");
+            startActivityForResult(i, REQ_IMPORT);
+        } catch (ActivityNotFoundException e) {
+            toast(R.string.t_no_picker);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQ_IMPORT || resultCode != RESULT_OK || data == null || data.getData() == null) return;
+        final Uri uri = data.getData();
+        new Thread(() -> {
+            String err = null;
+            LutStore.Item item = null;
+            try {
+                item = lutStore.importCube(MainActivity.this, uri);
+            } catch (IOException | RuntimeException e) {
+                err = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
+            }
+            final LutStore.Item fi = item;
+            final String fe = err;
+            ui.post(() -> {
+                if (fi == null) {
+                    toastText(getString(R.string.t_import_failed, fe));
+                    return;
+                }
+                toastText(getString(R.string.t_import_ok, fi.name));
+                filterStrip.setVisibility(View.VISIBLE);
+                selectFilter(fi.id);
+            });
+        }, "LogCamImport").start();
+    }
+
+    private void confirmDelete(final String id, String name) {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.dlg_delete_title)
+                .setMessage(getString(R.string.dlg_delete_msg, name))
+                .setNegativeButton(R.string.dlg_cancel, null)
+                .setPositiveButton(R.string.dlg_delete_yes, (d, w) -> {
+                    if (id.equals(filterId)) selectFilter(null);
+                    lutStore.delete(id);
+                    buildFilterStrip();
+                })
+                .show();
+    }
+
+    @Override
+    public void onFilterUnavailable() {
+        filtersDisabled = true;
+        filterId = null;
+        savePrefs();
+        filterStrip.setVisibility(View.GONE);
+        updateFilterUi();
+        toast(R.string.t_filter_unsupported);
+        restartCamera();
     }
 
     // =========================================================================== galeri
@@ -1251,6 +1455,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         grid = sp.getBoolean("grid", false);
         eis = sp.getBoolean("eis", false);
         fps = sp.getInt("fps", 30);
+        filterId = sp.getString("filter", null);
         String vs = sp.getString("video_size", null);
         if (vs != null) {
             try {
@@ -1269,6 +1474,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
                 .putBoolean("grid", grid)
                 .putBoolean("eis", eis)
                 .putInt("fps", fps)
+                .putString("filter", filterId)
                 .putString("video_size", videoSize != null ? videoSize.toString() : null)
                 .apply();
     }

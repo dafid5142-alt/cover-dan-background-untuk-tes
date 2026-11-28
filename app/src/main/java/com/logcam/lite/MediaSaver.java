@@ -36,6 +36,7 @@ final class MediaSaver {
         final Uri uri;
         final String mime;
         final Bitmap thumb;
+        boolean filterFailed;
 
         Saved(Uri uri, String mime, Bitmap thumb) {
             this.uri = uri;
@@ -63,8 +64,18 @@ final class MediaSaver {
 
     // ------------------------------------------------------------------------------- foto
 
-    Saved savePhoto(byte[] jpeg, boolean log) throws IOException {
-        String name = fileName(log ? "LOG" : "IMG", ".jpg");
+    /** Simpan foto. lut != null -> filter diterapkan dulu (CPU, resolusi penuh). */
+    Saved savePhoto(byte[] jpeg, String prefix, int[] lut, float vignette) throws IOException {
+        boolean filterFailed = false;
+        if (lut != null) {
+            byte[] out = LutPhoto.process(jpeg, lut, vignette);
+            if (out != null) {
+                jpeg = out;
+            } else {
+                filterFailed = true; // memori tidak cukup: simpan versi tanpa filter daripada hilang
+            }
+        }
+        String name = fileName(prefix, ".jpg");
         Uri uri;
         if (Build.VERSION.SDK_INT >= 29) {
             ContentResolver cr = app.getContentResolver();
@@ -101,14 +112,16 @@ final class MediaSaver {
             }
             uri = scan(f, "image/jpeg");
         }
-        return new Saved(uri, "image/jpeg", Thumbs.fromJpeg(jpeg, 192));
+        Saved saved = new Saved(uri, "image/jpeg", Thumbs.fromJpeg(jpeg, 192));
+        saved.filterFailed = filterFailed;
+        return saved;
     }
 
     // ------------------------------------------------------------------------------- video
 
-    VideoTarget createVideo(boolean log) throws IOException {
+    VideoTarget createVideo(String prefix) throws IOException {
         VideoTarget t = new VideoTarget();
-        t.name = fileName(log ? "LOG" : "VID", ".mp4");
+        t.name = fileName(prefix, ".mp4");
         if (Build.VERSION.SDK_INT >= 29) {
             ContentResolver cr = app.getContentResolver();
             ContentValues v = new ContentValues();

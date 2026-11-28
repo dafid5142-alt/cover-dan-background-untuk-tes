@@ -2,6 +2,7 @@ package com.logcam.lite;
 
 import android.graphics.ImageFormat;
 import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraMetadata;
 import android.hardware.camera2.params.StreamConfigurationMap;
@@ -46,10 +47,13 @@ final class CamInfo {
 
     final boolean ois;
     final boolean eis;
+    final boolean edgeOff;
 
     final Size jpegSize;
     final Size safeJpegSize;
+    final Size filterJpegSize;
     final Size[] previewChoices;
+    final Size[] textureSizes;
     final List<Size> videoSizes;
     final Range<Integer>[] fpsRanges;
     final StreamConfigurationMap map;
@@ -126,6 +130,7 @@ final class CamInfo {
                 CameraMetadata.LENS_OPTICAL_STABILIZATION_MODE_ON);
         eis = contains(c.get(CameraCharacteristics.CONTROL_AVAILABLE_VIDEO_STABILIZATION_MODES),
                 CameraMetadata.CONTROL_VIDEO_STABILIZATION_MODE_ON);
+        edgeOff = contains(c.get(CameraCharacteristics.EDGE_AVAILABLE_EDGE_MODES), CameraMetadata.EDGE_MODE_OFF);
 
         map = c.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
         if (map == null) throw new IllegalStateException("no stream map");
@@ -136,10 +141,15 @@ final class CamInfo {
         jpegSize = j;
         Size safe = largest(jpeg, 4f / 3f, 3264);
         safeJpegSize = safe != null ? safe : jpegSize;
+        // Foto berfilter diproses CPU -> batasi ~16 MP supaya hemat memori dan cepat.
+        Size flt = largest(jpeg, 4f / 3f, 4640);
+        filterJpegSize = flt != null ? flt : safeJpegSize;
 
         Size[] prev = map.getOutputSizes(SurfaceHolder.class);
         previewChoices = (prev != null && prev.length > 0) ? prev
                 : new Size[]{new Size(1280, 720), new Size(640, 480)};
+        Size[] tex = map.getOutputSizes(SurfaceTexture.class);
+        textureSizes = (tex != null && tex.length > 0) ? tex : previewChoices;
 
         fpsRanges = c.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES);
         videoSizes = findVideoSizes();
@@ -295,7 +305,7 @@ final class CamInfo {
         return best;
     }
 
-    private static boolean has(Size[] arr, Size s) {
+    static boolean has(Size[] arr, Size s) {
         if (arr == null) return false;
         for (Size a : arr) {
             if (a.equals(s)) return true;

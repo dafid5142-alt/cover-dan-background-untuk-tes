@@ -3,42 +3,56 @@ package com.logcam.lite;
 import android.hardware.camera2.params.TonemapCurve;
 
 /**
- * Kurva LOG LogCam.
+ * Kurva LOG LogCam v2 - mengikuti rumus transfer L-Log yang dipublikasikan Leica.
  *
  * Diterapkan langsung di ISP kamera lewat Camera2 TONEMAP_CURVE, jadi tidak ada
- * pemrosesan tambahan di GPU/CPU: tidak menambah panas dan tidak menurunkan FPS.
+ * pemrosesan tambahan di GPU/CPU (tidak menambah panas, FPS tidak turun).
  *
- *   out = A * log2(x + B) + C        x = cahaya linear sensor (0..1)
+ *   s = x * GAIN                       x = cahaya linear sensor (0..1), s = linear adegan (abu-abu 18% = 0.18)
+ *   y = 8 * s + 0.09                   untuk s <= 0.006
+ *   y = 0.27 * log10(1.3 * s + 0.0115) + 0.6
  *
- *   x = 0     -> 0.08  (hitam diangkat)
- *   x = 0.09  -> 0.42  (abu-abu 18% setelah bias -1 EV)
- *   x = 1     -> 0.95  (batas sensor, sisa sedikit headroom)
+ *   hitam        -> 0.090
+ *   abu-abu 18%  -> 0.435
+ *   batas sensor -> 0.753   (~4 stop di atas abu-abu, ~0.08 per stop: datar seperti log kamera sinema)
  *
- * Saat LOG aktif, eksposur otomatis digeser -1 EV supaya highlight lebih aman
- * (+1 stop dibanding mode normal). LUT di folder LUT/ membalik kurva ini.
+ * Saat LOG aktif, eksposur otomatis digeser -1.5 EV supaya highlight lebih aman.
  */
 final class LogCurve {
 
-    static final double A = 0.171091418;
-    static final double B = 0.030356359;
-    static final double C = 0.942618536;
-
     /** Bias eksposur otomatis saat LOG aktif, dalam EV. */
-    static final float EV_BIAS = -1.0f;
+    static final float EV_BIAS = -1.5f;
+
+    /** Linear sensor -> linear adegan (membalik bias EV). */
+    static final double GAIN = Math.pow(2.0, -EV_BIAS);
+
+    private static final double CUT = 0.006;
+    private static final double CUT_Y = 8.0 * CUT + 0.09;
 
     /** Kerapatan titik kurva (lebih rapat di area gelap tempat kurva paling melengkung). */
-    private static final double SPACING_K = 5.25;
+    private static final double SPACING_K = 8.75;
 
     private LogCurve() {
     }
 
+    /** Linear adegan -> nilai LOG (0..1). */
+    static double encodeScene(double s) {
+        if (s < 0) s = 0;
+        double y = s <= CUT ? 8.0 * s + 0.09 : 0.27 * Math.log10(1.3 * s + 0.0115) + 0.6;
+        return Math.max(0.0, Math.min(1.0, y));
+    }
+
+    /** Nilai LOG -> linear adegan (abu-abu 18% = 0.18). */
+    static double decodeScene(double y) {
+        if (y <= CUT_Y) return (y - 0.09) / 8.0;
+        return (Math.pow(10.0, (y - 0.6) / 0.27) - 0.0115) / 1.3;
+    }
+
+    /** Linear sensor (0..1) -> nilai LOG. */
     static double encode(double x) {
         if (x < 0) x = 0;
         if (x > 1) x = 1;
-        double v = A * (Math.log(x + B) / Math.log(2.0)) + C;
-        if (v < 0) v = 0;
-        if (v > 1) v = 1;
-        return v;
+        return encodeScene(x * GAIN);
     }
 
     /** Membuat TonemapCurve dengan jumlah titik maksimal yang didukung kamera (maks 64). */

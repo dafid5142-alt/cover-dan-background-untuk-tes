@@ -141,6 +141,24 @@
                 android:textSize="18sp" />
         </LinearLayout>
 
+        <HorizontalScrollView
+            android:id="@+id/filter_strip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/filter_list"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingLeft="12dp"
+                android:paddingRight="4dp" />
+        </HorizontalScrollView>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -151,6 +169,12 @@
                 android:id="@+id/chip_log"
                 style="@style/ChipBig"
                 android:text="@string/log" />
+
+            <TextView
+                android:id="@+id/chip_filter"
+                style="@style/ChipBig"
+                android:maxWidth="120dp"
+                android:text="@string/filter" />
 
             <TextView
                 android:id="@+id/chip_zoom"

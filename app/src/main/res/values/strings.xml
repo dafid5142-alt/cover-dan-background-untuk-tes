@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LogCam</string>
+
+    <string name="mode_photo">FOTO</string>
+    <string name="mode_video">VIDEO</string>
+    <string name="log">LOG</string>
+    <string name="stab">STAB</string>
+
+    <string name="cd_torch">Lampu</string>
+    <string name="cd_grid">Garis bantu</string>
+    <string name="cd_switch">Ganti kamera</string>
+    <string name="cd_gallery">Buka galeri</string>
+    <string name="cd_shutter">Jepret atau rekam</string>
+
+    <string name="msg_need_permission">LogCam butuh izin kamera.\nKetuk di sini untuk memberi izin.</string>
+    <string name="msg_open_settings">Izin kamera ditolak.\nKetuk untuk membuka Pengaturan aplikasi, lalu izinkan Kamera.</string>
+    <string name="msg_no_camera">Kamera tidak ditemukan di perangkat ini.</string>
+    <string name="msg_camera_error">Kamera bermasalah (%1$s).\nKetuk untuk coba lagi.</string>
+    <string name="msg_idle">Kamera dijeda supaya HP tetap dingin.\nKetuk untuk lanjut.</string>
+
+    <string name="t_log_on">LOG aktif: warna sengaja datar, nanti diwarnai pakai LUT</string>
+    <string name="t_log_off">LOG mati: warna normal</string>
+    <string name="t_log_unsupported">Kamera ini tidak mendukung LOG hardware (tone curve). Mode normal tetap bisa dipakai.</string>
+    <string name="t_stop_first">Hentikan rekaman dulu</string>
+    <string name="t_no_audio">Tanpa izin mikrofon, video direkam tanpa suara</string>
+    <string name="t_hot">HP mulai panas. Coba turunkan resolusi atau FPS.</string>
+    <string name="t_too_hot">Rekaman dihentikan otomatis karena HP terlalu panas</string>
+    <string name="t_storage_low">Penyimpanan hampir penuh</string>
+    <string name="t_photo_failed">Gagal menyimpan foto</string>
+    <string name="t_video_failed">Gagal merekam video</string>
+    <string name="t_focus_auto">Fokus dan eksposur kembali otomatis</string>
+    <string name="t_no_gallery">Tidak ada aplikasi galeri</string>
+    <string name="t_stab_on">Stabilisasi elektronik aktif (sedikit lebih berat)</string>
+    <string name="t_stab_off">Stabilisasi elektronik mati</string>
+</resources>

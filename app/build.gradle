@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.logcam.lite'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.logcam.lite'
+        minSdk 21          // Android 5.0 ke atas (Camera2 API)
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // Keystore pribadi supaya APK hasil build mana pun (GitHub / Android Studio)
+    // punya tanda tangan sama -> bisa update tanpa uninstall.
+    signingConfigs {
+        logcam {
+            storeFile file('logcam.keystore')
+            storePassword 'logcam123'
+            keyAlias 'logcam'
+            keyPassword 'logcam123'
+        }
+    }
+
+    buildTypes {
+        release {
+            // Release = dioptimasi R8, tidak debuggable -> paling ringan & lancar.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.logcam
+        }
+        debug {
+            signingConfig signingConfigs.logcam
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    dependenciesInfo {
+        includeInApk false
+        includeInBundle false
+    }
+}

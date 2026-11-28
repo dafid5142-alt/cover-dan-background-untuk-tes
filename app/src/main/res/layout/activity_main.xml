@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <!-- Area preview: ukuran mengikuti rasio frame kamera (tanpa crop, apa yang terlihat = yang terekam) -->
+    <com.logcam.lite.AspectFrame
+        android:id="@+id/preview_frame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center">
+
+        <SurfaceView
+            android:id="@+id/preview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.logcam.lite.OverlayView
+            android:id="@+id/overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <View
+            android:id="@+id/shutter_flash"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="0"
+            android:background="@android:color/black" />
+    </com.logcam.lite.AspectFrame>
+
+    <!-- Bagian atas -->
+    <LinearLayout
+        android:id="@+id/top_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/top_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="6dp"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:paddingTop="8dp">
+
+            <ImageButton
+                android:id="@+id/btn_torch"
+                style="@style/IconButton"
+                android:contentDescription="@string/cd_torch"
+                android:src="@drawable/ic_torch_off" />
+
+            <ImageButton
+                android:id="@+id/btn_grid"
+                style="@style/IconButton"
+                android:contentDescription="@string/cd_grid"
+                android:src="@drawable/ic_grid" />
+
+            <TextView
+                android:id="@+id/chip_res"
+                style="@style/Chip"
+                android:text="1080p" />
+
+            <TextView
+                android:id="@+id/chip_fps"
+                style="@style/Chip"
+                android:text="30fps" />
+
+            <TextView
+                android:id="@+id/chip_stab"
+                style="@style/Chip"
+                android:text="@string/stab" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/txt_temp"
+                style="@style/InfoText"
+                android:text="--°C" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txt_rec"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_rec"
+            android:gravity="center"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:singleLine="true"
+            android:textColor="@android:color/white"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Bagian bawah -->
+    <LinearLayout
+        android:id="@+id/bottom_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:paddingBottom="10dp">
+
+        <LinearLayout
+            android:id="@+id/ev_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="24dp"
+            android:paddingRight="24dp"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/InfoText"
+                android:text="−" 
+                android:textSize="18sp" />
+
+            <SeekBar
+                android:id="@+id/ev_bar"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1" />
+
+            <TextView
+                style="@style/InfoText"
+                android:text="+"
+                android:textSize="18sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/chip_log"
+                style="@style/ChipBig"
+                android:text="@string/log" />
+
+            <TextView
+                android:id="@+id/chip_zoom"
+                style="@style/ChipBig"
+                android:text="1.0x" />
+
+            <TextView
+                android:id="@+id/chip_ev"
+                style="@style/ChipBig"
+                android:text="EV 0" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/mode_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/mode_photo"
+                style="@style/ModeText"
+                android:text="@string/mode_photo" />
+
+            <TextView
+                android:id="@+id/mode_video"
+                style="@style/ModeText"
+                android:text="@string/mode_video" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:layout_marginTop="4dp">
+
+            <ImageView
+                android:id="@+id/btn_gallery"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_gravity="center_vertical|left"
+                android:layout_marginLeft="36dp"
+                android:background="@drawable/bg_thumb"
+                android:contentDescription="@string/cd_gallery"
+                android:padding="2dp"
+                android:scaleType="centerCrop" />
+
+            <com.logcam.lite.ShutterButton
+                android:id="@+id/shutter"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/cd_shutter" />
+
+            <ImageButton
+                android:id="@+id/btn_switch"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_gravity="center_vertical|right"
+                android:layout_marginRight="36dp"
+                android:background="@drawable/bg_round"
+                android:contentDescription="@string/cd_switch"
+                android:padding="13dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_switch" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Pesan (izin, error, jeda) -->
+    <TextView
+        android:id="@+id/txt_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginLeft="32dp"
+        android:layout_marginRight="32dp"
+        android:background="@drawable/bg_msg"
+        android:gravity="center"
+        android:lineSpacingExtra="4dp"
+        android:padding="20dp"
+        android:textColor="@android:color/white"
+        android:textSize="15sp"
+        android:visibility="gone" />
+</FrameLayout>

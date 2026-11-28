@@ -22,7 +22,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Renderer GPU untuk filter LUT real-time (hanya aktif saat filter dipilih).
+ * Renderer GPU untuk LUT grading real-time (hanya aktif saat LUT dipilih).
  *
  *   kamera -> SurfaceTexture -> 1 shader (LUT 3D + vignette) -> preview (SurfaceView)
  *                                                            -> encoder video (saat merekam)
@@ -132,7 +132,7 @@ final class GlRenderer {
 
     // ===================================================================================== API (thread lain)
 
-    /** Siapkan EGL + shader + SurfaceTexture. false = GPU tidak mendukung -> filter dimatikan. */
+    /** Siapkan EGL + shader + SurfaceTexture. false = GPU tidak mendukung -> LUT dimatikan. */
     boolean start() {
         Boolean ok = sync(this::initGl, Boolean.FALSE);
         return ok != null && ok;

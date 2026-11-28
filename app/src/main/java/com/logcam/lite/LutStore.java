@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** Daftar filter: 5 look bawaan + LUT .cube yang diimpor pengguna. Aman dipakai dari beberapa thread. */
+/** Daftar LUT grading: look bawaan + LUT .cube yang diimpor pengguna. Aman dipakai dari beberapa thread. */
 final class LutStore {
 
     static final class Item {
@@ -92,6 +92,24 @@ final class LutStore {
         return lut;
     }
 
+    private String mixKey;
+    private int[] mixLut;
+
+    /**
+     * LUT dengan kekuatan pct (0..100): campuran antara gambar asli dan hasil LUT, sama seperti
+     * slider "intensity" di aplikasi edit. Hasil campuran terakhir disimpan supaya tidak dihitung ulang.
+     */
+    synchronized int[] get(String id, boolean logInput, int pct) {
+        int[] full = get(id, logInput);
+        if (full == null || pct >= 100) return full;
+        String key = id + (logInput ? "|log|" : "|709|") + Math.max(0, pct);
+        if (key.equals(mixKey)) return mixLut;
+        int[] m = LutMath.mix(full, Math.max(0, pct) / 100f);
+        mixKey = key;
+        mixLut = m;
+        return m;
+    }
+
     float vignette(String id) {
         Looks.Look l = id == null ? null : Looks.find(id);
         return l != null ? l.vignette : 0f;
@@ -135,6 +153,10 @@ final class LutStore {
     synchronized boolean delete(String id) {
         if (id == null || !id.startsWith(PREFIX)) return false;
         cache.remove(id);
+        if (mixKey != null && mixKey.startsWith(id + "|")) {
+            mixKey = null;
+            mixLut = null;
+        }
         return fileFor(id).delete();
     }
 

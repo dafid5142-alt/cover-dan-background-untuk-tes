@@ -36,7 +36,7 @@ final class MediaSaver {
         final Uri uri;
         final String mime;
         final Bitmap thumb;
-        boolean filterFailed;
+        boolean lutFailed;
 
         Saved(Uri uri, String mime, Bitmap thumb) {
             this.uri = uri;
@@ -64,15 +64,15 @@ final class MediaSaver {
 
     // ------------------------------------------------------------------------------- foto
 
-    /** Simpan foto. lut != null -> filter diterapkan dulu (CPU, resolusi penuh). */
+    /** Simpan foto. lut != null -> LUT diterapkan dulu (CPU, resolusi penuh). */
     Saved savePhoto(byte[] jpeg, String prefix, int[] lut, float vignette) throws IOException {
-        boolean filterFailed = false;
+        boolean lutFailed = false;
         if (lut != null) {
             byte[] out = LutPhoto.process(jpeg, lut, vignette);
             if (out != null) {
                 jpeg = out;
             } else {
-                filterFailed = true; // memori tidak cukup: simpan versi tanpa filter daripada hilang
+                lutFailed = true; // memori tidak cukup: simpan versi tanpa LUT daripada hilang
             }
         }
         String name = fileName(prefix, ".jpg");
@@ -113,7 +113,7 @@ final class MediaSaver {
             uri = scan(f, "image/jpeg");
         }
         Saved saved = new Saved(uri, "image/jpeg", Thumbs.fromJpeg(jpeg, 192));
-        saved.filterFailed = filterFailed;
+        saved.lutFailed = lutFailed;
         return saved;
     }
 

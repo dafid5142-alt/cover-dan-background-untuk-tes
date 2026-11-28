@@ -10,7 +10,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
-/** Menerapkan filter LUT ke foto JPEG resolusi penuh (CPU, multi-thread), EXIF asli dipertahankan. */
+/** Menerapkan LUT grading ke foto JPEG resolusi penuh (CPU, multi-thread), EXIF asli dipertahankan. */
 final class LutPhoto {
 
     private LutPhoto() {

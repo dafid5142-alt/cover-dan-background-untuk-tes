@@ -46,8 +46,8 @@ import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Mesin kamera berbasis Camera2, dibuat seringan mungkin:
- *  - tanpa filter: preview langsung ke SurfaceView (komposisi hardware, tanpa salinan GPU),
- *  - dengan filter: satu shader LUT ringan di GPU (GlRenderer) untuk preview + video,
+ *  - tanpa LUT: preview langsung ke SurfaceView (komposisi hardware, tanpa salinan GPU),
+ *  - dengan LUT: satu shader LUT ringan di GPU (GlRenderer) untuk preview + video,
  *  - LOG diproses ISP lewat TONEMAP_CURVE (tanpa shader),
  *  - video di-encode hardware lewat MediaRecorder,
  *  - tidak ada analisis frame, tidak ada buffer tambahan.
@@ -78,8 +78,8 @@ final class CameraEngine {
 
         void onVideoSizeChanged(Size size);
 
-        /** GPU tidak mendukung filter -> UI mematikan filter. */
-        void onFilterUnavailable();
+        /** GPU tidak mendukung LUT real-time -> UI mematikan LUT. */
+        void onLutUnavailable();
     }
 
     /** Snapshot pengaturan dari UI (jangan diubah setelah dikirim). */
@@ -93,7 +93,8 @@ final class CameraEngine {
         float zoom = 1f;
         Size videoSize;
         int fps = 30;
-        String filter;      // null = tanpa filter (jalur hemat, tanpa GPU)
+        String lut;         // null = tanpa LUT (jalur hemat, tanpa GPU)
+        int lutPct = 100;   // kekuatan LUT 0..100
         int displayDeg;
 
         Config copy() {
@@ -107,7 +108,8 @@ final class CameraEngine {
             c.zoom = zoom;
             c.videoSize = videoSize;
             c.fps = fps;
-            c.filter = filter;
+            c.lut = lut;
+            c.lutPct = lutPct;
             c.displayDeg = displayDeg;
             return c;
         }
@@ -174,7 +176,7 @@ final class CameraEngine {
     private Shot waitingShot;
     private long waitingShotDeadline;
 
-    // --- filter GPU ---
+    // --- LUT GPU ---
     private GlRenderer gl;
     private boolean glActive;
     private boolean glFailed;
@@ -212,7 +214,7 @@ final class CameraEngine {
             focusRect = null;
             focusArmed = false;
             if (logCurve == null || !inf.id.equals(logCurveFor)) {
-                logCurve = LogCurve.build(inf.curvePoints);
+                logCurve = LogCurve.build(inf.curvePoints, inf.evStep);
                 logCurveFor = inf.id;
             }
             if (sameCam) {
@@ -467,10 +469,10 @@ final class CameraEngine {
         if (device == null || previewSurface == null || !previewSurface.isValid() || info == null) return;
         closeSessionInternal();
         final int token = sessionToken;
-        final boolean useGl = cfg.filter != null && !glFailed;
+        final boolean useGl = cfg.lut != null && !glFailed;
         if (useGl && !ensureGl()) {
             glFailed = true;
-            main.post(listener::onFilterUnavailable); // UI mematikan filter lalu memulai ulang kamera
+            main.post(listener::onLutUnavailable); // UI mematikan LUT lalu memulai ulang kamera
             return;
         }
         final boolean dropGl = !useGl && gl != null;
@@ -484,7 +486,7 @@ final class CameraEngine {
                 if (in == null) {
                     glFailed = true;
                     glActive = false;
-                    main.post(listener::onFilterUnavailable);
+                    main.post(listener::onLutUnavailable);
                     return;
                 }
                 repeatTarget = in;
@@ -496,7 +498,7 @@ final class CameraEngine {
             outs.add(repeatTarget);
             if (cfg.mode == MODE_PHOTO) {
                 releasePersistent();
-                Size j = useGl ? info.filterJpegSize : (safeJpeg ? info.safeJpegSize : info.jpegSize);
+                Size j = useGl ? info.lutJpegSize : (safeJpeg ? info.safeJpegSize : info.jpegSize);
                 jpegReader = ImageReader.newInstance(j.getWidth(), j.getHeight(), ImageFormat.JPEG, 2);
                 jpegReader.setOnImageAvailableListener(jpegListener, handler);
                 outs.add(jpegReader.getSurface());
@@ -526,10 +528,10 @@ final class CameraEngine {
                         glFailed = true;
                         glActive = false;
                         closeSessionInternal();
-                        main.post(listener::onFilterUnavailable);
+                        main.post(listener::onLutUnavailable);
                         return;
                     }
-                    if (dropGl) releaseGl(); // filter dimatikan: bebaskan memori GPU
+                    if (dropGl) releaseGl(); // LUT dimatikan: bebaskan memori GPU
                     if (!startRepeating()) return;
                     if (legacyStartPending) startLegacyRecorder();
                     final CamInfo ci = info;
@@ -562,19 +564,24 @@ final class CameraEngine {
 
     /** Kirim LUT yang cocok (varian input LOG / normal) ke GPU kalau berubah. */
     private void applyLut() {
-        if (gl == null || cfg.filter == null || info == null) return;
+        if (gl == null || cfg.lut == null || info == null) return;
         boolean logIn = cfg.log && info.logSupported;
-        String key = cfg.filter + "|" + logIn;
+        String key = cfg.lut + "|" + logIn + "|" + cfg.lutPct;
         if (key.equals(glLutKey)) return;
-        int[] lut = luts.get(cfg.filter, logIn);
+        int[] lut = luts.get(cfg.lut, logIn, cfg.lutPct);
         if (lut == null) return;
-        gl.setLut(lut, luts.vignette(cfg.filter));
+        gl.setLut(lut, lutVignette());
         glLutKey = key;
     }
 
+    /** Vignette ikut kekuatan LUT. */
+    private float lutVignette() {
+        return luts.vignette(cfg.lut) * Math.max(0, Math.min(100, cfg.lutPct)) / 100f;
+    }
+
     private String filePrefix(boolean video) {
-        if (glActive && cfg.filter != null) {
-            String n = luts.nameOf(cfg.filter);
+        if (glActive && cfg.lut != null) {
+            String n = luts.nameOf(cfg.lut);
             StringBuilder sb = new StringBuilder();
             if (n != null) {
                 for (int i = 0; i < n.length() && sb.length() < 10; i++) {
@@ -589,9 +596,9 @@ final class CameraEngine {
     }
 
     private Shot newShot(int orientation) {
-        if (glActive && cfg.filter != null) {
-            int[] lut = luts.get(cfg.filter, cfg.log && info.logSupported);
-            return new Shot(orientation, filePrefix(false), lut, luts.vignette(cfg.filter));
+        if (glActive && cfg.lut != null) {
+            int[] lut = luts.get(cfg.lut, cfg.log && info.logSupported, cfg.lutPct);
+            return new Shot(orientation, filePrefix(false), lut, lutVignette());
         }
         return new Shot(orientation, filePrefix(false), null, 0f);
     }
@@ -725,8 +732,8 @@ final class CameraEngine {
             b.set(CaptureRequest.TONEMAP_CURVE, logCurve);
         }
 
-        // LOG & filter: matikan penajaman digital supaya gambar lembut sinematik dan enak di-grade
-        if ((cfg.log || cfg.filter != null) && info.edgeOff) {
+        // LOG & LUT: matikan penajaman digital supaya gambar lembut sinematik dan enak di-grade
+        if ((cfg.log || cfg.lut != null) && info.edgeOff) {
             b.set(CaptureRequest.EDGE_MODE, CameraMetadata.EDGE_MODE_OFF);
         }
 
@@ -760,7 +767,7 @@ final class CameraEngine {
 
     private int effectiveEv() {
         int ev = cfg.ev;
-        if (cfg.log && info.logSupported) ev += Math.round(LogCurve.EV_BIAS / info.evStep);
+        if (cfg.log && info.logSupported) ev += LogCurve.biasSteps(info.evStep);
         return Math.max(info.evMin, Math.min(info.evMax, ev));
     }
 
@@ -874,7 +881,7 @@ final class CameraEngine {
             applyCommon(b);
             b.set(CaptureRequest.JPEG_ORIENTATION, sh.orientation);
             b.set(CaptureRequest.JPEG_QUALITY, (byte) 95);
-            // Foto berfilter diproses ulang; thumbnail EXIF lama (tanpa filter) tidak dipakai.
+            // Foto ber-LUT diproses ulang; thumbnail EXIF lama (tanpa LUT) tidak dipakai.
             if (sh.lut != null) b.set(CaptureRequest.JPEG_THUMBNAIL_SIZE, new Size(0, 0));
             b.setTag(sh);
             shots.add(sh);
@@ -985,7 +992,7 @@ final class CameraEngine {
         main.post(() -> listener.onRecordingStopped(null));
     }
 
-    /** Rekam dengan filter: GPU menggambar frame berfilter ke surface MediaRecorder. */
+    /** Rekam dengan LUT: GPU menggambar frame ber-LUT ke surface MediaRecorder. */
     private void startGlRecording(int hint) {
         Size vs = cfg.videoSize;
         boolean useProfile = !profileBroken;

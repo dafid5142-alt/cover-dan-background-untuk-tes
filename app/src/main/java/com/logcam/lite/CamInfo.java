@@ -51,7 +51,7 @@ final class CamInfo {
 
     final Size jpegSize;
     final Size safeJpegSize;
-    final Size filterJpegSize;
+    final Size lutJpegSize;
     final Size[] previewChoices;
     final Size[] textureSizes;
     final List<Size> videoSizes;
@@ -141,9 +141,9 @@ final class CamInfo {
         jpegSize = j;
         Size safe = largest(jpeg, 4f / 3f, 3264);
         safeJpegSize = safe != null ? safe : jpegSize;
-        // Foto berfilter diproses CPU -> batasi ~16 MP supaya hemat memori dan cepat.
+        // Foto ber-LUT diproses CPU -> batasi ~16 MP supaya hemat memori dan cepat.
         Size flt = largest(jpeg, 4f / 3f, 4640);
-        filterJpegSize = flt != null ? flt : safeJpegSize;
+        lutJpegSize = flt != null ? flt : safeJpegSize;
 
         Size[] prev = map.getOutputSizes(SurfaceHolder.class);
         previewChoices = (prev != null && prev.length > 0) ? prev

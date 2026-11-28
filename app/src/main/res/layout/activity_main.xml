@@ -141,23 +141,60 @@
                 android:textSize="18sp" />
         </LinearLayout>
 
-        <HorizontalScrollView
-            android:id="@+id/filter_strip"
+        <!-- Panel LUT grading: daftar LUT + slider kekuatan -->
+        <LinearLayout
+            android:id="@+id/lut_panel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:overScrollMode="never"
-            android:scrollbars="none"
+            android:orientation="vertical"
             android:visibility="gone">
 
-            <LinearLayout
-                android:id="@+id/filter_list"
-                android:layout_width="wrap_content"
+            <HorizontalScrollView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/lut_list"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="4dp" />
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:id="@+id/lut_strength_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingLeft="12dp"
-                android:paddingRight="4dp" />
-        </HorizontalScrollView>
+                android:paddingLeft="18dp"
+                android:paddingRight="18dp"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/InfoText"
+                    android:text="@string/lut_strength" />
+
+                <SeekBar
+                    android:id="@+id/lut_bar"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:max="20" />
+
+                <TextView
+                    android:id="@+id/lut_pct"
+                    style="@style/InfoText"
+                    android:gravity="right"
+                    android:minWidth="40dp"
+                    android:text="100%" />
+            </LinearLayout>
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -171,10 +208,10 @@
                 android:text="@string/log" />
 
             <TextView
-                android:id="@+id/chip_filter"
+                android:id="@+id/chip_lut"
                 style="@style/ChipBig"
                 android:maxWidth="120dp"
-                android:text="@string/filter" />
+                android:text="@string/lut" />
 
             <TextView
                 android:id="@+id/chip_zoom"

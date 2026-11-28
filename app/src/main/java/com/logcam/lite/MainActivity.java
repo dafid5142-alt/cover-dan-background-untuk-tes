@@ -78,9 +78,12 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
     private TextView chipFps;
     private TextView chipStab;
     private TextView chipLog;
-    private TextView chipFilter;
-    private View filterStrip;
-    private LinearLayout filterList;
+    private TextView chipLut;
+    private View lutPanel;
+    private LinearLayout lutList;
+    private View lutStrengthRow;
+    private SeekBar lutBar;
+    private TextView lutPctText;
     private TextView chipZoom;
     private TextView chipEv;
     private TextView txtTemp;
@@ -126,9 +129,11 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
     private int pendingPhotos;
     private boolean idlePaused;
     private boolean errorShown;
-    private boolean filtersDisabled;
-    private String filterId;
+    private boolean lutDisabled;
+    private String lutId;
     private LutStore lutStore;
+    private final java.util.HashMap<String, Integer> lutPcts = new java.util.HashMap<>();
+    private String lutName;
     private static final int REQ_IMPORT = 9;
     private boolean askedPerms;
     private boolean permDeniedForever;
@@ -161,9 +166,9 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         handleIntent(getIntent());
 
         lutStore = new LutStore(this);
-        if (filterId != null && !lutStore.exists(filterId)) filterId = null;
+        if (lutId != null && !lutStore.exists(lutId)) lutId = null;
         engine = new CameraEngine(this, lutStore, this);
-        warmUpFilter();
+        warmUpLut();
         preview.getHolder().addCallback(this);
         setupControls();
         setupGestures();
@@ -285,9 +290,12 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         chipRes = (TextView) findViewById(R.id.chip_res);
         chipFps = (TextView) findViewById(R.id.chip_fps);
         chipStab = (TextView) findViewById(R.id.chip_stab);
-        chipFilter = (TextView) findViewById(R.id.chip_filter);
-        filterStrip = findViewById(R.id.filter_strip);
-        filterList = (LinearLayout) findViewById(R.id.filter_list);
+        chipLut = (TextView) findViewById(R.id.chip_lut);
+        lutPanel = findViewById(R.id.lut_panel);
+        lutList = (LinearLayout) findViewById(R.id.lut_list);
+        lutStrengthRow = findViewById(R.id.lut_strength_row);
+        lutBar = (SeekBar) findViewById(R.id.lut_bar);
+        lutPctText = (TextView) findViewById(R.id.lut_pct);
         chipLog = (TextView) findViewById(R.id.chip_log);
         chipZoom = (TextView) findViewById(R.id.chip_zoom);
         chipEv = (TextView) findViewById(R.id.chip_ev);
@@ -369,7 +377,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
             savePrefs();
         });
         chipLog.setOnClickListener(v -> toggleLog());
-        chipFilter.setOnClickListener(v -> toggleFilterStrip());
+        chipLut.setOnClickListener(v -> toggleLutPanel());
         chipZoom.setOnClickListener(v -> cycleZoom());
         chipEv.setOnClickListener(v -> toggleEvPanel());
         chipRes.setOnClickListener(v -> cycleResolution());
@@ -381,6 +389,23 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         chipEv.setOnLongClickListener(v -> {
             setEv(0);
             return true;
+        });
+
+        lutBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar s, int progress, boolean fromUser) {
+                if (!fromUser || lutId == null) return;
+                setLutPct(progress * 5, false);
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar s) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar s) {
+                if (lutId != null) setLutPct(s.getProgress() * 5, true);
+            }
         });
 
         evBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -576,7 +601,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
             hideEvPanel();
             return;
         }
-        filterStrip.setVisibility(View.GONE);
+        lutPanel.setVisibility(View.GONE);
         evBar.setMax(cur.evMax - cur.evMin);
         evBar.setProgress(ev - cur.evMin);
         evPanel.setVisibility(View.VISIBLE);
@@ -659,8 +684,8 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         boolean swap = ((cur.sensorOrientation + displayDegrees()) % 180) != 0;
         Size view = swap ? new Size(p.getHeight(), p.getWidth()) : p;
         previewFrame.setAspect(view.getWidth(), view.getHeight());
-        // Tanpa filter: kamera menulis langsung ke surface (diputar sistem) -> ukuran = stream kamera.
-        // Dengan filter: GPU menggambar gambar yang sudah tegak -> ukuran = orientasi layar.
+        // Tanpa LUT: kamera menulis langsung ke surface (diputar sistem) -> ukuran = stream kamera.
+        // Dengan LUT: GPU menggambar gambar yang sudah tegak -> ukuran = orientasi layar.
         Size want = useGl() ? view : p;
         if (!want.equals(fixedSize)) {
             fixedSize = want;
@@ -681,7 +706,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
     };
 
     private boolean useGl() {
-        return filterId != null && !filtersDisabled;
+        return lutId != null && !lutDisabled;
     }
 
     private String engineKey(Size p) {
@@ -708,7 +733,8 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         c.zoom = zoom;
         c.videoSize = videoSize;
         c.fps = fps;
-        c.filter = useGl() ? filterId : null;
+        c.lut = useGl() ? lutId : null;
+        c.lutPct = lutId != null ? lutPct(lutId) : 100;
         c.displayDeg = displayDegrees();
         return c;
     }
@@ -773,7 +799,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         if (!opts.contains(fps)) fps = opts.contains(30) ? 30 : opts.get(0);
     }
 
-    /** Pilihan FPS; dengan filter di atas 1080p dibatasi 30 fps supaya GPU tidak panas. */
+    /** Pilihan FPS; dengan LUT di atas 1080p dibatasi 30 fps supaya GPU tidak panas. */
     private List<Integer> fpsOptions() {
         List<Integer> opts = new ArrayList<>(cur.fpsOptions(videoSize, previewSizeFor(CameraEngine.MODE_VIDEO)));
         if (useGl() && videoSize != null && videoSize.getWidth() > 1920) {
@@ -836,7 +862,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
     public void onPhotoSaved(MediaSaver.Saved saved) {
         pendingPhotos = Math.max(0, pendingPhotos - 1);
         setLast(saved);
-        if (saved.filterFailed) toast(R.string.t_filter_photo_failed);
+        if (saved.lutFailed) toast(R.string.t_lut_photo_failed);
     }
 
     @Override
@@ -890,7 +916,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         updateTorchUi();
         updateGridUi();
         updateLogUi();
-        updateFilterUi();
+        updateLutUi();
         updateZoomUi();
         updateEvUi();
         updateVideoChips();
@@ -968,11 +994,11 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         chipStab.setAlpha(a);
         if (busy) {
             chipLog.setAlpha(0.6f);
-            chipFilter.setAlpha(0.6f);
-            filterStrip.setVisibility(View.GONE);
+            chipLut.setAlpha(0.6f);
+            lutPanel.setVisibility(View.GONE);
         } else {
             updateLogUi();
-            chipFilter.setAlpha(filtersDisabled ? 0.4f : 1f);
+            chipLut.setAlpha(lutDisabled ? 0.4f : 1f);
         }
         txtRec.setVisibility(recording ? View.VISIBLE : View.GONE);
     }
@@ -1048,52 +1074,94 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         toast.show();
     }
 
-    // =========================================================================== filter LUT
+    // =========================================================================== LUT grading
 
-    private void updateFilterUi() {
+    private void updateLutUi() {
         boolean on = useGl();
-        String name = on ? lutStore.nameOf(filterId) : null;
-        chipFilter.setText(name != null ? name : getString(R.string.filter));
-        chipFilter.setBackgroundResource(on ? R.drawable.bg_chip_on : R.drawable.bg_chip);
-        chipFilter.setTextColor(on ? 0xFF000000 : 0xFFFFFFFF);
-        chipFilter.setAlpha(filtersDisabled ? 0.4f : 1f);
-        if (filterStrip.getVisibility() == View.VISIBLE) buildFilterStrip();
+        lutName = on ? lutStore.nameOf(lutId) : null;
+        updateLutChipText();
+        updateStrengthRow();
+        chipLut.setBackgroundResource(on ? R.drawable.bg_chip_on : R.drawable.bg_chip);
+        chipLut.setTextColor(on ? 0xFF000000 : 0xFFFFFFFF);
+        chipLut.setAlpha(lutDisabled ? 0.4f : 1f);
+        if (lutPanel.getVisibility() == View.VISIBLE) buildLutStrip();
     }
 
-    private void toggleFilterStrip() {
-        if (filtersDisabled) {
-            toast(R.string.t_filter_unsupported);
+    /** Kekuatan LUT (0..100), disimpan per LUT. */
+    private int lutPct(String id) {
+        Integer v = lutPcts.get(id);
+        if (v == null) {
+            v = Math.max(0, Math.min(100, sp.getInt("lutpct:" + id, 100)));
+            lutPcts.put(id, v);
+        }
+        return v;
+    }
+
+    private void setLutPct(int pct, boolean save) {
+        if (lutId == null) return;
+        pct = Math.max(0, Math.min(100, pct));
+        boolean changed = pct != lutPct(lutId);
+        lutPcts.put(lutId, pct);
+        if (save) sp.edit().putInt("lutpct:" + lutId, pct).apply();
+        lutPctText.setText(pct + "%");
+        updateLutChipText();
+        if (changed) pushUpdate();
+    }
+
+    private void updateLutChipText() {
+        if (lutName == null) {
+            chipLut.setText(getString(R.string.lut));
             return;
         }
-        if (filterStrip.getVisibility() == View.VISIBLE) {
-            filterStrip.setVisibility(View.GONE);
+        int pct = lutPct(lutId);
+        chipLut.setText(pct < 100 ? lutName + " " + pct + "%" : lutName);
+    }
+
+    private void updateStrengthRow() {
+        boolean show = lutId != null && !lutDisabled;
+        lutStrengthRow.setVisibility(show ? View.VISIBLE : View.GONE);
+        if (show) {
+            int pct = lutPct(lutId);
+            lutBar.setProgress(pct / 5);
+            lutPctText.setText(pct + "%");
+        }
+    }
+
+    private void toggleLutPanel() {
+        if (lutDisabled) {
+            toast(R.string.t_lut_unsupported);
+            return;
+        }
+        if (lutPanel.getVisibility() == View.VISIBLE) {
+            lutPanel.setVisibility(View.GONE);
             return;
         }
         hideEvPanel();
-        buildFilterStrip();
-        filterStrip.setVisibility(View.VISIBLE);
+        buildLutStrip();
+        updateStrengthRow();
+        lutPanel.setVisibility(View.VISIBLE);
     }
 
-    private void buildFilterStrip() {
-        filterList.removeAllViews();
-        addFilterChip(null, getString(R.string.filter_none), false);
-        for (LutStore.Item it : lutStore.items()) addFilterChip(it.id, it.name, it.imported);
-        TextView add = makeChip(getString(R.string.filter_import), false);
+    private void buildLutStrip() {
+        lutList.removeAllViews();
+        addLutChip(null, getString(R.string.lut_none), false);
+        for (LutStore.Item it : lutStore.items()) addLutChip(it.id, it.name, it.imported);
+        TextView add = makeChip(getString(R.string.lut_import), false);
         add.setOnClickListener(v -> pickCubeFile());
-        filterList.addView(add);
+        lutList.addView(add);
     }
 
-    private void addFilterChip(final String id, final String name, boolean imported) {
-        boolean selected = id == null ? filterId == null : id.equals(filterId);
+    private void addLutChip(final String id, final String name, boolean imported) {
+        boolean selected = id == null ? lutId == null : id.equals(lutId);
         TextView chip = makeChip(name, selected);
-        chip.setOnClickListener(v -> selectFilter(id));
+        chip.setOnClickListener(v -> selectLut(id));
         if (imported) {
             chip.setOnLongClickListener(v -> {
                 confirmDelete(id, name);
                 return true;
             });
         }
-        filterList.addView(chip);
+        lutList.addView(chip);
     }
 
     private TextView makeChip(String text, boolean selected) {
@@ -1108,29 +1176,29 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         return t;
     }
 
-    private void selectFilter(String id) {
+    private void selectLut(String id) {
         if (recording || recPending) {
             toast(R.string.t_stop_first);
             return;
         }
         if (pendingPhotos > 0) return;
         boolean wasGl = useGl();
-        filterId = id;
+        lutId = id;
         savePrefs();
         validateFps();
-        updateFilterUi();
+        updateLutUi();
         updateVideoChips();
         if (wasGl != useGl()) {
             restartCamera(); // pindah jalur: langsung <-> GPU
         } else {
             pushUpdate();    // ganti LUT saja, instan
         }
-        if (id != null) warmUpFilter();
+        if (id != null) warmUpLut();
     }
 
     /** Hitung LUT di latar supaya saat dipakai tidak ada jeda. */
-    private void warmUpFilter() {
-        final String id = filterId;
+    private void warmUpLut() {
+        final String id = lutId;
         if (id == null) return;
         new Thread(() -> {
             lutStore.get(id, true);
@@ -1170,8 +1238,8 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
                     return;
                 }
                 toastText(getString(R.string.t_import_ok, fi.name));
-                filterStrip.setVisibility(View.VISIBLE);
-                selectFilter(fi.id);
+                lutPanel.setVisibility(View.VISIBLE);
+                selectLut(fi.id);
             });
         }, "LogCamImport").start();
     }
@@ -1182,21 +1250,23 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
                 .setMessage(getString(R.string.dlg_delete_msg, name))
                 .setNegativeButton(R.string.dlg_cancel, null)
                 .setPositiveButton(R.string.dlg_delete_yes, (d, w) -> {
-                    if (id.equals(filterId)) selectFilter(null);
+                    if (id.equals(lutId)) selectLut(null);
                     lutStore.delete(id);
-                    buildFilterStrip();
+                    lutPcts.remove(id);
+                    sp.edit().remove("lutpct:" + id).apply();
+                    buildLutStrip();
                 })
                 .show();
     }
 
     @Override
-    public void onFilterUnavailable() {
-        filtersDisabled = true;
-        filterId = null;
+    public void onLutUnavailable() {
+        lutDisabled = true;
+        lutId = null;
         savePrefs();
-        filterStrip.setVisibility(View.GONE);
-        updateFilterUi();
-        toast(R.string.t_filter_unsupported);
+        lutPanel.setVisibility(View.GONE);
+        updateLutUi();
+        toast(R.string.t_lut_unsupported);
         restartCamera();
     }
 
@@ -1455,7 +1525,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         grid = sp.getBoolean("grid", false);
         eis = sp.getBoolean("eis", false);
         fps = sp.getInt("fps", 30);
-        filterId = sp.getString("filter", null);
+        lutId = sp.getString("filter", null);
         String vs = sp.getString("video_size", null);
         if (vs != null) {
             try {
@@ -1474,7 +1544,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
                 .putBoolean("grid", grid)
                 .putBoolean("eis", eis)
                 .putInt("fps", fps)
-                .putString("filter", filterId)
+                .putString("filter", lutId)
                 .putString("video_size", videoSize != null ? videoSize.toString() : null)
                 .apply();
     }

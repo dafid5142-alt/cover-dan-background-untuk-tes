@@ -101,6 +101,31 @@ final class LutMath {
         return (r << 16) | (g << 8) | b;
     }
 
+    /**
+     * Campur LUT dengan LUT identitas: k = 0 gambar asli, k = 1 LUT penuh. Karena identitas linear,
+     * hasil interpolasinya sama persis dengan mencampur gambar per piksel.
+     */
+    static int[] mix(int[] lut, float k) {
+        int[] out = new int[lut.length];
+        float step = 255f / (N - 1);
+        int i = 0;
+        for (int b = 0; b < N; b++) {
+            float ib = b * step;
+            for (int g = 0; g < N; g++) {
+                float ig = g * step;
+                for (int r = 0; r < N; r++, i++) {
+                    float ir = r * step;
+                    int v = lut[i];
+                    int nr = Math.round(ir + (((v >> 16) & 0xFF) - ir) * k);
+                    int ng = Math.round(ig + (((v >> 8) & 0xFF) - ig) * k);
+                    int nb = Math.round(ib + ((v & 0xFF) - ib) * k);
+                    out[i] = (nr << 16) | (ng << 8) | nb;
+                }
+            }
+        }
+        return out;
+    }
+
     static float smooth(float a, float b, float x) {
         float t = (x - a) / (b - a);
         t = t < 0f ? 0f : (t > 1f ? 1f : t);

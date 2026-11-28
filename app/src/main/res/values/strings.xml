@@ -19,7 +19,7 @@
     <string name="msg_camera_error">Kamera bermasalah (%1$s).\nKetuk untuk coba lagi.</string>
     <string name="msg_idle">Kamera dijeda supaya HP tetap dingin.\nKetuk untuk lanjut.</string>
 
-    <string name="t_log_on">LOG aktif: gambar sengaja datar (gaya L-Log), warnai nanti pakai LUT atau FILTER</string>
+    <string name="t_log_on">LOG aktif: gambar sengaja datar (gaya L-Log), warnai pakai LUT grading</string>
     <string name="t_log_off">LOG mati: warna normal</string>
     <string name="t_log_unsupported">Kamera ini tidak mendukung LOG hardware (tone curve). Mode normal tetap bisa dipakai.</string>
     <string name="t_stop_first">Hentikan rekaman dulu</string>
@@ -34,16 +34,17 @@
     <string name="t_stab_on">Stabilisasi elektronik aktif (sedikit lebih berat)</string>
     <string name="t_stab_off">Stabilisasi elektronik mati</string>
 
-    <string name="filter">FILTER</string>
-    <string name="filter_none">TANPA</string>
-    <string name="filter_import">+ IMPOR .cube</string>
-    <string name="t_filter_unsupported">GPU HP ini tidak mendukung filter real-time</string>
-    <string name="t_filter_photo_failed">Memori tidak cukup untuk filter, foto disimpan tanpa filter</string>
+    <string name="lut">LUT</string>
+    <string name="lut_none">TANPA LUT</string>
+    <string name="lut_import">+ IMPOR .cube</string>
+    <string name="lut_strength">KEKUATAN</string>
+    <string name="t_lut_unsupported">GPU HP ini tidak mendukung LUT real-time</string>
+    <string name="t_lut_photo_failed">Memori tidak cukup untuk LUT, foto disimpan tanpa LUT</string>
     <string name="t_import_ok">LUT %1$s ditambahkan</string>
     <string name="t_import_failed">Gagal membaca LUT: %1$s</string>
     <string name="t_no_picker">Tidak ada aplikasi pemilih file</string>
     <string name="dlg_delete_title">Hapus LUT</string>
-    <string name="dlg_delete_msg">Hapus LUT %1$s dari daftar filter?</string>
+    <string name="dlg_delete_msg">Hapus LUT %1$s dari daftar?</string>
     <string name="dlg_delete_yes">Hapus</string>
     <string name="dlg_cancel">Batal</string>
 </resources>

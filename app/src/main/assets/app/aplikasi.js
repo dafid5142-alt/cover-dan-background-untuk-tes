@@ -125,7 +125,7 @@
   let didorong = false;
   function buka() { S.buka = true; $('menu').inert = true; $('kamera').hidden = false; $('kamera').classList.remove('utuh'); $('bawah').hidden = false; tandai(); if (!didorong) { try { history.pushState({ kamera: 1 }, ''); didorong = true; } catch { /* riwayat boleh tidak ada */ } }  if (A) A.kameraNyala(true); else try { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {}); } catch { /* layar boleh meredup */ } }
   async function bukaKamera(f) {
-    if (f) gantiFilter(f); buka(); $('petunjuk').textContent = 'Menyiapkan…'; petunjuk.k = null; const g = $('kembali'); g.focus({ preventScroll: true });
+    if (f) gantiFilter(f); buka(); $('petunjuk').textContent = 'Menyiapkan…'; petunjuk.k = null; if (!S.pilih) $('kembali').focus({ preventScroll: true });
     try { const k = nyalakanKamera(); await siapkanMesin(); await k; } catch (e) { lepasSumber(); tampilGagal('Filter tidak bisa dijalankan', A ? 'Perbarui Android System WebView lewat Play Store, lalu coba lagi.' : 'Peramban ini tidak mendukung WebGL. Perbarui Chrome atau coba di HP lain.', [['Kembali ke menu', keMenu]]); }
   }
   function tutupKamera() { if (!S.buka) return; if (rek) batalRekam(); S.buka = false; lepasSumber(); henti(); if (A) A.kameraNyala(false); if (S.pilih) { S.pilih = null; $('kamera').classList.remove('memilih'); if (A) A.batalPilih(); } tutup('gagal'); tutup('setelan'); buangHasil(); $('kamera').hidden = true; $('menu').inert = false; const b = document.querySelector(`.pas[data-f=${S.filter}]`); b && b.focus({ preventScroll: true }); }

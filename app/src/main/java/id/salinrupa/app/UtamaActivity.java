@@ -50,7 +50,6 @@ public final class UtamaActivity extends Activity {
     protected void onCreate(Bundle lama) {
         super.onCreate(lama);
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-        if (Build.VERSION.SDK_INT >= 29) getWindow().setNavigationBarContrastEnforced(false);
         if (Build.VERSION.SDK_INT >= 28) {
             WindowManager.LayoutParams p = getWindow().getAttributes();
             p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
@@ -81,15 +80,32 @@ public final class UtamaActivity extends Activity {
         akar.addView(peramban.wadah, new FrameLayout.LayoutParams(Tampilan.ISI, Tampilan.ISI));
         peramban.wadah.setVisibility(View.GONE);
         bilah(true);
+        if (!Tab.didukung()) akar.post(this::webViewLama);
         if (lama == null || !lama.getBoolean("dibuka")) olahIntent(getIntent());
         if (lama != null && lama.getBoolean("browser")) bukaBrowser();
+    }
+
+    /** Komponen web yang tidak pernah diperbarui: menu tetap terbuka, tapi pengguna tahu kenapa sebagian fitur tidak jalan. */
+    private void webViewLama() {
+        android.content.pm.PackageInfo w = androidx.webkit.WebViewCompat.getCurrentWebViewPackage(this);
+        String versi = w == null || w.versionName == null ? "" : " (versi " + w.versionName.split("\\.")[0] + ")";
+        Lembar l = new Lembar(this, "Perbarui Android System WebView", null);
+        l.paragraf("Komponen itu di HP ini terlalu lama" + versi + ". Kamera bisa tidak jalan dan browser belum bisa memakai filter sampai diperbarui lewat Play Store.");
+        l.tombol("Nanti saja", null, "Buka Play Store", this::bukaPlayStoreWebView);
+        tampilkan(l);
+    }
+
+    void bukaPlayStoreWebView() {
+        // di Android 7 sampai 9 komponen webnya adalah Chrome
+        String paket = Build.VERSION.SDK_INT < 29 ? "com.android.chrome" : "com.google.android.webview";
+        bukaLuar(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + paket)));
     }
 
     private void tanpaWebView() {
         Lembar l = new Lembar(this, "Android System WebView belum siap", this::finish);
         l.paragraf("Salin Rupa memakai komponen itu untuk kamera dan browser. Perbarui atau nyalakan lewat Play Store, lalu buka lagi aplikasinya.");
         l.tombol("Tutup", this::finish, "Buka Play Store", () -> {
-            bukaLuar(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.google.android.webview")));
+            bukaPlayStoreWebView();
             finish();
         });
         akar.post(() -> tampilkan(l));
@@ -137,7 +153,9 @@ public final class UtamaActivity extends Activity {
         boolean malam = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES, gelap = ikutTema && !malam;
         WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), akar);
         c.setAppearanceLightStatusBars(gelap);
+        // Android 10 ke atas memberi latar bilah navigasi sendiri; versi lama perlu diberi warna supaya tombolnya terbaca
         if (Build.VERSION.SDK_INT >= 26) c.setAppearanceLightNavigationBars(gelap);
+        if (Build.VERSION.SDK_INT >= 26 && Build.VERSION.SDK_INT < 29) getWindow().setNavigationBarColor(ikutTema ? getColor(R.color.kertas) & 0x00FFFFFF | 0xE6000000 : 0x66000000);
     }
 
     /** Layar tidak meredup selama masih ada yang memakai kamera. */

@@ -67,6 +67,8 @@ final class Peramban {
     private final TextView awalNama, awalKet;
     private final LinearLayout pintasan;
     private boolean mengetik;
+    private final Handler jam = new Handler(Looper.getMainLooper());
+    private final Runnable simpanTab = this::simpanTab;
     private WebChromeClient.CustomViewCallback penuh;
 
     /* izin kamera ditanyakan satu per satu */
@@ -224,7 +226,7 @@ final class Peramban {
         awalIsi.addView(awalKet);
         if (!Tab.didukung()) {
             LinearLayout b = Tampilan.baris(act, R.drawable.ic_awas, "Perbarui Android System WebView", "Versi di HP ini terlalu lama, jadi kamera belum bisa difilter di browser. Ketuk untuk memperbarui.");
-            b.setOnClickListener(v -> act.bukaLuar(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.google.android.webview"))));
+            b.setOnClickListener(v -> act.bukaPlayStoreWebView());
             awalIsi.addView(b);
         }
         awalIsi.addView(Tampilan.garis(act));
@@ -307,16 +309,28 @@ final class Peramban {
     }
 
     void jeda() {
+        simpanTab();
+        CookieManager.getInstance().flush();
+        if (aktif != null) aktif.jeda();
+    }
+
+    /** Daftar tab disimpan sebentar setelah berubah, jadi tetap ada walau aplikasi ditutup paksa. */
+    private void simpanTabNanti() {
+        jam.removeCallbacks(simpanTab);
+        jam.postDelayed(simpanTab, 1500);
+    }
+
+    private void simpanTab() {
+        jam.removeCallbacks(simpanTab);
         List<Catatan.Isi> l = new ArrayList<>();
         for (Tab t : tab) if (!t.kosong() && !Alamat.halamanTes(t.alamat)) l.add(new Catatan.Isi(t.alamat, t.judul, 0));
         l.addAll(tabLama);
         while (l.size() > 30) l.remove(l.size() - 1);
         act.catatan.simpanTab(l);
-        CookieManager.getInstance().flush();
-        if (aktif != null) aktif.jeda();
     }
 
     void hancurkan() {
+        jam.removeCallbacksAndMessages(null);
         for (Tab t : tab) t.hancurkan();
         tab.clear();
     }
@@ -541,6 +555,7 @@ final class Peramban {
 
     /** Menyamakan bilah dan isi layar dengan keadaan tab yang sedang dibuka. */
     void segarkan(Tab t) {
+        simpanTabNanti();
         jumlahTab.setText(String.valueOf(Math.min(99, Math.max(1, tab.size()))));
         ((View) jumlahTab.getParent()).setContentDescription("Daftar tab, " + tab.size() + " terbuka");
         if (t != aktif || aktif == null) return;

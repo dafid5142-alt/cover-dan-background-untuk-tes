@@ -139,9 +139,9 @@
 
   class Penyaring {
     constructor(canvas, opsi) {
-      const gl = this.gl = canvas.getContext('webgl', Object.assign({ alpha: false, antialias: false, depth: true, stencil: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' }, opsi || {})); if (!gl) throw new Error('WebGL tidak tersedia'); this.canvas = canvas; this.siap = false; this.kuat = 0; this.nama = null; this.atur = {}; this.ayun = { x: 0, v: 0, px: null, t: 0 };
+      const sifat = Object.assign({ alpha: false, antialias: false, depth: true, stencil: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' }, opsi || {}), gl = this.gl = canvas.getContext('webgl2', sifat) || canvas.getContext('webgl', sifat); if (!gl) throw new Error('WebGL tidak tersedia'); this.canvas = canvas; this.siap = false; this.kuat = 0; this.nama = null; this.atur = {}; this.ayun = { x: 0, v: 0, px: null, t: 0 };
       this.mulaiGL();
-      canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.mati = true; }); canvas.addEventListener('webglcontextrestored', () => { this.mati = false; this.mulaiGL(); this.pilih(this.nama, this.atur); if (this._gambar) this.pasangTekstur(); });
+      canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.mati = true; this.pagar = null; }); canvas.addEventListener('webglcontextrestored', () => { this.mati = false; this.mulaiGL(); this.pilih(this.nama, this.atur); if (this._gambar) this.pasangTekstur(); });
     }
     prog(v, f) {
       const gl = this.gl, s = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error('shader: ' + gl.getShaderInfoLog(o)); return o; };
@@ -198,6 +198,13 @@
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT);
       this.latar(cermin, buram);
       if (aktif && buram < .99) { this.muka(w, h, m, cermin, o); this.rambut(w, h, m, cermin, o); }
+      if (gl.fenceSync && !this.tanpaPagar) { if (this.pagar) gl.deleteSync(this.pagar); this.pagar = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); this.tPagar = performance.now(); gl.flush(); }
+    }
+    // true selama GPU belum selesai menggambar gambar sebelumnya. Kerja baru ditunda, karena antrean GPU yang menumpuk membuat seluruh layar HP macet
+    sibuk() {
+      const gl = this.gl, s = this.pagar; if (!s || this.mati) return false;
+      if (gl.getSyncParameter(s, gl.SYNC_STATUS) === gl.UNSIGNALED) { if (performance.now() - this.tPagar < 4000) return true; this.tanpaPagar = true; }
+      gl.deleteSync(s); this.pagar = null; return false;
     }
     latar(cermin, buram) {
       const gl = this.gl, P = this.pLatarC || (this.pLatarC = this.prog('attribute vec2 p;varying vec2 u;uniform float c;void main(){u=vec2(p.x*c*.5+.5,.5-p.y*.5);gl_Position=vec4(p,.999,1.);}', F_LATAR)); gl.useProgram(P.p); gl.bindBuffer(gl.ARRAY_BUFFER, this.bQ); gl.enableVertexAttribArray(P.a.p); gl.vertexAttribPointer(P.a.p, 2, gl.FLOAT, false, 0, 0);

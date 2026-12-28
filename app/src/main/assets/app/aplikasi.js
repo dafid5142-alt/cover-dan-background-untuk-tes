@@ -64,7 +64,7 @@
 
   let baru = true, minta = 0, tVid = -1;
   function denyut(t) {
-    jam = requestAnimationFrame(denyut); if (S.jeda || !S.sumber) return; const Q = S.sumber;
+    jam = requestAnimationFrame(denyut); if (S.jeda || !S.sumber || R && R.sibuk()) return; const Q = S.sumber;
     if (Q.jenis === 'foto') { if (perluGambar || !akhir && iterasi < 40) { perluGambar = false; proses(t); } return; }
     if (video.readyState < 2) return;
     if (video.requestVideoFrameCallback) { if (!minta) minta = video.requestVideoFrameCallback(() => { baru = true; minta = 0; }); if (baru || t - tLalu > 220) { baru = false; proses(t); } } else if (video.currentTime !== tVid || t - tLalu > 220) { tVid = video.currentTime; proses(t); }

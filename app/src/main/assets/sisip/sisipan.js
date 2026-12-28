@@ -66,7 +66,7 @@
     // putaran utama; penjaga mengambil alih saat halaman tersembunyi
     denyut = t => {
       if (this.usai) return; this.tDenyut = performance.now(); this.jam = requestAnimationFrame(this.denyut);
-      if (this.asal.readyState === 'ended') return this.putus(); if (this.periksa()) return;
+      if (this.asal.readyState === 'ended') return this.putus(); if (this.periksa() || this.R.sibuk()) return;
       const el = this.el; if (el.paused) el.play().catch(() => {}); if (el.readyState < 2) return;
       if (el.requestVideoFrameCallback && !this.minta) { this.minta = true; el.requestVideoFrameCallback(() => { this.baru = true; this.minta = false; }); }
       const c = el.currentTime; if (!this.baru && (el.requestVideoFrameCallback && !document.hidden || c === this.tVid) && t - this.tLalu < 220) return;

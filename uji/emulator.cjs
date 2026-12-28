@@ -34,7 +34,8 @@ const terkunci=async(ms=25000)=>{const t=Date.now();let k;while(Date.now()-t<ms)
  const A=await mulai(path.join(__dirname,'halaman'),{},8101),B=await mulai(path.join(__dirname,'halaman'),{'content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; media-src 'self'; frame-ancestors *; require-trusted-types-for 'script'; trusted-types 'none'"},8102);
  adb('wait-for-device');for(const p of [8101,8102])adb('reverse','tcp:'+p,'tcp:'+p);adb('forward','tcp:9333','localabstract:pelayan-salinrupa');
  tulis('Android',sh('getprop ro.build.version.release'),'API',sh('getprop ro.build.version.sdk'),'| WebView',(sh('dumpsys webviewupdate').match(/Current WebView package[^\n]*/)||[''])[0]);
- try{adb('root');await tidur(3000);adb('wait-for-device');}catch{}for(const p of [8101,8102])adb('reverse','tcp:'+p,'tcp:'+p);adb('forward','tcp:9333','localabstract:pelayan-salinrupa');sh('settings put global hide_error_dialogs 1');sh('settings put secure immersive_mode_confirmations confirmed');for(let i=0;i<40&&sh('getprop sys.boot_completed')!=='1';i++)await tidur(1500);await tidur(RINGKAS?6000:25000);
+ try{adb('root');await tidur(3000);adb('wait-for-device');}catch{}for(const p of [8101,8102])adb('reverse','tcp:'+p,'tcp:'+p);adb('forward','tcp:9333','localabstract:pelayan-salinrupa');sh('settings put global hide_error_dialogs 1');sh('wm size 720x1600');sh('wm density 280');  // GPU emulator hanya perangkat lunak; layar dikecilkan supaya tidak kewalahan
+ sh('settings put secure immersive_mode_confirmations confirmed');for(let i=0;i<40&&sh('getprop sys.boot_completed')!=='1';i++)await tidur(1500);await tidur(RINGKAS?6000:25000);
  adb('install','-r','-g',process.env.PELAYAN);const pel=spawn('adb',['shell','am','instrument','-w','id.salinrupa.pelayan/.Pelayan'],{stdio:'ignore'});await tidur(2500);
  adb('install','-r',APK);adb('logcat','-c');
 

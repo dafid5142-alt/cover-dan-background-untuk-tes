@@ -22,9 +22,11 @@ Semua pengolahan wajah terjadi di HP. Tidak ada server dan tidak ada data yang d
 
 ## Membangun
 
-Setiap push ke cabang `salin-rupa` membangun APK dan mengujinya di emulator lewat GitHub Actions. Hasilnya ada di cabang `salin-rupa-hasil`.
+APK siap pasang: [`rilis/SalinRupa-1.0.apk`](rilis/SalinRupa-1.0.apk).
 
-Di komputer: buka folder ini di Android Studio, atau jalankan `./gradlew assembleRelease`. APK dari GitHub Actions ditandatangani kunci sementara yang berbeda setiap kali; kunci untuk versi yang dibagikan tidak disimpan di repo ini.
+Setiap push ke cabang `salin-rupa` membangun APK dari sumber ini, memastikan isinya sama persis dengan berkas di `rilis`, lalu menguji berkas rilis itu di emulator Android 9, 13, dan 15 lewat GitHub Actions. Tangkapan layar dan catatannya ada di cabang `salin-rupa-hasil`.
+
+Di komputer: buka folder ini di Android Studio, atau jalankan `./gradlew assembleRelease`. APK hasil GitHub Actions ditandatangani kunci sementara yang berbeda setiap kali. Berkas di `rilis` ditandatangani kunci tetap yang tidak disimpan di repo ini. Kalau sumbernya diubah, naikkan `versionCode`, lalu ganti atau hapus berkas di `rilis`, karena pembangunan sengaja gagal bila isinya tidak lagi sama.
 
 ## Menguji
 

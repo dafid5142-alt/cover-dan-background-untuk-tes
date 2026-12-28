@@ -51,11 +51,21 @@ jobs:
           chmod +x gradlew
           ./gradlew :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease :pelayan:assembleDebug --no-daemon
 
+      - name: Berkas rilis harus sama isinya dengan hasil bangun ini
+        run: |
+          F=rilis/SalinRupa-1.0.apk
+          if [ -f "$F" ]; then
+            python3 uji/banding.py app/build/outputs/apk/release/app-release.apk "$F"
+            java -jar "$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)lib/apksigner.jar" verify --print-certs "$F"
+          fi
+
       - name: Kumpulkan hasil
         if: always()
         run: |
           mkdir -p keluar
           cp app/build/outputs/apk/release/app-release.apk keluar/SalinRupa-ci.apk || true
+          # yang diuji di emulator adalah berkas rilis itu sendiri, bila ada
+          if [ -f rilis/SalinRupa-1.0.apk ]; then cp rilis/SalinRupa-1.0.apk keluar/SalinRupa-uji.apk; else cp keluar/SalinRupa-ci.apk keluar/SalinRupa-uji.apk || true; fi
           cp uji/pelayan/build/outputs/apk/debug/*.apk keluar/pelayan.apk || true
           cp app/build/reports/lint-results-release.txt keluar/lint.txt || true
           cp app/build/outputs/mapping/release/mapping.txt keluar/ || true
@@ -120,7 +130,7 @@ jobs:
       - name: Uji di emulator
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          APK: keluar/SalinRupa-ci.apk
+          APK: keluar/SalinRupa-uji.apk
           PELAYAN: keluar/pelayan.apk
           HASIL: hasil/${{ matrix.nama }}
           RINGKAS: ${{ matrix.ringkas }}

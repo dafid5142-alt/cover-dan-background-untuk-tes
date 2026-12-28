@@ -42,6 +42,8 @@ const terkunci=async(ms=25000)=>{const t=Date.now();let k;while(Date.now()-t<ms)
  tulis('Android',sh('getprop ro.build.version.release'),'API',sh('getprop ro.build.version.sdk'),'| WebView',(sh('dumpsys webviewupdate').match(/Current WebView package[^\n]*/)||[''])[0]);
  try{adb('root');await tidur(3000);adb('wait-for-device');}catch{}for(const p of [8101,8102])adb('reverse','tcp:'+p,'tcp:'+p);adb('forward','tcp:9333','localabstract:pelayan-salinrupa');sh('settings put global hide_error_dialogs 1');sh('wm size 720x1600');sh('wm density 280');  // GPU emulator hanya perangkat lunak; layar dikecilkan supaya tidak kewalahan
  sh('settings put secure immersive_mode_confirmations confirmed');for(let i=0;i<40&&sh('getprop sys.boot_completed')!=='1';i++)await tidur(1500);await tidur(RINGKAS?6000:25000);
+ // Layanan Google di emulator baru memperbarui diri lalu menyala ulang, dan Android ikut mematikan aplikasi mana pun yang sedang memakainya. Tunggu sampai tenang
+ if(!RINGKAS&&sh('pm list packages com.google.android.gms')){let a='',t=Date.now();const t0=Date.now();while(Date.now()-t0<300000&&Date.now()-t<75000){const p=sh('pidof com.google.android.gms.persistent || true');if(!p||p!==a){a=p;t=Date.now();}await tidur(4000);}tulis('   layanan Google tenang setelah',Math.round((Date.now()-t0)/1000),'detik');}
  adb('install','-r','-g',process.env.PELAYAN);const pel=spawn('adb',['shell','am','instrument','-w','id.salinrupa.pelayan/.Pelayan'],{stdio:'ignore'});await tidur(2500);
  adb('install','-r',APK);adb('logcat','-c');
 

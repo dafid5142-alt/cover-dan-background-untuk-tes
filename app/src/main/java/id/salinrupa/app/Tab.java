@@ -273,7 +273,8 @@ final class Tab {
         sesi.clear();
         buram.clear();
         saluran.clear();
-        permintaan.clear();
+        // catatan permintaan tidak dihapus: halaman yang meminta kamera begitu dibuka bisa lebih cepat daripada kabar "halaman dimulai".
+        // Catatan itu hanya sekali pakai dan kedaluwarsa sendiri.
         if (ada) p.kameraBerubah(this);
     }
 

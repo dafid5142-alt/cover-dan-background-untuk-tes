@@ -107,7 +107,7 @@ jobs:
           ffmpeg -y -loglevel error -i app/src/main/assets/app/contoh.mp4 -frames:v 1 /tmp/wajah.png
           if [ -f "$R/Toren1BD.posters" ]; then
             cp /tmp/wajah.png "$R/wajah.png"
-            { printf 'poster wajah\nsize 1.1 1.95\nposition 0.4 -0.2 -1.3\nrotation 0 0 0\ndefault wajah.png\n\n'; cat "$R/Toren1BD.posters"; } > /tmp/p && cp /tmp/p "$R/Toren1BD.posters"
+            { printf 'poster wajah\nsize 1.48 1.95\nposition 0.09 -0.2 -1.3\nrotation 0 0 0\ndefault wajah.png\n\n'; cat "$R/Toren1BD.posters"; } > /tmp/p && cp /tmp/p "$R/Toren1BD.posters"
             head -12 "$R/Toren1BD.posters"
           fi
 

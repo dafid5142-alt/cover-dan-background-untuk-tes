@@ -60,7 +60,7 @@
     const k = a + '|' + b; if (petunjuk.k === k) return; petunjuk.k = k; const e = $('petunjuk'); e.textContent = a; if (b) { const s = document.createElement('small'); s.textContent = b; e.append(s); } e.style.top = a ? '' : 'calc(66px + env(safe-area-inset-top))';
   }
   // turunkan resolusi bertahap bila perangkat tidak sanggup mengejar kamera
-  function ukurLaju(t) { const B = bukti; if (S.sumber.jenis === 'foto' || rek) { B.n = 0; return; } if (B.n++ === 0) { B.t = t; return; } if (B.n > 45) { const r = (t - B.t) / (B.n - 1); B.n = 0; if (r > 46 && S.skala > .5) { if (++B.lambat >= 2) { S.skala = S.skala > .8 ? .8 : S.skala > .64 ? .64 : .5; B.lambat = 0; } } else B.lambat = 0; } }
+  function ukurLaju(t) { const B = bukti; if (S.sumber.jenis === 'foto' || rek) { B.n = 0; return; } if (B.n++ === 0) { B.t = t; return; } if (B.n > 8 && R.lamaGPU > 110 && (t - B.t) / (B.n - 1) > 150 && S.skala > .5) { S.skala = .5; B.n = 0; return; } if (B.n > 45) { const r = (t - B.t) / (B.n - 1); B.n = 0; if (r > 46 && S.skala > .5) { if (++B.lambat >= 2) { S.skala = S.skala > .8 ? .8 : S.skala > .64 ? .64 : .5; B.lambat = 0; } } else B.lambat = 0; } }
 
   let baru = true, minta = 0, tVid = -1;
   function denyut(t) {

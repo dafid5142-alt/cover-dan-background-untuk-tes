@@ -139,7 +139,7 @@
 
   class Penyaring {
     constructor(canvas, opsi) {
-      const sifat = Object.assign({ alpha: false, antialias: false, depth: true, stencil: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' }, opsi || {}), gl = this.gl = canvas.getContext('webgl2', sifat) || canvas.getContext('webgl', sifat); if (!gl) throw new Error('WebGL tidak tersedia'); this.canvas = canvas; this.siap = false; this.kuat = 0; this.nama = null; this.atur = {}; this.ayun = { x: 0, v: 0, px: null, t: 0 };
+      const sifat = Object.assign({ alpha: false, antialias: false, depth: true, stencil: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' }, opsi || {}), gl = this.gl = canvas.getContext('webgl2', sifat) || canvas.getContext('webgl', sifat); if (!gl) throw new Error('WebGL tidak tersedia'); this.canvas = canvas; this.siap = false; this.kuat = 0; this.nama = null; this.atur = {}; this.ayun = { x: 0, v: 0, px: null, t: 0 }; this.lamaGPU = 0;     // lamanya GPU menyelesaikan satu gambar (ms)
       this.mulaiGL();
       canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.mati = true; this.pagar = null; }); canvas.addEventListener('webglcontextrestored', () => { this.mati = false; this.mulaiGL(); this.pilih(this.nama, this.atur); if (this._gambar) this.pasangTekstur(); });
     }
@@ -203,7 +203,7 @@
     // true selama GPU belum selesai menggambar gambar sebelumnya. Kerja baru ditunda, karena antrean GPU yang menumpuk membuat seluruh layar HP macet
     sibuk() {
       const gl = this.gl, s = this.pagar; if (!s || this.mati) return false;
-      if (gl.getSyncParameter(s, gl.SYNC_STATUS) === gl.UNSIGNALED) { if (performance.now() - this.tPagar < 4000) return true; this.tanpaPagar = true; }
+      const l = performance.now() - this.tPagar; if (gl.getSyncParameter(s, gl.SYNC_STATUS) === gl.UNSIGNALED) { if (l < 4000) return true; this.tanpaPagar = true; } else this.lamaGPU = l;
       gl.deleteSync(s); this.pagar = null; return false;
     }
     latar(cermin, buram) {

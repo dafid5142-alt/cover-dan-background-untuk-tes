@@ -95,7 +95,7 @@
       if (this.buram < .5) this.tJelas = t; const lama = t - (this.tJelas || this.tMulai) > 4000; if (lama !== !!this.lamaBuram) { this.lamaBuram = lama; kirim({ t: 'buram', id: this.id, ya: lama }); }    // aplikasi menjelaskan sebabnya ke pengguna
       for (const j of this.jepret.splice(0)) this.kanvas.toBlob(b => b ? j.ya(b) : j.tidak(new DOMException('Foto gagal dibuat', 'UnknownError')), 'image/jpeg', .93);
       // perangkat lambat: turunkan ukuran sekali saja di awal supaya ukuran video tidak berubah-ubah di tengah panggilan
-      if (this.nBeban >= 0) { this.beban += performance.now() - t0; if (++this.nBeban >= 40) { if (this.beban / this.nBeban > 42 && Math.min(W, H) > 400) this.skala = .7; this.nBeban = -1; } }
+      if (this.nBeban >= 0) { this.beban += performance.now() - t0 + this.R.lamaGPU; const n = ++this.nBeban, r = this.beban / n, k = Math.min(W, H); if (n >= 8 && r > 160 && k > 400) { this.skala = Math.max(.4, 360 / k); this.nBeban = -1; } else if (n >= 40) { if (r > 55 && k > 400) this.skala = .7; this.nBeban = -1; } }
     }
     periksa() { if (this.keluaran.every(j => j.readyState === 'ended')) { this.tutup(); return true; } return false; }
     // kamera hilang atau dimatikan dari aplikasi: situs diberi tahu lewat kejadian "ended"

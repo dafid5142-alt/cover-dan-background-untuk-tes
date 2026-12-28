@@ -203,10 +203,9 @@
   addEventListener('keydown', e => { if (e.key !== 'Escape' || !S.buka) return; if (!$('hasil').hidden) buangHasil(); else if (!$('setelan').hidden) $('sTutup').click(); else keMenu(); });
   // aplikasi ditinggal: kamera dilepas supaya bisa dipakai aplikasi lain, lalu dinyalakan lagi saat kembali
   let nyalaLagi = false, jamLepas = 0;
-  document.addEventListener('visibilitychange', () => {
-    clearTimeout(jamLepas); if (document.hidden) { if (S.buka && S.sumber && S.sumber.jenis === 'kamera') jamLepas = setTimeout(() => { if (document.hidden && S.buka && aliran) { nyalaLagi = true; if (rek) rek.stop(); lepasSumber(); } }, 1200); }
-    else if (nyalaLagi) { nyalaLagi = false; if (S.buka && !S.sumber) nyalakanKamera(); }
-  });
+  const lepasSementara = () => { clearTimeout(jamLepas); if (S.buka && S.sumber && S.sumber.jenis === 'kamera' && aliran) { nyalaLagi = true; if (rek) rek.stop(); lepasSumber(); } };
+  const lanjutkan = () => { clearTimeout(jamLepas); if (document.hidden || !nyalaLagi) return; nyalaLagi = false; if (S.buka && !S.sumber) nyalakanKamera(); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) jamLepas = setTimeout(() => { if (document.hidden) lepasSementara(); }, 1200); else lanjutkan(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (rek) rek.stop(); } else if (S.buka && S.sumber && S.sumber.jenis !== 'foto') { video.play().catch(() => {}); tLihat = Math.max(tLihat, performance.now() - 200); } });
 
   // siapkan mesin saat senggang supaya kamera cepat terbuka
@@ -216,5 +215,5 @@
   function ambilUntukSitus(p) { if (S.buka) keMenu(); S.pilih = p; $('kamera').classList.add('memilih'); $('kamera').classList.toggle('duaMode', p.jenis === 'keduanya'); gantiMode(p.jenis === 'video' ? 'video' : 'foto'); bukaKamera(S.filter); }
   // tombol kembali HP: tutup yang paling atas dulu; false berarti sudah di menu
   function kembali() { if (!S.buka) return false; if (!$('hasil').hidden) buangHasil(); else if (!$('setelan').hidden) $('sTutup').click(); else keMenu(); return true; }
-  window.SalinRupa = { S, L, segarkan, ambilUntukSitus, kembali, tutup: () => { if (S.buka) keMenu(); }, hasilIzin(ya) { if (izinSimpan) { izinSimpan(ya); izinSimpan = null; } }, get mesin() { return R; }, get keadaan() { return { alfa, buram, terang, iterasi, akhir }; } };
+  window.SalinRupa = { S, L, segarkan, ambilUntukSitus, kembali, tinggal: lepasSementara, lanjut: lanjutkan, tutup: () => { if (S.buka) keMenu(); }, hasilIzin(ya) { if (izinSimpan) { izinSimpan(ya); izinSimpan = null; } }, get mesin() { return R; }, get keadaan() { return { alfa, buram, terang, iterasi, akhir }; } };
 })();

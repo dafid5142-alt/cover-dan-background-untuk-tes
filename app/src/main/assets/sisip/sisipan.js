@@ -17,8 +17,14 @@
     let p; try { p = JSON.parse(e.data); } catch { return; }
     if (p.t === 'atur') for (const s of hidup) s.pakaiAtur(p.atur);
     else if (p.t === 'henti') for (const s of [...hidup]) s.putus();
+    else if (p.t === 'tinggal') { diam = true; for (const s of hidup) s.rehatkan(); }       // aplikasi ditinggal: kamera HP dilepas saat itu juga
+    else if (p.t === 'lanjut') bangun();
     else { const f = tunggu.get(p.id); if (f) { tunggu.delete(p.id); f(p); } }
   });
+
+  let diam = false; const penunggu = new Set();
+  const bangun = () => { diam = false; for (const f of [...penunggu]) f(); };
+  const tungguTampil = () => new Promise(r => { const f = () => { clearTimeout(j); penunggu.delete(f); r(); }, j = setTimeout(f, 3000); penunggu.add(f); });
 
   /* ---------- mesin filter, dimuat saat kamera pertama kali diminta ---------- */
   const Mesin = () => {
@@ -60,6 +66,7 @@
       hidup.add(this); this.daftar(keluar); this.asal.addEventListener('ended', () => this.sambungLagi());
       this.tDenyut = performance.now(); this.jam = requestAnimationFrame(this.denyut); this.penjaga = setInterval(() => { const t = performance.now(); if (t - this.tDenyut > 130) { cancelAnimationFrame(this.jam); this.denyut(t); } }, 66);
       kirim({ t: 'nyala', id: this.id }); this.kabar = setInterval(() => kirim({ t: 'nyala', id: this.id }), 5000);
+      if (diam) this.rehatkan(); else this.tersembunyi();       // aplikasi sempat ditinggal selagi kamera dibuka
       return keluar;
     }
     daftar(j) { jalurKita.set(j, this); this.keluaran.push(j); }
@@ -99,17 +106,18 @@
       if (this.nBeban >= 0) { this.beban += performance.now() - t0 + this.R.lamaGPU; const n = ++this.nBeban, r = this.beban / n, k = Math.min(W, H); if (n >= 8 && r > 160 && k > 400) { this.skala = Math.max(.4, 360 / k); this.nBeban = -1; } else if (n >= 40) { if (r > 55 && k > 400) this.skala = .7; this.nBeban = -1; } }
     }
     // Aplikasi ditinggal ke layar lain: kamera HP dilepas. Jalur yang dipegang situs dibiarkan hidup supaya panggilan tidak putus
-    tersembunyi() { clearTimeout(this.rehat); if (document.hidden) this.rehat = setTimeout(() => { if (document.hidden && !this.usai) { asli.stop.call(this.asal); this.sambungLagi(); } }, 1200); }
+    rehatkan() { clearTimeout(this.rehat); if (this.usai || this.menyambung) return; asli.stop.call(this.asal); this.sambungLagi(); }
+    tersembunyi() { clearTimeout(this.rehat); if (document.hidden) this.rehat = setTimeout(() => { if (document.hidden) this.rehatkan(); }, 1200); }
     async sambungLagi() {
       if (this.usai || this.menyambung) return; this.menyambung = true; const tunda = ms => new Promise(r => setTimeout(r, ms));
       for (let i = 0; i < 4 && !this.usai; i++) {
-        while (document.hidden && !this.usai) await new Promise(r => { document.addEventListener('visibilitychange', r, { once: true }); setTimeout(r, 3000); });
-        await tunda(i ? 900 : 200); if (this.usai) break; if (document.hidden) { i--; continue; }
+        while ((document.hidden || diam) && !this.usai) await tungguTampil();
+        await tunda(i ? 900 : 200); if (this.usai) break; if (document.hidden || diam) { i--; continue; }
         try {
           const j = await tanya({ t: 'buka' }, 20000); if (j.cara !== 'saring') break; this.pakaiAtur(j.atur);
-          const s = await asli.gum.call(this.perangkat, { video: this.syarat }), v = s.getVideoTracks()[0]; if (this.usai) { asli.stop.call(v); return; }
+          const s = await asli.gum.call(this.perangkat, { video: this.syarat }), v = s.getVideoTracks()[0]; if (this.usai) { asli.stop.call(v); return; } if (document.hidden || diam) { asli.stop.call(v); i--; continue; }
           this.asal = v; v.addEventListener('ended', () => { if (this.asal === v) this.sambungLagi(); }); this.akhir = null; this.tLihat = -1e9; this.alfa = 0; this.buram = this.tanpa ? 0 : 1; this.tMulai = this.tJelas = performance.now(); this.minta = false; this.baru = true;
-          this.el.srcObject = new MediaStream([v]); await this.el.play().catch(() => {}); this.menyambung = false; return;
+          this.el.srcObject = new MediaStream([v]); await this.el.play().catch(() => {}); this.menyambung = false; kirim({ t: 'nyala', id: this.id }); if (diam) this.rehatkan(); return;
         } catch (e) { if (e && e.name === 'NotAllowedError') break; }
       }
       this.menyambung = false; this.putus();
@@ -131,6 +139,7 @@
     cek() { if (this.j.readyState === 'ended') { clearInterval(this.kabar); hidup.delete(this); kirim({ t: 'mati', id: this.id }); } else if (this.n++ % 5 === 0) kirim({ t: 'nyala', id: this.id, asli: true }); }
     pakaiAtur() {}
     tersembunyi() {}
+    rehatkan() {}
     putus() { asli.stop.call(this.j); this.j.dispatchEvent(new Event('ended')); this.cek(); }
   }
   async function ambil(perangkat, c) {
@@ -144,7 +153,7 @@
   }
 
   /* ---------- pasang di halaman ---------- */
-  document.addEventListener('visibilitychange', () => { for (const s of hidup) s.tersembunyi(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) bangun(); for (const s of hidup) s.tersembunyi(); });
   const tambal = (P, n, buat) => { const d = P && Object.getOwnPropertyDescriptor(P, n); if (!d) return; if (typeof d.value === 'function') Object.defineProperty(P, n, Object.assign({}, d, { value: buat(d.value) })); else if (d.get) Object.defineProperty(P, n, Object.assign({}, d, { get: buat(d.get) })); };
   tambal(MD, 'getUserMedia', a => function getUserMedia(c) { return c && c.video ? ambil(this, c) : a.apply(this, arguments); });
   for (const n of ['getUserMedia', 'webkitGetUserMedia']) tambal(window.Navigator && Navigator.prototype, n, a => function (c, ya, tidak) { if (!c || !c.video) return a.apply(this, arguments); this.mediaDevices.getUserMedia(c).then(ya, tidak); });

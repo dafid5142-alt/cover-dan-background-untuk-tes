@@ -80,7 +80,7 @@ final class Tab {
     };
     private final Set<String> buram = new HashSet<>();                        // sesi yang sudah lama tidak melihat wajah
     private String asalKamera = "";
-    private boolean kameraAsli;
+    private boolean kameraAsli, tertinggal;
     private final Runnable periksaKabar = this::periksaSesi;
 
     Tab(Peramban p, Tab induk) {
@@ -172,13 +172,26 @@ final class Tab {
         if (!kameraMenyala()) web.onPause();
     }
 
-    /** Aplikasi ditinggal: halaman menjadi tersembunyi, lalu skrip kamera melepas kamera HP dan menyambungnya lagi saat kembali. */
+    /** Aplikasi ditinggal: skrip kamera langsung melepas kamera HP, dan menyambungnya lagi saat kembali. */
     void tinggal() {
+        if (kameraMenyala()) {
+            tertinggal = true;
+            siarkanPesan("tinggal");
+        }
         web.onPause();
+    }
+
+    /** Tab yang perlu dijalankan lagi saat aplikasi dibuka, walau bukan tab yang sedang dilihat. */
+    boolean perluLanjut() {
+        return tertinggal || kameraMenyala();
     }
 
     void lanjut() {
         web.onResume();
+        if (tertinggal) {
+            tertinggal = false;
+            siarkanPesan("lanjut");
+        }
     }
 
     void hancurkan() {
@@ -296,12 +309,16 @@ final class Tab {
         }
     }
 
-    void matikanKamera() {
+    private void siarkanPesan(String t) {
         try {
-            siarkan(new JSONObject().put("t", "henti"));
+            siarkan(new JSONObject().put("t", t));
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    void matikanKamera() {
+        siarkanPesan("henti");
         sesi.clear();
         buram.clear();
         p.kameraBerubah(this);

@@ -143,9 +143,12 @@ final class LayarMuka {
 
     void lanjut() {
         web.onResume();
+        if (siap) js("window.SalinRupa&&SalinRupa.lanjut()");
     }
 
+    /** Aplikasi ditinggal: kamera langsung dilepas supaya bisa dipakai aplikasi lain. */
     void jeda() {
+        if (siap) js("window.SalinRupa&&SalinRupa.tinggal()");
         web.onPause();
     }
 

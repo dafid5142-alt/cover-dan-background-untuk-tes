@@ -334,7 +334,7 @@ final class Peramban {
     }
 
     void lanjut() {
-        for (Tab t : tab) if (t == aktif || t.kameraMenyala()) t.lanjut();
+        for (Tab t : tab) if (t == aktif || t.perluLanjut()) t.lanjut();
     }
 
     void jeda() {

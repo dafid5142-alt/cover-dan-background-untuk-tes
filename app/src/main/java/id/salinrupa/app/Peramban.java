@@ -321,13 +321,13 @@ final class Peramban {
     }
 
     void lanjut() {
-        if (aktif != null) aktif.lanjut();
+        for (Tab t : tab) if (t == aktif || t.kameraMenyala()) t.lanjut();
     }
 
     void jeda() {
         simpanTab();
         CookieManager.getInstance().flush();
-        if (aktif != null) aktif.jeda();
+        for (Tab t : tab) if (t == aktif || t.kameraMenyala()) t.tinggal();
     }
 
     /** Daftar tab disimpan sebentar setelah berubah, jadi tetap ada walau aplikasi ditutup paksa. */
@@ -577,7 +577,7 @@ final class Peramban {
         if (t != aktif || aktif == null) return;
         boolean kosong = t.kosong();
         if (!mengetik) {
-            kolom.setText(Alamat.pendek(t.alamat));
+            kolom.setText(Alamat.untukBilah(t.alamat));
             gembok.setImageResource(kosong ? R.drawable.ic_cari : Alamat.halamanTes(t.alamat) ? R.drawable.ic_kamera : Alamat.aman(t.alamat) ? R.drawable.ic_kunci : R.drawable.ic_awas);
             gembok.setContentDescription(kosong ? "Cari" : Alamat.aman(t.alamat) ? "Sambungan aman, keterangan situs" : "Sambungan tidak aman, keterangan situs");
         }

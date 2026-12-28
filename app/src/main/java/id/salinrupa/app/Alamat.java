@@ -112,6 +112,12 @@ final class Alamat {
         return h.startsWith("www.") ? h.substring(4) : h;
     }
 
+    /** Nama situs yang panjang dipotong di depan: bagian belakang menentukan siapa pemiliknya. */
+    static String untukBilah(String url) {
+        String s = pendek(url);
+        return s.length() > 26 ? "\u2026" + s.substring(s.length() - 25) : s;
+    }
+
     static boolean aman(String url) {
         return url != null && url.startsWith("https://");
     }

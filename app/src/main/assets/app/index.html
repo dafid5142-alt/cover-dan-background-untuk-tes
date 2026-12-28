@@ -114,7 +114,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--biru);flex:none}
 #hasil .baris{padding:14px 16px calc(16px + var(--ib,env(safe-area-inset-bottom,0px)));align-items:center}#hasil p{flex-basis:100%;margin:0;font-size:15px}
 #hasil .tepi{color:#fff}#hasil .baris .tbl{flex:1 1 130px}
 @media (min-width:760px){.lapis{left:50%;right:auto;transform:translateX(-50%);width:min(560px,100%);bottom:24px;max-height:80%}#layar{object-fit:contain}}
-@media (orientation:landscape) and (max-height:500px){#layar{object-fit:contain}.bawah{inset:56px 0 0 auto;width:236px;padding:4px 8px 10px;align-content:center;background:linear-gradient(90deg,#0000,#000b 40%)}.strip{flex-wrap:wrap;justify-content:center;padding:4px;overflow:visible}.alat{padding:0}.alat .ik{min-width:62px;font-size:13px;padding:0 2px}#petunjuk{right:240px}}
+@media (orientation:landscape) and (max-height:500px){#layar{object-fit:contain}.bawah{inset:56px var(--in,0px) 0 auto;width:236px;padding:4px 8px 10px;align-content:center;background:linear-gradient(90deg,#0000,#000b 40%)}.strip{flex-wrap:wrap;justify-content:center;padding:4px;overflow:visible}.alat{padding:0}.alat .ik{min-width:62px;font-size:13px;padding:0 2px}#petunjuk{right:calc(240px + var(--in,0px))}}
 @media (max-height:620px){.bawah{gap:4px;padding-top:20px}.mode button{min-height:36px}#jepret{width:64px;height:64px}#jepret::before{width:48px;height:48px}.strip button{width:42px;height:52px}}
 </style>
 <section id="kamera" hidden aria-label="Kamera">

@@ -108,7 +108,7 @@ final class Tab {
         s.setDisplayZoomControls(false);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setSupportMultipleWindows(true);
-        s.setJavaScriptCanOpenWindowsAutomatically(true);
+        s.setJavaScriptCanOpenWindowsAutomatically(false);      // jendela baru hanya bila pengguna menyentuh sesuatu
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
@@ -167,8 +167,14 @@ final class Tab {
         galatJudul = galatIsi = galatUrl = null;
     }
 
+    /** Pindah tab: tab yang kameranya dipakai tetap jalan di belakang. */
     void jeda() {
         if (!kameraMenyala()) web.onPause();
+    }
+
+    /** Aplikasi ditinggal: halaman menjadi tersembunyi, lalu skrip kamera melepas kamera HP dan menyambungnya lagi saat kembali. */
+    void tinggal() {
+        web.onPause();
     }
 
     void lanjut() {

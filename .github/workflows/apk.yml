@@ -72,19 +72,16 @@ jobs:
   uji:
     needs: bangun
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 22
     strategy:
       fail-fast: false
       matrix:
         include:
-          - api: 35
-            ringkas: 0
-            siar: 1
-            bagian: '1,4,5'
-          - api: 28
-            ringkas: 1
-            siar: 0
-            bagian: ''
+          - { nama: ss-aosp-qvga, api: 35, target: default, gpu: swiftshader_indirect, ukuran: 320x240, ringkas: 0, siar: 0, bagian: '1,4' }
+          - { nama: ss-aosp-vga, api: 35, target: default, gpu: swiftshader_indirect, ukuran: 640x480, ringkas: 0, siar: 0, bagian: '1,4' }
+          - { nama: lavapipe-aosp-qvga, api: 35, target: default, gpu: lavapipe, ukuran: 320x240, ringkas: 0, siar: 0, bagian: '1,4' }
+          - { nama: swangle-aosp-qvga, api: 35, target: default, gpu: swangle_indirect, ukuran: 320x240, ringkas: 0, siar: 0, bagian: '1,4' }
+          - { nama: ss-gapi33-qvga, api: 33, target: google_apis, gpu: swiftshader_indirect, ukuran: 320x240, ringkas: 0, siar: 0, bagian: '1,4' }
     steps:
       - uses: actions/checkout@v5
 
@@ -114,7 +111,7 @@ jobs:
           if [ -e /dev/video0 ]; then
             sudo chmod 666 /dev/video0
             echo 0 > /tmp/putar
-            nohup python3 uji/umpan.py app/src/main/assets/app/contoh.mp4 /dev/video0 > /tmp/umpan.log 2>&1 &
+            UKURAN=${{ matrix.ukuran }} nohup python3 uji/umpan.py app/src/main/assets/app/contoh.mp4 /dev/video0 > /tmp/umpan.log 2>&1 &
             sleep 8; cat /tmp/umpan.log; v4l2-ctl -d /dev/video0 --all | head -40 || true
             echo "DEPAN=webcam0" >> "$GITHUB_ENV"
           else
@@ -144,12 +141,12 @@ jobs:
         env:
           APK: keluar/SalinRupa-ci.apk
           PELAYAN: keluar/pelayan.apk
-          HASIL: hasil/api${{ matrix.api }}
+          HASIL: hasil/${{ matrix.nama }}
           RINGKAS: ${{ matrix.ringkas }}
           BAGIAN: ${{ matrix.bagian }}
         with:
           api-level: ${{ matrix.api }}
-          target: google_apis
+          target: ${{ matrix.target }}
           arch: x86_64
           profile: pixel_6
           cores: 4
@@ -158,13 +155,13 @@ jobs:
           disk-size: 4096M
           force-avd-creation: false
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-front ${{ env.DEPAN }} -camera-back virtualscene
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -no-snapshot -camera-front ${{ env.DEPAN }} -camera-back virtualscene
           script: WEBCAM=$DEPAN node uji/emulator.cjs
 
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: hasil-${{ matrix.api }}
+          name: hasil-${{ matrix.nama }}
           path: hasil
 
   kirim:

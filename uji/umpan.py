@@ -1,9 +1,10 @@
 # mengirim video wajah buatan ke kamera virtual (v4l2loopback) tanpa putus; arah gambar dibaca dari /tmp/putar (0..3 kali 90 derajat)
-import subprocess, sys, time
+import os, subprocess, sys, time
 vid, dev = sys.argv[1:3]
-W, H, F = 640, 480, 15
-# emulator memotong 360 piksel paling kiri menjadi gambar tegak, jadi wajah ditaruh di tengah bagian itu
-X = {0: '(360-iw)/2', 2: '(360-iw)/2'}
+W, H = map(int, os.environ.get('UKURAN', '640x480').split('x'))
+F = 10
+# emulator memotong 9/16 bagian kiri menjadi gambar tegak, jadi wajah ditaruh di tengah bagian itu
+X = {0: f'({W * 9 // 16}-iw)/2', 2: f'({W * 9 // 16}-iw)/2'}
 N = W * H * 2
 T = {0: 'null', 1: 'transpose=1', 2: 'hflip,vflip', 3: 'transpose=2'}
 K = {}

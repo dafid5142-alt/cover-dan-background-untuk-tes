@@ -6,7 +6,10 @@ const APK=process.env.APK,VID=process.env.VIDEO,WEBCAM=process.env.WEBCAM||'';co
 const jalan=(a,ms)=>execFileSync('adb',a,{maxBuffer:1<<28,stdio:['ignore','pipe','pipe'],timeout:ms});const adb=(...a)=>jalan(a,90000);const sh=(s,ms=60000)=>jalan(['shell',s],ms).toString().trim();
 const RINGKAS=process.env.RINGKAS==='1';const lulus=[],gagal=[],catat=[];const tulis=(...a)=>{const s=a.join(' ');console.log(s);catat.push(s);fs.writeFileSync(H+'/catatan.txt',catat.join('\n')+'\n');};
 const cek=(n,v,x)=>{(v?lulus:gagal).push(n);tulis(v?'  ok   ':'  GAGAL',n,x===undefined?'':JSON.stringify(x).slice(0,420));return v;};
-let nf=0;const foto=async(n,ms=350)=>{await tidur(ms);const b=adb('exec-out','screencap','-p'),f=`${H}/${String(++nf).padStart(2,'0')}_${n}`;fs.writeFileSync(f+'.png',b);try{execFileSync('ffmpeg',['-y','-loglevel','error','-i',f+'.png','-vf','scale=540:-2','-q:v','4',f+'.jpg']);fs.unlinkSync(f+'.png');}catch{}};
+let nf=0;let macet=0;const sehat=async()=>{ // proses aplikasi masih menjawab? bila tidak, ambil jejak semua utasnya
+ if(!pid||macet>1)return;for(let i=0;i<4;i++){try{const c=new AbortController(),j=setTimeout(()=>c.abort(),4000);await (await fetch('http://127.0.0.1:9222/json/version',{signal:c.signal})).text();clearTimeout(j);return;}catch{await tidur(1500);}}
+ const kini=sh(`pidof ${P} || true`).split(' ')[0];tulis('   !!! aplikasi tidak menjawab; pid',pid,'->',kini||'(mati)');macet++;if(kini&&kini!==pid){cdpSiap();return;}if(kini){for(const c of [`debuggerd -b ${kini}`,`kill -3 ${kini}; sleep 4; ls -t /data/anr | head -3; cat /data/anr/$(ls -t /data/anr | head -1)`,`ps -A -o PID,PPID,S,PCPU,NAME | grep -i -E 'salinrupa|webview|chrom' ; top -b -n 1 | head -30`])try{fs.writeFileSync(`${H}/jejak_${macet}_${c.split(' ')[0]}.txt`,jalan(['shell',c],60000));}catch(e){tulis('   jejak gagal',e.message.slice(0,200));}}logcat();};
+const foto=async(n,ms=350)=>{await tidur(ms);const b=adb('exec-out','screencap','-p'),f=`${H}/${String(++nf).padStart(2,'0')}_${n}`;fs.writeFileSync(f+'.png',b);try{execFileSync('ffmpeg',['-y','-loglevel','error','-i',f+'.png','-vf','scale=540:-2','-q:v','4',f+'.jpg']);fs.unlinkSync(f+'.png');}catch{}await sehat();};
 /* isi layar lewat pelayan */
 const isi=()=>new Promise((r,j)=>{const s=net.connect(9333,'127.0.0.1');let d='';s.on('connect',()=>s.write('isi\n'));s.on('data',b=>d+=b);s.on('end',()=>{try{r(JSON.parse(d||'[]'));}catch(e){r([]);}});s.on('error',()=>r([]));setTimeout(()=>{s.destroy();r([]);},9000);});
 // kotak "aplikasi lain tidak merespons" dari emulator yang lambat ditutup dulu; milik aplikasi ini sendiri dicatat sebagai kegagalan
@@ -23,7 +26,7 @@ const simpanPng=async(p,ek,n)=>{try{fs.writeFileSync(`${H}/${n}.png`,Buffer.from
 const UTAMA=/assets\/app\/index/,TES=/assets\/tes\//,SITUS=/localhost:810\d\/situs/;
 const izinHp=async(ms=6000)=>{const y=await tunggu(/^(While using the app|Allow|Only this time|Saat aplikasi digunakan)$/i,ms);if(y){await foto('izin_hp',100);await ketuk(/^(While using the app|Allow|Saat aplikasi digunakan)$/i);await tidur(500);}return !!y;};
 const buka=async u=>{sh(`am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d '${u}' ${P}`);await tidur(900);};
-const bagian=async(n,f)=>{tulis('\n'+n);try{await f();}catch(e){cek(n+' (berhenti)',false,e.message);await foto('galat');}};
+const PILIH=(process.env.BAGIAN||'').split(',').filter(Boolean);const bagian=async(n,f)=>{if(PILIH.length&&!PILIH.includes(n.split('.')[0]))return;tulis('\n'+n);try{await f();}catch(e){cek(n+' (berhenti)',false,e.message);await foto('galat');}};
 const logcat=()=>{const s=adb('logcat','-d','-v','time').toString();fs.writeFileSync(H+'/logcat.txt',s.split('\n').filter(l=>/salinrupa|SalinRupa|AndroidRuntime|FATAL|chromium|cr_|WebView|CameraService|ANR in/i.test(l)).slice(-2500).join('\n'));return s;};
 const terkunci=async(ms=25000)=>{const t=Date.now();let k;while(Date.now()-t<ms){k=await jalankan(UTAMA,"(()=>{const k=SalinRupa.keadaan;return {alfa:+k.alfa.toFixed(2),buram:+k.buram.toFixed(2),iter:k.iterasi,sumber:SalinRupa.S.sumber&&SalinRupa.S.sumber.jenis,w:document.getElementById('layar').width,h:document.getElementById('layar').height}})()").catch(e=>({e:e.message}));if(k&&k.alfa>.9&&k.buram<.1)return k;await tidur(400);}tulis('   (belum terkunci',JSON.stringify(k)+')');return null;};
 
@@ -31,7 +34,7 @@ const terkunci=async(ms=25000)=>{const t=Date.now();let k;while(Date.now()-t<ms)
  const A=await mulai(path.join(__dirname,'halaman'),{},8101),B=await mulai(path.join(__dirname,'halaman'),{'content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; media-src 'self'; frame-ancestors *; require-trusted-types-for 'script'; trusted-types 'none'"},8102);
  adb('wait-for-device');for(const p of [8101,8102])adb('reverse','tcp:'+p,'tcp:'+p);adb('forward','tcp:9333','localabstract:pelayan-salinrupa');
  tulis('Android',sh('getprop ro.build.version.release'),'API',sh('getprop ro.build.version.sdk'),'| WebView',(sh('dumpsys webviewupdate').match(/Current WebView package[^\n]*/)||[''])[0]);
- sh('settings put global hide_error_dialogs 1');sh('settings put secure immersive_mode_confirmations confirmed');for(let i=0;i<40&&sh('getprop sys.boot_completed')!=='1';i++)await tidur(1500);await tidur(RINGKAS?6000:25000);
+ try{adb('root');await tidur(3000);adb('wait-for-device');}catch{}for(const p of [8101,8102])adb('reverse','tcp:'+p,'tcp:'+p);adb('forward','tcp:9333','localabstract:pelayan-salinrupa');sh('settings put global hide_error_dialogs 1');sh('settings put secure immersive_mode_confirmations confirmed');for(let i=0;i<40&&sh('getprop sys.boot_completed')!=='1';i++)await tidur(1500);await tidur(RINGKAS?6000:25000);
  adb('install','-r','-g',process.env.PELAYAN);const pel=spawn('adb',['shell','am','instrument','-w','id.salinrupa.pelayan/.Pelayan'],{stdio:'ignore'});await tidur(2500);
  adb('install','-r',APK);adb('logcat','-c');
 

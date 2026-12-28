@@ -79,8 +79,12 @@ jobs:
         include:
           - api: 35
             ringkas: 0
+            siar: 1
+            bagian: '1,4,5'
           - api: 28
             ringkas: 1
+            siar: 0
+            bagian: ''
     steps:
       - uses: actions/checkout@v5
 
@@ -129,6 +133,12 @@ jobs:
             head -12 "$R/Toren1BD.posters"
           fi
 
+      - name: Siarkan hasil sementara
+        if: matrix.siar == 1
+        env:
+          TOKEN: ${{ github.token }}
+        run: nohup bash uji/siar.sh > /tmp/siar.log 2>&1 &
+
       - name: Uji di emulator
         uses: reactivecircus/android-emulator-runner@v2
         env:
@@ -136,6 +146,7 @@ jobs:
           PELAYAN: keluar/pelayan.apk
           HASIL: hasil/api${{ matrix.api }}
           RINGKAS: ${{ matrix.ringkas }}
+          BAGIAN: ${{ matrix.bagian }}
         with:
           api-level: ${{ matrix.api }}
           target: google_apis

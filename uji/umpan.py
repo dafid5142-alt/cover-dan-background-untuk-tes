@@ -2,12 +2,14 @@
 import subprocess, sys, time
 vid, dev = sys.argv[1:3]
 W, H, F = 640, 480, 15
+# emulator memotong 360 piksel paling kiri menjadi gambar tegak, jadi wajah ditaruh di tengah bagian itu
+X = {0: '(360-iw)/2', 2: '(360-iw)/2'}
 N = W * H * 2
 T = {0: 'null', 1: 'transpose=1', 2: 'hflip,vflip', 3: 'transpose=2'}
 K = {}
 for k, t in T.items():
     f = f'/tmp/umpan{k}.yuv'
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', vid, '-vf', f'fps={F},{t},scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=0x1264b0', '-pix_fmt', 'yuyv422', '-f', 'rawvideo', f], check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', vid, '-vf', f'fps={F},{t},scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:{X.get(k, "(ow-iw)/2")}:(oh-ih)/2:color=0x1264b0', '-pix_fmt', 'yuyv422', '-f', 'rawvideo', f], check=True)
     K[k] = open(f, 'rb').read()
 p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'yuyv422', '-s', f'{W}x{H}', '-r', str(F), '-i', '-', '-f', 'v4l2', '-pix_fmt', 'yuyv422', dev], stdin=subprocess.PIPE)
 print('umpan jalan', flush=True)

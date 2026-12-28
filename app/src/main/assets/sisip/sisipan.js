@@ -40,8 +40,9 @@
   const genap = v => Math.max(2, Math.round(v / 2) * 2);
 
   class Sesi {
-    constructor(G, asal) {
-      this.M = G.Muka; this.asal = asal; this.id = dasar + '.' + ++nomor; this.keluaran = []; this.usai = false;
+    constructor(G, asal, perangkat, syarat) {
+      this.M = G.Muka; this.asal = asal; this.perangkat = perangkat;
+      { const { facingMode: _f, ...x } = syarat && typeof syarat === 'object' ? syarat : {}, id = asli.getSettings.call(asal).deviceId; this.syarat = id ? Object.assign(x, { deviceId: { exact: id } }) : syarat; } this.id = dasar + '.' + ++nomor; this.keluaran = []; this.usai = false;
       const p = kolam.pop(); if (p && !p.R.mati && !p.R.gl.isContextLost()) { this.kanvas = p.kanvas; this.R = p.R; } else { this.kanvas = document.createElement('canvas'); this.kanvas.width = 640; this.kanvas.height = 480; this.R = new G.Penyaring(this.kanvas); this.R.pakaiGambar(G.gambar); }
       this.L = new G.Muka.Pelacak();
       const k = () => { const c = document.createElement('canvas'); return [c, c.getContext('2d', { willReadFrequently: true })]; };
@@ -56,7 +57,7 @@
       if (this.asal.readyState === 'ended') throw new Error('kamera terputus');
       this.tMulai = performance.now(); this.langkah(this.tMulai);
       const fps = asli.getSettings.call(this.asal).frameRate || 30, keluar = this.kanvas.captureStream(Math.min(60, Math.max(15, Math.round(fps)))).getVideoTracks()[0];
-      hidup.add(this); this.daftar(keluar); this.asal.addEventListener('ended', () => this.putus());
+      hidup.add(this); this.daftar(keluar); this.asal.addEventListener('ended', () => this.sambungLagi());
       this.tDenyut = performance.now(); this.jam = requestAnimationFrame(this.denyut); this.penjaga = setInterval(() => { const t = performance.now(); if (t - this.tDenyut > 130) { cancelAnimationFrame(this.jam); this.denyut(t); } }, 66);
       kirim({ t: 'nyala', id: this.id }); this.kabar = setInterval(() => kirim({ t: 'nyala', id: this.id }), 5000);
       return keluar;
@@ -65,7 +66,7 @@
     // putaran utama; penjaga mengambil alih saat halaman tersembunyi
     denyut = t => {
       if (this.usai) return; this.tDenyut = performance.now(); this.jam = requestAnimationFrame(this.denyut);
-      if (this.asal.readyState === 'ended') return this.putus(); if (this.periksa() || this.R.sibuk()) return;
+      if (this.periksa()) return; if (this.asal.readyState === 'ended') { this.sambungLagi(); return; } if (this.menyambung || this.R.sibuk()) return;
       const el = this.el; if (el.paused) el.play().catch(() => {}); if (el.readyState < 2) return;
       if (el.requestVideoFrameCallback && !this.minta) { this.minta = true; el.requestVideoFrameCallback(() => { this.baru = true; this.minta = false; }); }
       const c = el.currentTime; if (!this.baru && (el.requestVideoFrameCallback && !document.hidden || c === this.tVid) && t - this.tLalu < 220) return;
@@ -97,11 +98,27 @@
       // perangkat lambat: turunkan ukuran sekali saja di awal supaya ukuran video tidak berubah-ubah di tengah panggilan
       if (this.nBeban >= 0) { this.beban += performance.now() - t0 + this.R.lamaGPU; const n = ++this.nBeban, r = this.beban / n, k = Math.min(W, H); if (n >= 8 && r > 160 && k > 400) { this.skala = Math.max(.4, 360 / k); this.nBeban = -1; } else if (n >= 40) { if (r > 55 && k > 400) this.skala = .7; this.nBeban = -1; } }
     }
+    // Aplikasi ditinggal ke layar lain: kamera HP dilepas. Jalur yang dipegang situs dibiarkan hidup supaya panggilan tidak putus
+    tersembunyi() { clearTimeout(this.rehat); if (document.hidden) this.rehat = setTimeout(() => { if (document.hidden && !this.usai) { asli.stop.call(this.asal); this.sambungLagi(); } }, 1200); }
+    async sambungLagi() {
+      if (this.usai || this.menyambung) return; this.menyambung = true; const tunda = ms => new Promise(r => setTimeout(r, ms));
+      for (let i = 0; i < 4 && !this.usai; i++) {
+        while (document.hidden && !this.usai) await new Promise(r => { document.addEventListener('visibilitychange', r, { once: true }); setTimeout(r, 3000); });
+        await tunda(i ? 900 : 200); if (this.usai) break; if (document.hidden) { i--; continue; }
+        try {
+          const j = await tanya({ t: 'buka' }, 20000); if (j.cara !== 'saring') break; this.pakaiAtur(j.atur);
+          const s = await asli.gum.call(this.perangkat, { video: this.syarat }), v = s.getVideoTracks()[0]; if (this.usai) { asli.stop.call(v); return; }
+          this.asal = v; v.addEventListener('ended', () => { if (this.asal === v) this.sambungLagi(); }); this.akhir = null; this.tLihat = -1e9; this.alfa = 0; this.buram = this.tanpa ? 0 : 1; this.tMulai = this.tJelas = performance.now(); this.minta = false; this.baru = true;
+          this.el.srcObject = new MediaStream([v]); await this.el.play().catch(() => {}); this.menyambung = false; return;
+        } catch (e) { if (e && e.name === 'NotAllowedError') break; }
+      }
+      this.menyambung = false; this.putus();
+    }
     periksa() { if (this.keluaran.every(j => j.readyState === 'ended')) { this.tutup(); return true; } return false; }
     // kamera hilang atau dimatikan dari aplikasi: situs diberi tahu lewat kejadian "ended"
     putus() { if (this.usai) return; const k = this.keluaran.filter(j => j.readyState !== 'ended'); this.tutup(); for (const j of k) { asli.stop.call(j); j.dispatchEvent(new Event('ended')); } }
     tutup() {
-      if (this.usai) return; this.usai = true; cancelAnimationFrame(this.jam); clearInterval(this.penjaga); clearInterval(this.kabar); hidup.delete(this); asli.stop.call(this.asal); if (this.el) { this.el.pause(); this.el.srcObject = null; }
+      if (this.usai) return; this.usai = true; cancelAnimationFrame(this.jam); clearTimeout(this.rehat); clearInterval(this.penjaga); clearInterval(this.kabar); hidup.delete(this); asli.stop.call(this.asal); if (this.el) { this.el.pause(); this.el.srcObject = null; }
       for (const j of this.jepret.splice(0)) j.tidak(new DOMException('Kamera sudah dimatikan', 'InvalidStateError'));
       if (kolam.length) this.R.lepas(); else kolam.push({ kanvas: this.kanvas, R: this.R }); kirim({ t: 'mati', id: this.id });
     }
@@ -113,6 +130,7 @@
     constructor(j) { this.j = j; this.id = dasar + '.' + ++nomor; this.kabar = setInterval(() => this.cek(), 1000); this.n = 0; hidup.add(this); this.cek(); }
     cek() { if (this.j.readyState === 'ended') { clearInterval(this.kabar); hidup.delete(this); kirim({ t: 'mati', id: this.id }); } else if (this.n++ % 5 === 0) kirim({ t: 'nyala', id: this.id, asli: true }); }
     pakaiAtur() {}
+    tersembunyi() {}
     putus() { asli.stop.call(this.j); this.j.dispatchEvent(new Event('ended')); this.cek(); }
   }
   async function ambil(perangkat, c) {
@@ -121,11 +139,12 @@
     if (j.cara !== 'saring') throw new DOMException('Permission denied', 'NotAllowedError');
     const mesin = siapkanMesin(); mesin.catch(() => {});
     const s = await asli.gum.call(perangkat, c), v = s.getVideoTracks()[0]; if (!v) return s; let S = null;
-    try { S = new Sesi(await mesin, v); const k = await S.mulai(j.atur); return new MediaStream([...s.getAudioTracks(), k]); }
+    try { S = new Sesi(await mesin, v, perangkat, c.video); const k = await S.mulai(j.atur); return new MediaStream([...s.getAudioTracks(), k]); }
     catch (e) { if (S) S.tutup(); for (const t of s.getTracks()) asli.stop.call(t); kirim({ t: 'gagal', sebab: String(e && e.message || e).slice(0, 200) }); throw new DOMException('Could not start video source', 'NotReadableError'); }
   }
 
   /* ---------- pasang di halaman ---------- */
+  document.addEventListener('visibilitychange', () => { for (const s of hidup) s.tersembunyi(); });
   const tambal = (P, n, buat) => { const d = P && Object.getOwnPropertyDescriptor(P, n); if (!d) return; if (typeof d.value === 'function') Object.defineProperty(P, n, Object.assign({}, d, { value: buat(d.value) })); else if (d.get) Object.defineProperty(P, n, Object.assign({}, d, { get: buat(d.get) })); };
   tambal(MD, 'getUserMedia', a => function getUserMedia(c) { return c && c.video ? ambil(this, c) : a.apply(this, arguments); });
   for (const n of ['getUserMedia', 'webkitGetUserMedia']) tambal(window.Navigator && Navigator.prototype, n, a => function (c, ya, tidak) { if (!c || !c.video) return a.apply(this, arguments); this.mediaDevices.getUserMedia(c).then(ya, tidak); });

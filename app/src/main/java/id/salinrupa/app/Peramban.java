@@ -83,6 +83,7 @@ final class Peramban {
     private final ArrayDeque<Tanya> antre = new ArrayDeque<>();
     private Tanya ditanya;
     private Lembar lembarIzin;
+    private boolean lembarGagal;
 
     Peramban(UtamaActivity act) {
         this.act = act;
@@ -897,10 +898,14 @@ final class Peramban {
 
     void filterGagal(Tab t, String sebab) {
         android.util.Log.w("SalinRupa", "filter gagal: " + sebab);
-        if (t != aktif || !terlihat()) return;
-        Lembar l = new Lembar(act, "Filter tidak bisa dijalankan di sini", null);
+        if (t != aktif || !terlihat() || lembarGagal) return;
+        lembarGagal = true;
+        Lembar l = new Lembar(act, "Filter tidak bisa dijalankan di sini", () -> lembarGagal = false);
         l.paragraf("Kameranya tidak dibuka supaya wajah aslimu tidak terkirim. Muat ulang halaman, lalu coba lagi.");
-        l.tombol("Tutup", null, "Muat ulang", t::muatUlang);
+        l.tombol("Tutup", () -> lembarGagal = false, "Muat ulang", () -> {
+            lembarGagal = false;
+            t.muatUlang();
+        });
         act.tampilkan(l);
     }
 

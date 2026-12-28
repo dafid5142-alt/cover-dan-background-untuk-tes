@@ -201,6 +201,12 @@
   { const a = $('asli'), on = e => { e.preventDefault(); S.asli = true; perluGambar = true; }, off = () => { if (S.asli) { S.asli = false; perluGambar = true; } }; a.addEventListener('pointerdown', on); for (const n of ['pointerup', 'pointercancel', 'pointerleave', 'blur']) a.addEventListener(n, off); a.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') on(e); }); a.addEventListener('keyup', off); a.addEventListener('contextmenu', e => e.preventDefault()); }
   { let x0 = null, y0 = 0; layar.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; if (!$('setelan').hidden) $('sTutup').click(); }); layar.addEventListener('pointerup', e => { if (x0 === null) return; const d = e.clientX - x0, v = Math.abs(e.clientY - y0); x0 = null; if (Math.abs(d) < 60 || v > Math.abs(d) * .7 || rek) return; const n = Object.keys(MUKA); gantiFilter(n[(n.indexOf(S.filter) + (d < 0 ? 1 : -1) + n.length) % n.length]); }); layar.addEventListener('pointercancel', () => { x0 = null; }); }
   addEventListener('keydown', e => { if (e.key !== 'Escape' || !S.buka) return; if (!$('hasil').hidden) buangHasil(); else if (!$('setelan').hidden) $('sTutup').click(); else keMenu(); });
+  // aplikasi ditinggal: kamera dilepas supaya bisa dipakai aplikasi lain, lalu dinyalakan lagi saat kembali
+  let nyalaLagi = false, jamLepas = 0;
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(jamLepas); if (document.hidden) { if (S.buka && S.sumber && S.sumber.jenis === 'kamera') jamLepas = setTimeout(() => { if (document.hidden && S.buka && aliran) { nyalaLagi = true; if (rek) rek.stop(); lepasSumber(); } }, 1200); }
+    else if (nyalaLagi) { nyalaLagi = false; if (S.buka && !S.sumber) nyalakanKamera(); }
+  });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (rek) rek.stop(); } else if (S.buka && S.sumber && S.sumber.jenis !== 'foto') { video.play().catch(() => {}); tLihat = Math.max(tLihat, performance.now() - 200); } });
 
   // siapkan mesin saat senggang supaya kamera cepat terbuka

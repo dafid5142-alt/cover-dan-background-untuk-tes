@@ -79,6 +79,10 @@ public final class UtamaActivity extends Activity {
         akar.addView(muka.wadah, new FrameLayout.LayoutParams(Tampilan.ISI, Tampilan.ISI));
         akar.addView(peramban.wadah, new FrameLayout.LayoutParams(Tampilan.ISI, Tampilan.ISI));
         peramban.wadah.setVisibility(View.GONE);
+        akar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);        // tanpa ini pembaca layar bisa tetap mengingat isi layar lama
+        ViewCompat.setAccessibilityPaneTitle(muka.wadah, "Menu muka");
+        ViewCompat.setAccessibilityPaneTitle(peramban.wadah, "Browser");
+        sembunyikanLatar(false);
         bilah(true);
         if (!Tab.didukung()) akar.post(this::webViewLama);
         if (lama == null || !lama.getBoolean("dibuka")) olahIntent(getIntent());
@@ -189,7 +193,7 @@ public final class UtamaActivity extends Activity {
 
     /** Pembaca layar hanya membaca lembar yang terbuka, bukan halaman di belakangnya. */
     private void sembunyikanLatar(boolean ya) {
-        int n = ya ? View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO;
+        int n = ya ? View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS : View.IMPORTANT_FOR_ACCESSIBILITY_YES;
         if (muka != null) muka.wadah.setImportantForAccessibility(n);
         if (peramban != null) peramban.wadah.setImportantForAccessibility(n);
     }

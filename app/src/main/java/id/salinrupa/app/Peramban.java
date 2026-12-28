@@ -37,6 +37,11 @@ import android.widget.Space;
 import android.widget.Switch;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.core.view.AccessibilityDelegateCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+
 import java.net.URISyntaxException;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -95,6 +100,14 @@ final class Peramban {
         wadah.setBackgroundColor(act.getColor(R.color.kertas));
         wadah.setFocusableInTouchMode(true);        // supaya kolom alamat tidak merebut fokus sendiri
         wadah.setClickable(true);
+        ViewCompat.setAccessibilityDelegate(wadah, new AccessibilityDelegateCompat() {
+            @Override
+            public void onInitializeAccessibilityNodeInfo(@NonNull View v, @NonNull AccessibilityNodeInfoCompat i) {
+                super.onInitializeAccessibilityNodeInfo(v, i);
+                i.setClickable(false);          // bagi pembaca layar ini hanya wadah, bukan tombol
+                i.setFocusable(false);
+            }
+        });
 
         /* bilah atas */
         LinearLayout bilah = new LinearLayout(act);

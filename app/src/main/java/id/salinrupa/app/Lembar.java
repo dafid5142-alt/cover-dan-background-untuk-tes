@@ -11,6 +11,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import androidx.core.view.ViewCompat;
+
 /** Lembar yang naik dari bawah layar: pilihan muka, izin kamera, menu, dan pertanyaan singkat. */
 @SuppressLint("ViewConstructor")
 final class Lembar extends FrameLayout {
@@ -19,6 +21,7 @@ final class Lembar extends FrameLayout {
     private final LinearLayout panel;
     private final ScrollView gulir;
     private final Runnable saatBatal;
+    private final String nama;
     private boolean selesai;
     /** Diisi UtamaActivity: dijalankan setelah lembar dilepas dari layar. */
     Runnable saatLepas;
@@ -26,6 +29,7 @@ final class Lembar extends FrameLayout {
     Lembar(Context c, String judul, Runnable saatBatal) {
         super(c);
         this.saatBatal = saatBatal;
+        nama = judul == null ? "Menu" : judul;
         setBackgroundColor(0x99000000);
         setOnClickListener(v -> tutup(true));
         setContentDescription("Tutup");
@@ -114,9 +118,9 @@ final class Lembar extends FrameLayout {
         setAlpha(0);
         animate().alpha(1).setDuration(130).start();
         panel.setTranslationY(Tampilan.dp(getContext(), 60));
-        panel.animate().translationY(0).setDuration(170).start();
+        // nama lembar dibacakan pembaca layar, dan isi layar yang diingatnya diperbarui, setelah lembar berhenti bergerak
+        panel.animate().translationY(0).setDuration(170).withEndAction(() -> ViewCompat.setAccessibilityPaneTitle(panel, nama)).start();
         requestFocus();
-        announceForAccessibility("Lembar terbuka");
     }
 
     void tutup(boolean batal) {

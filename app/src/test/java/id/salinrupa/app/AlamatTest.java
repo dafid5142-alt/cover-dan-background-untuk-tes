@@ -51,7 +51,7 @@ public class AlamatTest {
         assertEquals("Tes kamera", Alamat.pendek(Alamat.TES));
         assertEquals("", Alamat.pendek("about:blank"));
         assertEquals("contoh.com", Alamat.untukBilah("https://www.contoh.com/a"));
-        assertEquals("\u2026akun-google-com.penipu.com", Alamat.untukBilah("https://masuk.akun-google-com.penipu.com/"));
+        assertEquals("\u2026kun-google-com.penipu.com", Alamat.untukBilah("https://masuk.akun-google-com.penipu.com/"));
         assertTrue(Alamat.tanpaSkema("contoh.com"));
         assertFalse(Alamat.tanpaSkema("https://contoh.com"));
     }

@@ -1,0 +1,247 @@
+12-28 14:24:35.897 W/GCM     ( 2082): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:id.salinrupa.app flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-28 14:24:35.897 W/GCM     ( 2082): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:id.salinrupa.app flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-28 14:24:35.901 I/ChromeSync( 2517): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:id.salinrupa.app flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-28 14:24:35.915 D/ImsResolver( 2185): maybeAddedImsService, packageName: id.salinrupa.app
+12-28 14:24:35.919 I/ChromeSync( 2517): [Persistence,AffiliationManager] One of affiliation or grouping data for android://BJKYrY0dxmxRBkS8U5gDVOpRy1lIzUbrGCdxFlrjtMogK4UKlg_h6i28kd9ehflgYgIwg5-eQwbbHU62El6ukw==@id.salinrupa.app/ was not found. Marking affiliation data as stale...
+12-28 14:24:35.926 I/ActivityManager( 1922): START u0 {flg=0x10000000 cmp=id.salinrupa.app/.UtamaActivity} from uid 0
+12-28 14:24:35.954 W/d.salinrupa.ap( 4380): Unexpected CPU variant for X86 using defaults: x86_64
+12-28 14:24:35.960 I/ActivityManager( 1922): Start proc 4380:id.salinrupa.app/u0a87 for activity id.salinrupa.app/.UtamaActivity
+12-28 14:24:36.087 I/WebViewFactory( 4380): Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+12-28 14:24:36.090 I/d.salinrupa.ap( 4380): The ClassLoaderContext is a special shared library.
+12-28 14:24:36.267 I/cr_LibraryLoader( 4380): Time to load native libraries: 2 ms (timestamps 7075-7077)
+12-28 14:24:36.276 E/cr_VariationsUtils( 4380): Failed reading seed file "/data/user/0/id.salinrupa.app/app_webview/variations_seed_new": /data/user/0/id.salinrupa.app/app_webview/variations_seed_new (No such file or directory)
+12-28 14:24:36.276 E/cr_VariationsUtils( 4380): Failed reading seed file "/data/user/0/id.salinrupa.app/app_webview/variations_seed": /data/user/0/id.salinrupa.app/app_webview/variations_seed (No such file or directory)
+12-28 14:24:36.278 I/chromium( 4380): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-28 14:24:36.278 I/cr_LibraryLoader( 4380): Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+12-28 14:24:36.287 W/cr_ChildProcLH( 4380): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+12-28 14:24:36.291 I/cr_BrowserStartup( 4380): Initializing chromium process, singleProcess=false
+12-28 14:24:36.291 I/ActivityManager( 1922): Start proc 4411:com.android.chrome:webview_service/u0a76 for service com.android.chrome/org.chromium.android_webview.services.VariationsSeedServer
+12-28 14:24:36.292 W/webview_servic( 4411): Unexpected CPU variant for X86 using defaults: x86_64
+12-28 14:24:36.303 I/ActivityManager( 1922): Start proc 4421:com.android.chrome:sandboxed_process0/u0i0 for webview_service id.salinrupa.app/org.chromium.content.app.SandboxedProcessService0
+12-28 14:24:36.308 I/webview_servic( 4411): The ClassLoaderContext is a special shared library.
+12-28 14:24:36.332 I/cr_ChildProcessService( 4421): Creating new ChildProcessService pid=4421
+12-28 14:24:36.366 W/cr_media( 4380): Requires BLUETOOTH permission
+12-28 14:24:36.407 W/cr_MediaCodecUtil( 4380): HW encoder for video/avc is not available on this device.
+12-28 14:24:36.456 E/cr_VariationsUtils( 4411): Failed reading seed file "/data/user/0/com.android.chrome/app_webview/variations_seed": /data/user/0/com.android.chrome/app_webview/variations_seed (No such file or directory)
+12-28 14:24:36.462 I/cr_LibraryLoader( 4421): Time to load native libraries: 0 ms (timestamps 7272-7272)
+12-28 14:24:36.463 I/chromium( 4421): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-28 14:24:36.463 I/cr_LibraryLoader( 4421): Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+12-28 14:24:36.530 I/cr_VariationsSeedFetch( 4411): Fetched first run seed in 64 ms
+12-28 14:24:36.787 I/ActivityManager( 1922): Displayed id.salinrupa.app/.UtamaActivity: +849ms
+12-28 14:24:36.802 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: Splash Screen id.salinrupa.app#0
+12-28 14:24:36.802 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: Splash Screen id.salinrupa.app#0
+12-28 14:24:36.821 W/cr_CrashFileManager( 4380): /data/user/0/id.salinrupa.app/cache/WebView/Crash Reports does not exist or is not a directory
+12-28 14:24:37.708 W/BroadcastQueue( 1922): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:id.salinrupa.app flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-28 14:24:37.710 W/BroadcastQueue( 1922): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:id.salinrupa.app flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-28 14:24:37.710 W/BroadcastQueue( 1922): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:id.salinrupa.app flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-28 14:24:37.710 W/BroadcastQueue( 1922): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:id.salinrupa.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-28 14:24:37.710 W/BroadcastQueue( 1922): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:id.salinrupa.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-28 14:24:37.710 W/BroadcastQueue( 1922): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:id.salinrupa.app flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-28 14:24:40.386 D/AndroidRuntime( 4560): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:24:40.413 D/AndroidRuntime( 4560): Calling main entry com.android.commands.input.Input
+12-28 14:24:40.416 D/AndroidRuntime( 4560): Shutting down VM
+12-28 14:24:41.927 D/AndroidRuntime( 4595): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:24:41.955 D/AndroidRuntime( 4595): Calling main entry com.android.commands.input.Input
+12-28 14:24:41.958 D/AndroidRuntime( 4595): Shutting down VM
+12-28 14:24:42.087 D/ProfileInstaller( 4380): Installing profile for id.salinrupa.app
+12-28 14:24:42.388 D/AndroidRuntime( 4615): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:24:42.415 D/AndroidRuntime( 4615): Calling main entry com.android.commands.input.Input
+12-28 14:24:42.417 D/AndroidRuntime( 4615): Shutting down VM
+12-28 14:24:43.907 I/cr_CronetLibraryLoader( 4770): Cronet version: 83.0.4103.60, arch: x86_64
+12-28 14:24:44.958 D/AndroidRuntime( 4920): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:24:44.993 D/AndroidRuntime( 4920): Calling main entry com.android.commands.input.Input
+12-28 14:24:44.996 D/AndroidRuntime( 4920): Shutting down VM
+12-28 14:24:45.003 I/AndroidRuntime( 4920): NOTE: attach of thread 'Binder:4920_2' failed
+12-28 14:24:45.469 I/ActivityManager( 1922): Start proc 5002:com.android.chrome/u0a76 for service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService
+12-28 14:24:45.593 I/ActivityManager( 1922): Killing 4411:com.android.chrome:webview_service/u0a76 (adj 906): empty #17
+12-28 14:24:45.955 I/aopq    ( 2082): Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-28 14:24:48.597 D/AndroidRuntime( 5437): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:24:48.625 D/AndroidRuntime( 5437): Calling main entry com.android.commands.input.Input
+12-28 14:24:48.628 D/AndroidRuntime( 5437): Shutting down VM
+12-28 14:24:49.054 D/AndroidRuntime( 5452): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:24:49.082 D/AndroidRuntime( 5452): Calling main entry com.android.commands.input.Input
+12-28 14:24:49.092 D/AndroidRuntime( 5452): Shutting down VM
+12-28 14:24:49.813 I/ActivityManager( 1922): Force stopping id.salinrupa.app appid=10087 user=0: from pid 5473
+12-28 14:24:49.813 I/ActivityManager( 1922): Killing 4380:id.salinrupa.app/u0a87 (adj 0): stop id.salinrupa.app
+12-28 14:24:49.814 W/ActivityManager( 1922): Force removing ActivityRecord{8bc8e4c u0 id.salinrupa.app/.UtamaActivity t6}: app died, no saved state
+12-28 14:24:49.814 I/cr_ChildProcessService( 4421): Destroying ChildProcessService pid=4421
+12-28 14:24:49.977 I/ActivityManager( 1922): START u0 {flg=0x10000000 cmp=id.salinrupa.app/.UtamaActivity} from uid 0
+12-28 14:24:50.024 I/ActivityManager( 1922): Start proc 5482:id.salinrupa.app/u0a87 for activity id.salinrupa.app/.UtamaActivity
+12-28 14:24:50.033 W/d.salinrupa.ap( 5482): Unexpected CPU variant for X86 using defaults: x86_64
+12-28 14:24:50.271 I/WebViewFactory( 5482): Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+12-28 14:24:50.273 I/d.salinrupa.ap( 5482): The ClassLoaderContext is a special shared library.
+12-28 14:24:50.287 I/cr_LibraryLoader( 5482): Time to load native libraries: 1 ms (timestamps 1096-1097)
+12-28 14:24:50.291 I/chromium( 5482): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-28 14:24:50.291 I/cr_LibraryLoader( 5482): Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+12-28 14:24:50.312 E/cr_VariationsUtils( 5482): Failed reading seed file "/data/user/0/id.salinrupa.app/app_webview/variations_seed": /data/user/0/id.salinrupa.app/app_webview/variations_seed (No such file or directory)
+12-28 14:24:50.329 I/cr_BrowserStartup( 5482): Initializing chromium process, singleProcess=false
+12-28 14:24:50.329 W/cr_ChildProcLH( 5482): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+12-28 14:24:50.346 I/ActivityManager( 1922): Start proc 5515:com.android.chrome:sandboxed_process0/u0i1 for webview_service id.salinrupa.app/org.chromium.content.app.SandboxedProcessService0
+12-28 14:24:50.425 I/cr_ChildProcessService( 5515): Creating new ChildProcessService pid=5515
+12-28 14:24:50.454 W/cr_media( 5482): Requires BLUETOOTH permission
+12-28 14:24:50.553 W/cr_MediaCodecUtil( 5482): HW encoder for video/avc is not available on this device.
+12-28 14:24:50.585 I/cr_LibraryLoader( 5515): Time to load native libraries: 0 ms (timestamps 1395-1395)
+12-28 14:24:50.586 I/chromium( 5515): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-28 14:24:50.586 I/cr_LibraryLoader( 5515): Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+12-28 14:24:50.845 I/ActivityManager( 1922): Displayed id.salinrupa.app/.UtamaActivity: +852ms
+12-28 14:24:50.869 W/cr_CrashFileManager( 5482): /data/user/0/id.salinrupa.app/cache/WebView/Crash Reports does not exist or is not a directory
+12-28 14:24:52.447 D/AndroidRuntime( 5593): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:24:52.523 D/AndroidRuntime( 5593): Calling main entry com.android.commands.monkey.Monkey
+12-28 14:24:52.523 W/Monkey  ( 5593): args: [-p, id.salinrupa.app, --pct-syskeys, 0, --pct-appswitch, 2, --throttle, 60, -s, 11, -v, 1500]
+12-28 14:24:52.523 W/Monkey  ( 5593):  arg: "id.salinrupa.app"
+12-28 14:24:52.523 W/Monkey  ( 5593): data="id.salinrupa.app"
+12-28 14:24:52.535 I/Monkey  ( 5593): :AllowPackage: id.salinrupa.app
+12-28 14:24:52.556 I/Monkey  ( 5593): :Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=id.salinrupa.app/.UtamaActivity;end
+12-28 14:24:52.556 I/ActivityManager( 1922): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=id.salinrupa.app/.UtamaActivity} from uid 0
+12-28 14:24:52.556 I/Monkey  ( 5593):     // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=id.salinrupa.app/.UtamaActivity } in package id.salinrupa.app
+12-28 14:24:53.186 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:24:53.222 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:24:53.222 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:24:53.287 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:24:53.348 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:24:53.409 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:24:53.470 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:24:53.552 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:24:53.552 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:24:53.709 D/SurfaceFlinger( 1759): duplicate layer name: changing Surface(name=fb274b4 AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity)/@0x488934d - animation-leash to Surface(name=fb274b4 AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity)/@0x488934d - animation-leash#1
+12-28 14:24:53.745 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:24:53.745 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:24:54.602 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 1 line
+12-28 14:24:54.603 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:24:54.603 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:24:54.752 I/cr_CronetLibraryLoader( 5636): Cronet version: 83.0.4103.60, arch: x86_64
+12-28 14:24:54.958 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:24:54.958 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:24:56.113 D/ProfileInstaller( 5482): Skipping profile installation for id.salinrupa.app
+12-28 14:24:56.985 D/SurfaceFlinger( 1759): duplicate layer name: changing Surface(name=3348f59 AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity)/@0x8b9e085 - animation-leash to Surface(name=3348f59 AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity)/@0x8b9e085 - animation-leash#1
+12-28 14:24:57.007 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:24:57.007 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:24:57.007 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: Surface(name=3348f59 AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity)/@0x8b9e085 - animation-leash#1
+12-28 14:24:57.007 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: Surface(name=3348f59 AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity)/@0x8b9e085 - animation-leash#1
+12-28 14:24:58.502 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:24:58.502 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:24:59.547 D/SurfaceFlinger( 1759): duplicate layer name: changing Surface(name=a329dcb AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity)/@0x9a339a8 - animation-leash to Surface(name=a329dcb AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity)/@0x9a339a8 - animation-leash#1
+12-28 14:24:59.594 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:24:59.594 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:00.582 I/LatinIme( 2961): onActivate() : EditorInfo = Package = id.salinrupa.app : Type = Text : Learning = Disable : Suggestion = Show : AutoCorrection = Disable : Microphone = Show : Incognito = Disable
+12-28 14:25:00.828 W/Conv2QueryExtension( 2961): Conv2Query not enabled due to current app [id.salinrupa.app] not in whitelist
+12-28 14:25:01.057 D/SurfaceFlinger( 1759): duplicate layer name: changing Surface(name=87c8c55 AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity)/@0xf34afa4 - animation-leash to Surface(name=87c8c55 AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity)/@0xf34afa4 - animation-leash#1
+12-28 14:25:01.090 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:01.090 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:02.085 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:02.094 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:02.179 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:02.240 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:02.351 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:02.351 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:02.522 W/Conv2QueryExtension( 2961): Conv2Query not enabled due to current app [id.salinrupa.app] not in whitelist
+12-28 14:25:02.749 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 4 lines
+12-28 14:25:02.859 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:02.862 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:02.862 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:03.014 I/LatinIme( 2961): onActivate() : EditorInfo = Package = id.salinrupa.app : Type = URI : Learning = Disable : Suggestion = Hide : AutoCorrection = Disable : Microphone = Show : Incognito = Disable
+12-28 14:25:03.084 W/Conv2QueryExtension( 2961): Conv2Query not enabled due to current app [id.salinrupa.app] not in whitelist
+12-28 14:25:03.897 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:03.897 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:04.487 W/ErrorProcessor( 2880): onFatalError, processing error from engine(4)
+12-28 14:25:04.908 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:04.908 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:04.908 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:04.908 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:06.568 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:06.568 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:07.498 I/Monkey  ( 5593): :Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=id.salinrupa.app/.UtamaActivity;end
+12-28 14:25:07.501 I/ActivityManager( 1922): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=id.salinrupa.app/.UtamaActivity} from uid 0
+12-28 14:25:07.501 I/Monkey  ( 5593):     // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=id.salinrupa.app/.UtamaActivity } in package id.salinrupa.app
+12-28 14:25:08.628 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:08.628 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:08.787 I/LatinIme( 2961): onActivate() : EditorInfo = Package = id.salinrupa.app : Type = Text : Learning = Enable : Suggestion = Hide : AutoCorrection = Enable : Microphone = Show : Incognito = Disable
+12-28 14:25:08.800 W/Conv2QueryExtension( 2961): Conv2Query not enabled due to current app [id.salinrupa.app] not in whitelist
+12-28 14:25:09.205 I/LatinIme( 2961): onActivate() : EditorInfo = Package = id.salinrupa.app : Type = Text : Learning = Disable : Suggestion = Hide : AutoCorrection = Disable : Microphone = Show : Incognito = Disable
+12-28 14:25:09.313 W/Conv2QueryExtension( 2961): Conv2Query not enabled due to current app [id.salinrupa.app] not in whitelist
+12-28 14:25:09.536 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:09.632 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 4 lines
+12-28 14:25:09.734 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:09.801 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:09.880 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:09.949 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:10.079 I/Monkey  ( 5593): :Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=id.salinrupa.app/.UtamaActivity;end
+12-28 14:25:10.080 I/ActivityManager( 1922): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=id.salinrupa.app/.UtamaActivity} from uid 0
+12-28 14:25:10.080 I/Monkey  ( 5593):     // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=id.salinrupa.app/.UtamaActivity } in package id.salinrupa.app
+12-28 14:25:10.087 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:10.226 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 4 lines
+12-28 14:25:10.324 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:10.354 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:10.416 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:10.478 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:10.551 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:10.633 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:10.634 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:11.834 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:11.834 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:12.243 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:12.301 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:12.404 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:12.404 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:12.727 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:12.727 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:14.467 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:14.469 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:14.674 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:14.674 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:15.656 W/NotificationService( 1922): Toast already killed. pkg=id.salinrupa.app callback=android.app.ITransientNotification$Stub$Proxy@30b97f7
+12-28 14:25:16.691 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:16.728 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:16.896 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 4 lines
+12-28 14:25:16.946 I/d.salinrupa.ap( 5482): Background concurrent copying GC freed 46640(2MB) AllocSpace objects, 2(104KB) LOS objects, 50% free, 2MB/4MB, paused 53us total 112.773ms
+12-28 14:25:17.131 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 5 lines
+12-28 14:25:17.145 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 5 lines
+12-28 14:25:17.180 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:17.180 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:17.986 I/Monkey  ( 5593): :Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=id.salinrupa.app/.UtamaActivity;end
+12-28 14:25:17.986 I/ActivityManager( 1922): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=id.salinrupa.app/.UtamaActivity} from uid 0
+12-28 14:25:17.986 I/Monkey  ( 5593):     // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=id.salinrupa.app/.UtamaActivity } in package id.salinrupa.app
+12-28 14:25:18.910 I/LatinIme( 2961): onActivate() : EditorInfo = Package = id.salinrupa.app : Type = URI : Learning = Disable : Suggestion = Hide : AutoCorrection = Disable : Microphone = Show : Incognito = Disable
+12-28 14:25:19.106 W/Conv2QueryExtension( 2961): Conv2Query not enabled due to current app [id.salinrupa.app] not in whitelist
+12-28 14:25:19.436 I/chromium( 5482): [INFO:CONSOLE(249)] "Uncaught ReferenceError: globalThis is not defined", source: https://www.googletagmanager.com/gtag/js?id=G-H30R9PNQFN (249)
+12-28 14:25:20.607 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:20.634 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:20.634 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:21.760 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:21.760 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:22.678 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:22.819 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:22.819 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:23.424 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 7 lines
+12-28 14:25:23.534 I/chatty  ( 5482): uid=10087(id.salinrupa.app) identical 1 line
+12-28 14:25:23.562 D/SurfaceFlinger( 1759): duplicate layer name: changing Surface(name=5f007a7 AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity)/@0xbb25454 - animation-leash to Surface(name=5f007a7 AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity)/@0xbb25454 - animation-leash#1
+12-28 14:25:23.600 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:23.600 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:23.894 I/PackageManager.DexOptimizer( 1922): Running dexopt (dexoptNeeded=1) on: /data/app/id.salinrupa.pelayan-iZiPjInqskFtnvylc8IdzQ==/base.apk pkg=id.salinrupa.pelayan isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/id.salinrupa.pelayan-iZiPjInqskFtnvylc8IdzQ==/oat classLoaderContext=PCL[]
+12-28 14:25:23.919 V/installed( 1765): DexInv: --- BEGIN '/data/app/id.salinrupa.pelayan-iZiPjInqskFtnvylc8IdzQ==/base.apk' ---
+12-28 14:25:23.939 I/dex2oat ( 5936): /system/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --compiler-filter=verify --debuggable --classpath-dir=/data/app/id.salinrupa.pelayan-iZiPjInqskFtnvylc8IdzQ== --class-loader-context=PCL[] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-28 14:25:24.042 V/installed( 1765): DexInv: --- END '/data/app/id.salinrupa.pelayan-iZiPjInqskFtnvylc8IdzQ==/base.apk' (success) ---
+12-28 14:25:24.047 I/BackgroundDexOptService( 1922): Pinning optimized code {com.google.android.gms, id.salinrupa.pelayan}
+12-28 14:25:24.911 I/Monkey  ( 5593): :Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=id.salinrupa.app/.UtamaActivity;end
+12-28 14:25:24.911 I/ActivityManager( 1922): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=id.salinrupa.app/.UtamaActivity} from uid 0
+12-28 14:25:24.912 I/Monkey  ( 5593):     // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=id.salinrupa.app/.UtamaActivity } in package id.salinrupa.app
+12-28 14:25:25.708 I/chatty  ( 5482): uid=10087(id.salinrupa.app) RenderThread identical 9 lines
+12-28 14:25:25.809 I/AndroidRuntime( 5593): VM exiting with result code 0.
+12-28 14:25:25.867 W/SurfaceFlinger( 1759): Attempting to set client state on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:25.867 W/SurfaceFlinger( 1759): Attempting to destroy on removed layer: AtchDlg:id.salinrupa.app/id.salinrupa.app.UtamaActivity#0
+12-28 14:25:26.997 E/adbd    ( 3362): failed to connect to socket 'localabstract:webview_devtools_remote_4380': Connection refused
+12-28 14:25:27.823 I/chromium( 5482): [INFO:CONSOLE(148)] "Unrecognized feature: 'clipboard-write'.", source: https://www.youtube.com/s/player/e03ac44d/www-widgetapi.vflset/www-widgetapi.js (148)
+12-28 14:25:27.823 I/chromium( 5482): [INFO:CONSOLE(148)] "Unrecognized feature: 'picture-in-picture'.", source: https://www.youtube.com/s/player/e03ac44d/www-widgetapi.vflset/www-widgetapi.js (148)
+12-28 14:25:27.823 I/chromium( 5482): [INFO:CONSOLE(148)] "Unrecognized feature: 'web-share'.", source: https://www.youtube.com/s/player/e03ac44d/www-widgetapi.vflset/www-widgetapi.js (148)
+12-28 14:25:28.140 I/chromium( 5482): [INFO:CONSOLE(0)] "Unrecognized Content-Security-Policy directive 'require-trusted-types-for'.
+12-28 14:25:28.140 I/chromium( 5482): ", source: https://www.youtube.com/embed/8ce9jv91beQ?origin=https%3A%2F%2Fdevelopers.google.com&autoplay&controls&embed_domain&enablejsapi=1&end&hl&showinfo&start&video-id=8ce9jv91beQ&widgetid=1&forigin=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fspecialty%2Finternational%2Flocalized-versions&aoriginsup=1&gporigin=https%3A%2F%2Fsupport.google.com%2Fwebsearch%2Fanswer%2F13511324%3Fsjid%3D3205616524930285132-NA&vf=1 (0)
+12-28 14:25:28.345 I/chromium( 5482): [INFO:CONSOLE(0)] "Unrecognized Content-Security-Policy directive 'require-trusted-types-for'.
+12-28 14:25:28.345 I/chromium( 5482): ", source: https://feedback-pa.clients6.google.com/static/proxy.html?usegapi=1&jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.en.smUXTMp7CeY.O%2Fd%3D1%2Frs%3DAHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A%2Fm%3D__features__#parent=https%3A%2F%2Fdevelopers.google.com&rpctoken=912026096 (0)
+12-28 14:25:28.501 E/adbd    ( 3362): failed to connect to socket 'localabstract:webview_devtools_remote_4380': Connection refused
+12-28 14:25:29.143 I/chromium( 5482): [INFO:CONSOLE(177)] "Uncaught ReferenceError: queueMicrotask is not defined", source: https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/am=AAAAAAABAMAB/d=1/excm=base,root/rs=AGKMywGZz7XbavbtMBMvtMYYwoYJhsComg/m=root,base (177)
+12-28 14:25:29.218 I/chromium( 5482): [INFO:CONSOLE(0)] "[Report Only] Refused to load the image 'android-webview-video-poster:default_video_poster/-6673717852697056708' because it violates the following Content Security Policy directive: "img-src https://youtube.com https://*.youtube.com https://youtu.be https://www.youtubekids.com https://www.youtube-nocookie.com https://www.youtubeeducation.com https://*.ytimg.com https://*.ggpht.com https://gstatic.com https://*.gstatic.com https://lh3.google.com https://lh4.google.com https://lh5.google.com https://lh6.google.com https://lh7-eu.google.com https://lh7-qw.google.com https://lh7-rt.google.com https://lh7-us.google.com https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com https://lh7-eu.googleusercontent.com https://lh7-qw.googleusercontent.com https://lh7-rt.googleusercontent.com https://lh7-us.googleusercontent.com https://play-lh.googleusercontent.com https://yt3.googleusercontent.com https://yt4.googleusercontent.com https://*.playables.usercontent.goog https://*.allownetworkplayables.usercontent.goog https://*.h5games.usercontent.goog https://donate.static.usercontent.goog https://www.googleadservices.com https://*.doubleclick.net https://*.googlesyndication.com https://*.2mdn.net https://*.googlevideo.com https://www.googletagmanager.com https://video.google.com https://youtube.googleapis.com https://inputtools.google.com https://translate.google.com https://translate.googleapis.com https://clients1.google.com https://accounts.google.com blob: https://www.google.ad https://www.google.ae https://www.google.al https://www.google.am https://www.google.as https://www.google.at https://www.google.az https://www.google.ba https://www.google.be https://www.google.bf https://www.google.bg https://www.google.bi https://www.google.bj https://www.google.bs https://www.google.bt https://www.google.by https://www.google.ca https://www.google.cd https://www.google.cf https://www.google.cg https://www.google.ch https://www.google.ci https://www.google.cl https://www.google.cm https://www.google.cn https://www.google.co.ao https://www.google.co.bw https://www.google.co.ck https://www.google.co.cr https://www.google.co.id https://www.google.co.il https://www.google.co.im https://www.google.co.in https://www.google.co.je https://www.google.co.jp https://www.google.co.ke https://www.google.co.kr https://www.google.co.ls https://www.google.co.ma https://www.google.co.mz https://www.google.co.nz https://www.google.co.th https://www.google.co.tz https://www.google.co.ug https://www.google.co.uk https://www.google.co.uz https://www.google.co.ve https://www.google.co.vi https://www.google.co.za https://www.google.co.zm https://www.google.co.zw https://www.google.com https://www.google.com.af https://www.google.com.ag https://www.google.com.ai https://www.google.com.ar https://www.google.com.au https://www.google.com.bd https://www.google.com.bh https://www.google.com.bn https://www.google.com.bo https://www.google.com.br https://www.google.com.bz https://www.google.com.cn https://www.google.com.co https://www.google.com.cu https://www.google.com.cy https://www.google.com.do https://www.google.com.ec https://www.google.com.eg https://www.google.com.et https://www.google.com.fj https://www.google.com.gh https://www.google.com.gi https://www.google.com.gt https://www.google.com.hk https://www.google.com.jm https://www.google.com.kh https://www.google.com.kw https://www.google.com.lb https://www.google.com.ly https://www.google.com.mm https://www.google.com.mt https://www.google.com.mx https://www.google.com.my https://www.google.com.na https://www.google.com.ng https://www.google.com.ni https://www.google.com.np https://www.google.com.om https://www.google.com.pa https://www.google.com.pe https://www.google.com.pg https://www.google.com.ph https://www.google.com.pk https://www.google.com.pr https://www.google.com.py https://www.google.com.qa https://www.google.com.sa https://www.google.com.sb https://www.goog
+12-28 14:25:29.405 E/chromium( 5482): [ERROR:web_contents_delegate.cc(175)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+12-28 14:25:29.405 E/chromium( 5482): [ERROR:web_contents_delegate.cc(175)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+12-28 14:25:29.407 W/cr_media( 5482): Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-28 14:25:30.004 E/adbd    ( 3362): failed to connect to socket 'localabstract:webview_devtools_remote_4380': Connection refused
+12-28 14:25:31.506 E/adbd    ( 3362): failed to connect to socket 'localabstract:webview_devtools_remote_4380': Connection refused

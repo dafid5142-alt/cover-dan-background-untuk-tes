@@ -1,0 +1,42 @@
+Android 13 API 33 | WebView Current WebView package (name, version): (com.google.android.webview, 109.0.5414.123)
+   layanan Google tenang setelah 101 detik
+
+1. menu
+   TotalTime: 1595
+  ok    halaman menu dimuat 
+  ok    jembatan Android ada 
+  ok    huruf Archivo terpasang 
+  ok    jarak bilah status terisi 
+
+4. browser dan halaman tes
+  ok    halaman awal browser menunjukkan muka 
+  ok    pertanyaan izin situs 
+  ok    situs menerima kamera terfilter {"label":"camera2 0, facing back (Salin Rupa)","w":720,"h":1280,"laju":"2"}
+   skrip di halaman {"jembatan":"object","gum":"function getUserMedia(c) { return c && c.video ? ambil(this, c) : a.ap","kanvas":"function"}
+  ok    unduhan ditanyakan 
+  ok    foto dari situs masuk ke Download "Row: 0 _display_name=tes-kamera.jpg, _size=41265"
+  ok    nama halaman yang memakai kamera 
+  ok    kamera situs dimatikan dari aplikasi 
+
+5. situs biasa, CSP ketat, iframe, panggilan video
+  ok    situs biasa: halaman terbuka 
+  ok    situs biasa: ditanya izin 
+  ok    situs biasa: kamera terfilter diterima {"ms":4823,"l":"camera2 0, facing back (Salin Rupa)","a":1}
+   ketajaman gambar [0,[],[]]
+  ok    panggilan video: lawan bicara menerima gambar {"w":240,"h":320,"k":23,"kodek":"libvpx"}
+  ok    CSP ketat: halaman terbuka 
+  ok    CSP ketat: ditanya izin 
+  ok    CSP ketat: kamera terfilter diterima {"ms":4090,"l":"camera2 0, facing back (Salin Rupa)","a":1}
+   ketajaman gambar [0,[],[]]
+  ok    iframe beda alamat: ditanya 
+  ok    iframe beda alamat: kamera terfilter {"l":"camera2 0, facing back (Salin Rupa)"}
+
+6. jalan pintas ke kamera asli dan situs pemeriksa identitas
+  ok    iframe kosong tidak bisa mengambil kamera asli diam-diam {"ditanya":true,"asli":true,"r":"galat NotAllowedError"}
+  ok    situs pemeriksa identitas: ditanya untuk wajah asli 
+  ok    situs pemeriksa identitas: kamera asli, bukan filter "camera2 0, facing back"
+  ok    tidak ada aplikasi mogok ["12-28 14:27:55.805 D/AndroidRuntime( 7734): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<","12-28 14:27:55.821 I/AndroidRuntime( 7734): Using default boot image","12-28 14:27:55.821 I/AndroidRuntime( 7734): Leaving lock profiling enabled","12-28 14:27:55.997 D/AndroidRuntime( 7734): Calling main entry com.android.commands.content.Content","12-28 14:27:56.011 D/AndroidRuntime( 7734): Shutting down VM
+  ok    tidak ada layar macet (ANR) 0
+   FATAL di seluruh sistem: 0
+
+25 lulus, 0 gagal []

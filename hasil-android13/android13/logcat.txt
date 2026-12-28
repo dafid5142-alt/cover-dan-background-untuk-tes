@@ -1,0 +1,532 @@
+12-28 14:26:50.804 D/ImsResolver( 1067): maybeAddedImsService, packageName: id.salinrupa.app
+12-28 14:26:50.819 D/MediaPlayerList( 1032): Name of package changed: id.salinrupa.app
+12-28 14:26:50.826 D/CarrierSvcBindHelper( 1067): onPackageModified: id.salinrupa.app
+12-28 14:26:50.826 D/ImsResolver( 1067): maybeAddedImsService, packageName: id.salinrupa.app
+12-28 14:26:50.834 E/VerityUtils(  510): Failed to measure fs-verity, errno 1: /data/app/~~B0aZBSoQyWmSWRPhDOvlTA==/id.salinrupa.app-II5qCvLLNDVqAC0hfrVsTw==/base.apk
+12-28 14:26:50.837 I/BlockstoreStorage( 5881): Clearing Blockstore Data for package id.salinrupa.app [CONTEXT service_id=258 ]
+12-28 14:26:50.850 I/ProximityAuth( 5822): [RecentAppsMediator] Package added: (user=UserHandle{0}) id.salinrupa.app
+12-28 14:26:50.895 I/ActivityTaskManager(  510): START u0 {flg=0x10000000 cmp=id.salinrupa.app/.UtamaActivity} from uid 0
+12-28 14:26:50.968 D/CoreBackPreview(  510): Window{282af8b u0 Splash Screen id.salinrupa.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d6ab967, mPriority=0}
+12-28 14:26:50.984 I/ActivityManager(  510): Start proc 7383:id.salinrupa.app/u0a175 for next-top-activity {id.salinrupa.app/id.salinrupa.app.UtamaActivity}
+12-28 14:26:50.995 I/d.salinrupa.app( 7383): Using CollectorTypeCC GC.
+12-28 14:26:50.996 W/d.salinrupa.app( 7383): Unexpected CPU variant for x86: x86_64.
+12-28 14:26:50.996 W/d.salinrupa.app( 7383): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-28 14:26:51.069 I/AiAiEcho( 1795): EchoSearch: AppFetcherImpl is initialized with [19] apps [time=51, reason=id.salinrupa.app is added]
+12-28 14:26:51.206 D/nativeloader( 7383): Configuring classloader-namespace for other apk /data/app/~~B0aZBSoQyWmSWRPhDOvlTA==/id.salinrupa.app-II5qCvLLNDVqAC0hfrVsTw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~B0aZBSoQyWmSWRPhDOvlTA==/id.salinrupa.app-II5qCvLLNDVqAC0hfrVsTw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/id.salinrupa.app
+12-28 14:26:51.259 V/GraphicsEnvironment( 7383): ANGLE Developer option for 'id.salinrupa.app' set to: 'default'
+12-28 14:26:51.259 V/GraphicsEnvironment( 7383): ANGLE GameManagerService for id.salinrupa.app: false
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): Exception in upload method
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): com.google.android.apps.gsa.shared.r.d: Error code: 262182
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.i(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:12)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.j.a(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.j.a(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.j.a(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.j.a(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.c.a(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:17)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.i(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:12)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.j.a(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.c.a(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.cd.g.a.f.e(PG:2)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at java.lang.Thread.run(Thread.java:1012)
+12-28 14:26:51.321 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-28 14:26:51.326 I/WebViewFactory( 7383): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-28 14:26:51.337 W/d.salinrupa.app( 7383): Entry not found
+12-28 14:26:51.338 D/nativeloader( 7383): Configuring classloader-namespace for other apk /data/app/~~qBlpNnElJZsmfG9FGvQRdA==/com.google.android.trichromelibrary_541412337-Ob6aqm06Kge5SvyDc4PLlw==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~jUKHD8kS3yc-6NnSNuvagw==/com.google.android.webview-qqYrEq4mwTKRaOwLMd5AoA==/lib/x86_64:/data/app/~~jUKHD8kS3yc-6NnSNuvagw==/com.google.android.webview-qqYrEq4mwTKRaOwLMd5AoA==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~qBlpNnElJZsmfG9FGvQRdA==/com.google.android.trichromelibrary_541412337-Ob6aqm06Kge5SvyDc4PLlw==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-28 14:26:51.341 D/nativeloader( 7383): Configuring classloader-namespace for other apk /data/app/~~jUKHD8kS3yc-6NnSNuvagw==/com.google.android.webview-qqYrEq4mwTKRaOwLMd5AoA==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~jUKHD8kS3yc-6NnSNuvagw==/com.google.android.webview-qqYrEq4mwTKRaOwLMd5AoA==/lib/x86_64:/data/app/~~jUKHD8kS3yc-6NnSNuvagw==/com.google.android.webview-qqYrEq4mwTKRaOwLMd5AoA==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~qBlpNnElJZsmfG9FGvQRdA==/com.google.android.trichromelibrary_541412337-Ob6aqm06Kge5SvyDc4PLlw==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-28 14:26:51.492 I/cr_WVCFactoryProvider( 7383): Loaded version=109.0.5414.123 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-28 14:26:51.543 I/cr_VariationsUtils( 7383): Failed reading seed file "/data/user/0/id.salinrupa.app/app_webview/variations_seed_new"
+12-28 14:26:51.544 I/cr_VariationsUtils( 7383): Failed reading seed file "/data/user/0/id.salinrupa.app/app_webview/variations_seed"
+12-28 14:26:51.554 I/cr_VariationsUtils( 7383): Requesting new seed from IVariationsSeedServer
+12-28 14:26:51.561 I/cr_LibraryLoader( 7383): Successfully loaded native library
+12-28 14:26:51.561 I/cr_CachingUmaRecorder( 7383): Flushed 9 samples from 9 histograms.
+12-28 14:26:51.623 I/ActivityManager(  510): Start proc 7419:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {id.salinrupa.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-28 14:26:51.692 I/cr_WebViewApkApp( 7419): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-28 14:26:51.693 I/cr_ChildProcessService( 7419): Creating new ChildProcessService pid=7419
+12-28 14:26:51.794 E/chromium( 7383): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/id.salinrupa.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-28 14:26:51.794 E/chromium( 7383): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-28 14:26:51.794 E/chromium( 7383): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/id.salinrupa.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-28 14:26:51.794 E/chromium( 7383): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-28 14:26:51.806 I/ActivityManager(  510): Start proc 7458:com.google.android.webview:webview_apk/u0a123 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-28 14:26:51.813 I/iew:webview_apk( 7458): Using CollectorTypeCC GC.
+12-28 14:26:51.814 W/iew:webview_apk( 7458): Unexpected CPU variant for x86: x86_64.
+12-28 14:26:51.814 W/iew:webview_apk( 7458): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-28 14:26:51.824 D/ConnectivityService(  510): requestNetwork for uid/pid:10175/7383 activeRequest: null callbackRequest: 153 [NetworkRequest [ REQUEST id=154, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10175 RequestorUid: 10175 RequestorPkg: id.salinrupa.app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-28 14:26:51.825 D/WifiNetworkFactory(  510): got request NetworkRequest [ REQUEST id=154, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10175 RequestorUid: 10175 RequestorPkg: id.salinrupa.app UnderlyingNetworks: Null] ]
+12-28 14:26:51.825 D/UntrustedWifiNetworkFactory(  510): got request NetworkRequest [ REQUEST id=154, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10175 RequestorUid: 10175 RequestorPkg: id.salinrupa.app UnderlyingNetworks: Null] ]
+12-28 14:26:51.825 D/OemPaidWifiNetworkFactory(  510): got request NetworkRequest [ REQUEST id=154, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10175 RequestorUid: 10175 RequestorPkg: id.salinrupa.app UnderlyingNetworks: Null] ]
+12-28 14:26:51.826 D/MultiInternetWifiNetworkFactory(  510): got request NetworkRequest [ REQUEST id=154, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10175 RequestorUid: 10175 RequestorPkg: id.salinrupa.app UnderlyingNetworks: Null] ]
+12-28 14:26:51.857 W/iew:webview_apk( 7458): Entry not found
+12-28 14:26:51.857 D/nativeloader( 7458): Configuring classloader-namespace for other apk /data/app/~~qBlpNnElJZsmfG9FGvQRdA==/com.google.android.trichromelibrary_541412337-Ob6aqm06Kge5SvyDc4PLlw==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~jUKHD8kS3yc-6NnSNuvagw==/com.google.android.webview-qqYrEq4mwTKRaOwLMd5AoA==/lib/x86_64:/data/app/~~jUKHD8kS3yc-6NnSNuvagw==/com.google.android.webview-qqYrEq4mwTKRaOwLMd5AoA==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~qBlpNnElJZsmfG9FGvQRdA==/com.google.android.trichromelibrary_541412337-Ob6aqm06Kge5SvyDc4PLlw==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-28 14:26:51.859 D/nativeloader( 7458): Configuring classloader-namespace for other apk /data/app/~~jUKHD8kS3yc-6NnSNuvagw==/com.google.android.webview-qqYrEq4mwTKRaOwLMd5AoA==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~jUKHD8kS3yc-6NnSNuvagw==/com.google.android.webview-qqYrEq4mwTKRaOwLMd5AoA==/lib/x86_64:/data/app/~~jUKHD8kS3yc-6NnSNuvagw==/com.google.android.webview-qqYrEq4mwTKRaOwLMd5AoA==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~qBlpNnElJZsmfG9FGvQRdA==/com.google.android.trichromelibrary_541412337-Ob6aqm06Kge5SvyDc4PLlw==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-28 14:26:51.865 V/GraphicsEnvironment( 7458): ANGLE Developer option for 'com.google.android.webview' set to: 'default'
+12-28 14:26:51.865 V/GraphicsEnvironment( 7458): ANGLE GameManagerService for com.google.android.webview: false
+12-28 14:26:51.867 I/cr_WebViewApkApp( 7458): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_apk
+12-28 14:26:51.875 W/cr_media( 7383): BLUETOOTH_CONNECT permission is missing.
+12-28 14:26:51.875 W/cr_media( 7383): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-28 14:26:51.885 I/cr_LibraryLoader( 7419): Successfully loaded native library
+12-28 14:26:51.885 I/cr_CachingUmaRecorder( 7419): Flushed 3 samples from 3 histograms.
+12-28 14:26:51.906 I/cr_LibraryLoader( 7458): Successfully loaded native library
+12-28 14:26:51.974 D/CoreBackPreview(  510): Window{1bcc77e u0 id.salinrupa.app/id.salinrupa.app.UtamaActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4d0f818, mPriority=0}
+12-28 14:26:52.128 W/cr_AWNetworkFetcherTask( 7458): IOException during downloadToFile.
+12-28 14:26:52.128 W/cr_AWNetworkFetcherTask( 7458): java.io.IOException: Cleartext HTTP traffic to edgedl.me.gvt1.com not permitted
+12-28 14:26:52.128 W/cr_AWNetworkFetcherTask( 7458): 	at com.android.okhttp.HttpHandler$CleartextURLFilter.checkURLPermitted(HttpHandler.java:127)
+12-28 14:26:52.128 W/cr_AWNetworkFetcherTask( 7458): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:462)
+12-28 14:26:52.128 W/cr_AWNetworkFetcherTask( 7458): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+12-28 14:26:52.128 W/cr_AWNetworkFetcherTask( 7458): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+12-28 14:26:52.128 W/cr_AWNetworkFetcherTask( 7458): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-28 14:26:52.129 W/cr_AWNetworkFetcherTask( 7458): IOException during downloadToFile.
+12-28 14:26:52.129 W/cr_AWNetworkFetcherTask( 7458): java.io.IOException: Cleartext HTTP traffic to redirector.gvt1.com not permitted
+12-28 14:26:52.129 W/cr_AWNetworkFetcherTask( 7458): 	at com.android.okhttp.HttpHandler$CleartextURLFilter.checkURLPermitted(HttpHandler.java:127)
+12-28 14:26:52.129 W/cr_AWNetworkFetcherTask( 7458): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:462)
+12-28 14:26:52.129 W/cr_AWNetworkFetcherTask( 7458): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+12-28 14:26:52.129 W/cr_AWNetworkFetcherTask( 7458): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+12-28 14:26:52.129 W/cr_AWNetworkFetcherTask( 7458): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-28 14:26:52.307 W/cr_AWNetworkFetcherTask( 7458): IOException during downloadToFile.
+12-28 14:26:52.307 W/cr_AWNetworkFetcherTask( 7458): java.io.IOException: Cleartext HTTP traffic to edgedl.me.gvt1.com not permitted
+12-28 14:26:52.307 W/cr_AWNetworkFetcherTask( 7458): 	at com.android.okhttp.HttpHandler$CleartextURLFilter.checkURLPermitted(HttpHandler.java:127)
+12-28 14:26:52.307 W/cr_AWNetworkFetcherTask( 7458): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:462)
+12-28 14:26:52.307 W/cr_AWNetworkFetcherTask( 7458): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+12-28 14:26:52.307 W/cr_AWNetworkFetcherTask( 7458): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+12-28 14:26:52.307 W/cr_AWNetworkFetcherTask( 7458): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-28 14:26:52.419 W/cr_AWNetworkFetcherTask( 7458): IOException during downloadToFile.
+12-28 14:26:52.419 W/cr_AWNetworkFetcherTask( 7458): java.io.IOException: Cleartext HTTP traffic to edgedl.me.gvt1.com not permitted
+12-28 14:26:52.419 W/cr_AWNetworkFetcherTask( 7458): 	at com.android.okhttp.HttpHandler$CleartextURLFilter.checkURLPermitted(HttpHandler.java:127)
+12-28 14:26:52.419 W/cr_AWNetworkFetcherTask( 7458): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:462)
+12-28 14:26:52.419 W/cr_AWNetworkFetcherTask( 7458): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+12-28 14:26:52.419 W/cr_AWNetworkFetcherTask( 7458): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+12-28 14:26:52.419 W/cr_AWNetworkFetcherTask( 7458): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-28 14:26:52.517 I/ActivityTaskManager(  510): Displayed id.salinrupa.app/.UtamaActivity: +1s595ms
+12-28 14:26:52.539 D/CoreBackPreview(  510): Window{282af8b u0 Splash Screen id.salinrupa.app EXITING}: Setting back callback null
+12-28 14:26:52.544 I/GoogleInputMethodService( 1632): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=id.salinrupa.app fieldId=-1 fieldName=null extras=null}, false)
+12-28 14:26:52.550 I/cr_VariationsUtils( 3110): Throttling seed download job
+12-28 14:26:52.550 I/cr_VariationsUtils( 3110): Writing new seed to app's data directory
+12-28 14:26:52.597 W/InputManager-JNI(  510): Input channel object '282af8b Splash Screen id.salinrupa.app (client)' was disposed without first being removed with the input manager!
+12-28 14:26:56.257 I/GoogleInputMethodService( 1632): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=id.salinrupa.app fieldId=-1 fieldName=null extras=null}, false)
+12-28 14:26:57.955 D/ProfileInstaller( 7383): Installing profile for id.salinrupa.app
+12-28 14:26:59.859 D/ContentCapturePerUserService(  510): Notified activity assist data for activity: Token{95fc7c8 ActivityRecord{9573061 u0 id.salinrupa.app/.UtamaActivity} t9}} without a session Id
+12-28 14:27:02.173 V/GrantPermissionsViewModel( 4852): Logged buttons presented and clicked permissionGroupName=android.permission-group.CAMERA uid=10175 selectedPrecision=0 package=id.salinrupa.app presentedButtons=44 clickedButton=4 sessionId=-982323860068465116 targetSdk=35
+12-28 14:27:02.175 V/GrantPermissionsViewModel( 4852): Permission grant result requestId=-982323860068465116 callingUid=10175 callingPackage=id.salinrupa.app permission=android.permission.CAMERA isImplicit=false result=4
+12-28 14:27:02.306 I/GoogleInputMethodService( 1632): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=id.salinrupa.app fieldId=-1 fieldName=null extras=null}, false)
+12-28 14:27:02.483 I/CameraService(  437): CameraService::connect call (PID 7383 "id.salinrupa.app", camera ID 0) and Camera API version 2
+12-28 14:27:02.494 I/Camera2ClientBase(  437): Camera 0: Opened. Client: id.salinrupa.app (PID 7383, UID 10175)
+12-28 14:27:02.494 I/CameraService(  437): makeClient: Camera2 API, override to portrait 0
+12-28 14:27:02.541 V/CameraService_proxy(  510): The activity is N or above and claims to support resizeable-activity. Crop-rotate-scale is disabled.
+12-28 14:27:02.543 E/cr_VideoCapture( 7383): CameraDevice.StateCallback onOpened
+12-28 14:27:02.657 E/cr_MediaCodecUtil( 7383): Decoder for type video/av01 is not supported on this device [requireSoftware=false, requireHardware=true].
+12-28 14:27:47.842 I/GoogleInputMethodService( 1632): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=id.salinrupa.app fieldId=-1 fieldName=null extras=null}, false)
+12-28 14:27:53.574 W/MediaProvider( 1793): Ignoring mutation of date_expires from id.salinrupa.app
+12-28 14:27:55.805 D/AndroidRuntime( 7734): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:27:55.821 I/AndroidRuntime( 7734): Using default boot image
+12-28 14:27:55.821 I/AndroidRuntime( 7734): Leaving lock profiling enabled
+12-28 14:27:55.997 D/AndroidRuntime( 7734): Calling main entry com.android.commands.content.Content
+12-28 14:27:56.011 D/AndroidRuntime( 7734): Shutting down VM
+12-28 14:27:57.579 W/NotificationService(  510): Toast already killed. pkg=id.salinrupa.app token=android.os.BinderProxy@a5466d1
+12-28 14:28:10.012 I/CameraService(  437): disconnect: Disconnected client for camera 0 for PID 7383
+12-28 14:28:11.769 I/ActivityTaskManager(  510): START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=http://localhost:8101/... flg=0x10000000 pkg=id.salinrupa.app cmp=id.salinrupa.app/.UtamaActivity} from uid 0
+12-28 14:28:11.792 I/GoogleInputMethodService( 1632): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=id.salinrupa.app fieldId=-1 fieldName=null extras=null}, false)
+12-28 14:28:12.769 W/cr_media( 7383): Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-28 14:28:12.780 I/Camera2ClientBase(  437): Closed Camera 0. Client was: id.salinrupa.app (PID 7383, UID 10175)
+12-28 14:28:12.807 W/cr_media( 7383): Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-28 14:28:14.604 V/GrantPermissionsViewModel( 4852): Logged buttons presented and clicked permissionGroupName=android.permission-group.MICROPHONE uid=10175 selectedPrecision=0 package=id.salinrupa.app presentedButtons=44 clickedButton=4 sessionId=-3803351418499299616 targetSdk=35
+12-28 14:28:14.607 V/GrantPermissionsViewModel( 4852): Permission grant result requestId=-3803351418499299616 callingUid=10175 callingPackage=id.salinrupa.app permission=android.permission.RECORD_AUDIO isImplicit=false result=4
+12-28 14:28:14.671 I/GoogleInputMethodService( 1632): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=id.salinrupa.app fieldId=-1 fieldName=null extras=null}, false)
+12-28 14:28:14.746 I/CameraService(  437): CameraService::connect call (PID 7383 "id.salinrupa.app", camera ID 0) and Camera API version 2
+12-28 14:28:14.746 I/Camera2ClientBase(  437): Camera 0: Opened. Client: id.salinrupa.app (PID 7383, UID 10175)
+12-28 14:28:14.746 I/CameraService(  437): makeClient: Camera2 API, override to portrait 0
+12-28 14:28:14.763 V/CameraService_proxy(  510): The activity is N or above and claims to support resizeable-activity. Crop-rotate-scale is disabled.
+12-28 14:28:14.775 E/cr_VideoCapture( 7383): CameraDevice.StateCallback onOpened
+12-28 14:28:15.381 E/chromium( 7383): [ERROR:web_contents_delegate.cc(239)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+12-28 14:28:23.685 I/MediaFocusControl(  510): requestAudioFocus() from uid/pid 10175/7383 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@be06b6dorg.chromium.content.browser.AudioFocusDelegate@29723a2 callingPack=id.salinrupa.app req=1 flags=0x0 sdk=35
+12-28 14:28:23.706 D/d.salinrupa.app( 7383): PlayerBase::PlayerBase()
+12-28 14:28:25.013 W/chromium( 7419): [WARNING:media_session.cc(949)] RED codec red is missing an associated payload type.
+12-28 14:28:25.020 W/chromium( 7419): [WARNING:audio_send_stream.cc(874)] Config is invalid: min_bitrate_bps=-1; max_bitrate_bps=-1; both expected greater or equal to 0
+12-28 14:28:25.033 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270129795, interval (us) = 65
+12-28 14:28:25.047 W/chromium( 7419): [WARNING:media_session.cc(949)] RED codec red is missing an associated payload type.
+12-28 14:28:25.061 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270154693, interval (us) = 282
+12-28 14:28:25.061 W/chromium( 7419): [WARNING:media_session.cc(949)] RED codec red is missing an associated payload type.
+12-28 14:28:25.064 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270159984, interval (us) = 49
+12-28 14:28:25.092 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270188380, interval (us) = 105
+12-28 14:28:25.108 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270204514, interval (us) = 125
+12-28 14:28:25.122 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270218664, interval (us) = 112
+12-28 14:28:25.152 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270248622, interval (us) = 192
+12-28 14:28:25.167 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270263648, interval (us) = 161
+12-28 14:28:25.182 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270278655, interval (us) = 180
+12-28 14:28:25.212 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270308550, interval (us) = 170
+12-28 14:28:25.227 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270323597, interval (us) = 240
+12-28 14:28:25.245 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270341097, interval (us) = 139
+12-28 14:28:25.257 W/chromium( 7419): [WARNING:rtcp_sender.cc(693)] Can't send rtcp if it is disabled.
+12-28 14:28:25.259 D/d.salinrupa.app( 7383): PlayerBase::PlayerBase()
+12-28 14:28:25.284 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270380322, interval (us) = 148
+12-28 14:28:25.310 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270406663, interval (us) = 356
+12-28 14:28:25.314 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270410038, interval (us) = 95
+12-28 14:28:25.363 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270459270, interval (us) = 49
+12-28 14:28:25.368 W/chromium( 7419): [WARNING:audio_send_stream.cc(874)] Config is invalid: min_bitrate_bps=-1; max_bitrate_bps=-1; both expected greater or equal to 0
+12-28 14:28:25.395 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270491826, interval (us) = 98
+12-28 14:28:25.428 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270523898, interval (us) = 486
+12-28 14:28:25.428 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270524052, interval (us) = 154
+12-28 14:28:25.428 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270524194, interval (us) = 142
+12-28 14:28:25.453 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270549185, interval (us) = 305
+12-28 14:28:25.472 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270568390, interval (us) = 446
+12-28 14:28:25.510 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270605987, interval (us) = 660
+12-28 14:28:25.532 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270627928, interval (us) = 520
+12-28 14:28:25.542 W/chromium( 7419): [WARNING:audio_processor.cc(467)] Large audio delay, capture delay: 20.096ms; playout delay: 288.42ms
+12-28 14:28:25.543 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270639094, interval (us) = 386
+12-28 14:28:25.629 W/chromium( 7419): [WARNING:audio_processor.cc(467)] Large audio delay, capture delay: 20.826ms; playout delay: 349.893ms
+12-28 14:28:25.629 W/chromium( 7419): [WARNING:audio_processor.cc(467)] Large audio delay, capture delay: 10.826ms; playout delay: 389.426ms
+12-28 14:28:25.629 W/chromium( 7419): [WARNING:audio_processor.cc(467)] Large audio delay, capture delay: 21.627ms; playout delay: 389.426ms
+12-28 14:28:25.630 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270726031, interval (us) = 552
+12-28 14:28:25.630 W/chromium( 7419): [WARNING:audio_processor.cc(467)] Large audio delay, capture delay: 11.627ms; playout delay: 389.426ms
+12-28 14:28:25.630 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270726199, interval (us) = 168
+12-28 14:28:25.633 W/chromium( 7419): [WARNING:audio_processor.cc(467)] Large audio delay, capture delay: 20.115ms; playout delay: 389.426ms
+12-28 14:28:25.634 W/chromium( 7419): [WARNING:audio_processor.cc(467)] Large audio delay, capture delay: 10.115ms; playout delay: 389.426ms
+12-28 14:28:25.634 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270729992, interval (us) = 179
+12-28 14:28:25.634 W/chromium( 7419): [WARNING:audio_processor.cc(467)] Large audio delay, capture delay: 20.252ms; playout delay: 389.426ms
+12-28 14:28:25.634 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270730195, interval (us) = 203
+12-28 14:28:25.634 W/chromium( 7419): [WARNING:audio_processor.cc(467)] Large audio delay, capture delay: 10.252ms; playout delay: 389.426ms
+12-28 14:28:25.634 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270730397, interval (us) = 202
+12-28 14:28:25.647 W/chromium( 7419): [WARNING:audio_processor.cc(467)] Large audio delay, capture delay: 20.041ms; playout delay: 389.426ms
+12-28 14:28:25.665 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270761849, interval (us) = 414
+12-28 14:28:25.722 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270818760, interval (us) = 257
+12-28 14:28:25.753 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270849481, interval (us) = 251
+12-28 14:28:25.769 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270865125, interval (us) = 338
+12-28 14:28:25.782 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270878666, interval (us) = 330
+12-28 14:28:25.829 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270925023, interval (us) = 361
+12-28 14:28:25.830 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270925939, interval (us) = 916
+12-28 14:28:25.830 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270926109, interval (us) = 170
+12-28 14:28:25.844 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270939879, interval (us) = 391
+12-28 14:28:25.899 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270994891, interval (us) = 439
+12-28 14:28:25.900 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 270996248, interval (us) = 357
+12-28 14:28:25.910 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271006254, interval (us) = 442
+12-28 14:28:25.932 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271028694, interval (us) = 540
+12-28 14:28:25.963 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271059360, interval (us) = 622
+12-28 14:28:26.021 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271117312, interval (us) = 297
+12-28 14:28:26.021 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271117460, interval (us) = 148
+12-28 14:28:26.115 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271211014, interval (us) = 395
+12-28 14:28:26.129 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271225099, interval (us) = 777
+12-28 14:28:26.150 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271246292, interval (us) = 480
+12-28 14:28:26.175 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271271196, interval (us) = 489
+12-28 14:28:26.210 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271306183, interval (us) = 527
+12-28 14:28:26.244 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271340091, interval (us) = 617
+12-28 14:28:26.244 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271340351, interval (us) = 260
+12-28 14:28:26.244 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271340446, interval (us) = 95
+12-28 14:28:26.247 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271343704, interval (us) = 576
+12-28 14:28:26.248 I/cr_MediaCodecBridge( 7383): create MediaCodec video decoder, mime video/x-vnd.on2.vp8
+12-28 14:28:26.293 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271389084, interval (us) = 595
+12-28 14:28:26.312 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271408681, interval (us) = 667
+12-28 14:28:26.322 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271418830, interval (us) = 818
+12-28 14:28:26.389 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271485597, interval (us) = 822
+12-28 14:28:26.646 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271742477, interval (us) = 92
+12-28 14:28:26.650 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271746814, interval (us) = 109
+12-28 14:28:26.696 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271792156, interval (us) = 306
+12-28 14:28:26.717 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271813680, interval (us) = 191
+12-28 14:28:26.728 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271824559, interval (us) = 257
+12-28 14:28:26.744 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271840112, interval (us) = 403
+12-28 14:28:26.776 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271872822, interval (us) = 342
+12-28 14:28:26.863 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271959208, interval (us) = 475
+12-28 14:28:26.865 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271961592, interval (us) = 390
+12-28 14:28:26.878 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271974775, interval (us) = 524
+12-28 14:28:26.879 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271975379, interval (us) = 604
+12-28 14:28:26.895 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 271991399, interval (us) = 448
+12-28 14:28:26.968 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272064703, interval (us) = 115
+12-28 14:28:27.013 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272108748, interval (us) = 256
+12-28 14:28:27.084 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272180618, interval (us) = 282
+12-28 14:28:27.095 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272191069, interval (us) = 221
+12-28 14:28:27.095 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272191279, interval (us) = 210
+12-28 14:28:27.095 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272191418, interval (us) = 139
+12-28 14:28:27.161 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272257497, interval (us) = 510
+12-28 14:28:27.161 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272257742, interval (us) = 245
+12-28 14:28:27.162 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272257913, interval (us) = 171
+12-28 14:28:27.162 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272258111, interval (us) = 198
+12-28 14:28:27.162 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272258262, interval (us) = 151
+12-28 14:28:27.165 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272261356, interval (us) = 470
+12-28 14:28:27.165 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272261676, interval (us) = 320
+12-28 14:28:27.165 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272261859, interval (us) = 183
+12-28 14:28:27.233 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272329068, interval (us) = 614
+12-28 14:28:27.233 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272329368, interval (us) = 300
+12-28 14:28:27.233 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272329573, interval (us) = 205
+12-28 14:28:27.237 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272332995, interval (us) = 502
+12-28 14:28:27.286 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272382011, interval (us) = 122
+12-28 14:28:27.398 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272493872, interval (us) = 303
+12-28 14:28:27.402 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272498807, interval (us) = 126
+12-28 14:28:27.408 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272504647, interval (us) = 231
+12-28 14:28:27.433 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272529598, interval (us) = 267
+12-28 14:28:27.462 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272558663, interval (us) = 242
+12-28 14:28:27.562 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272658310, interval (us) = 314
+12-28 14:28:27.562 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272658557, interval (us) = 247
+12-28 14:28:27.562 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272658683, interval (us) = 126
+12-28 14:28:27.574 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272670285, interval (us) = 415
+12-28 14:28:27.583 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272678979, interval (us) = 384
+12-28 14:28:27.586 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272682112, interval (us) = 377
+12-28 14:28:27.590 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272685905, interval (us) = 445
+12-28 14:28:27.615 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272711630, interval (us) = 570
+12-28 14:28:27.630 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272726607, interval (us) = 584
+12-28 14:28:27.645 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272741445, interval (us) = 507
+12-28 14:28:27.672 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272768613, interval (us) = 618
+12-28 14:28:27.701 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272797600, interval (us) = 759
+12-28 14:28:27.705 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272801602, interval (us) = 729
+12-28 14:28:27.732 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272828650, interval (us) = 839
+12-28 14:28:27.747 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272843641, interval (us) = 874
+12-28 14:28:27.827 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272923553, interval (us) = 929
+12-28 14:28:27.837 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272932942, interval (us) = 952
+12-28 14:28:27.837 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272933386, interval (us) = 444
+12-28 14:28:27.837 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 272933669, interval (us) = 283
+12-28 14:28:27.887 I/MediaFocusControl(  510): requestAudioFocus() from uid/pid 10175/7383 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@be06b6dorg.chromium.content.browser.AudioFocusDelegate@29723a2 callingPack=id.salinrupa.app req=1 flags=0x0 sdk=35
+12-28 14:28:27.944 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 273040395, interval (us) = 978
+12-28 14:28:27.944 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 273040692, interval (us) = 297
+12-28 14:28:27.944 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 273040819, interval (us) = 127
+12-28 14:28:28.065 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 273161220, interval (us) = 407
+12-28 14:28:28.308 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 273404261, interval (us) = 714
+12-28 14:28:28.308 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 273404653, interval (us) = 392
+12-28 14:28:28.649 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 273745344, interval (us) = 808
+12-28 14:28:28.650 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 273745956, interval (us) = 612
+12-28 14:28:28.971 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 274067060, interval (us) = 565
+12-28 14:28:28.971 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 274067348, interval (us) = 288
+12-28 14:28:28.971 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 274067678, interval (us) = 330
+12-28 14:28:29.191 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 274287260, interval (us) = 915
+12-28 14:28:29.374 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 274469903, interval (us) = 353
+12-28 14:28:30.059 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 275155481, interval (us) = 307
+12-28 14:28:30.111 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 275207462, interval (us) = 378
+12-28 14:28:30.215 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 275311051, interval (us) = 162
+12-28 14:28:30.348 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 275444707, interval (us) = 524
+12-28 14:28:30.605 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 275701669, interval (us) = 673
+12-28 14:28:30.914 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 276010153, interval (us) = 808
+12-28 14:28:30.928 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 276024180, interval (us) = 988
+12-28 14:28:30.945 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 276041049, interval (us) = 962
+12-28 14:28:30.979 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 276075283, interval (us) = 870
+12-28 14:28:30.990 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 276086474, interval (us) = 797
+12-28 14:28:31.035 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 276131267, interval (us) = 993
+12-28 14:28:31.245 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 276341158, interval (us) = 684
+12-28 14:28:31.245 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 276341348, interval (us) = 190
+12-28 14:28:31.254 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 276350506, interval (us) = 600
+12-28 14:28:31.255 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 276350892, interval (us) = 386
+12-28 14:28:31.816 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 276911942, interval (us) = 467
+12-28 14:28:31.829 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 276924977, interval (us) = 685
+12-28 14:28:31.842 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 276938763, interval (us) = 482
+12-28 14:28:31.873 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 276968874, interval (us) = 475
+12-28 14:28:31.905 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277001830, interval (us) = 497
+12-28 14:28:31.960 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277056533, interval (us) = 818
+12-28 14:28:31.964 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277060333, interval (us) = 744
+12-28 14:28:31.993 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277089016, interval (us) = 475
+12-28 14:28:32.007 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277103754, interval (us) = 656
+12-28 14:28:32.093 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277189148, interval (us) = 432
+12-28 14:28:32.098 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277194604, interval (us) = 809
+12-28 14:28:32.113 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277208983, interval (us) = 800
+12-28 14:28:32.129 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277224953, interval (us) = 868
+12-28 14:28:32.144 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277240120, interval (us) = 730
+12-28 14:28:32.187 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277283680, interval (us) = 665
+12-28 14:28:32.246 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277341924, interval (us) = 709
+12-28 14:28:32.247 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277343694, interval (us) = 682
+12-28 14:28:32.263 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277358990, interval (us) = 994
+12-28 14:28:32.292 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277388856, interval (us) = 820
+12-28 14:28:32.388 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277484452, interval (us) = 730
+12-28 14:28:32.475 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277571408, interval (us) = 118
+12-28 14:28:32.505 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277601424, interval (us) = 542
+12-28 14:28:32.534 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277630065, interval (us) = 318
+12-28 14:28:32.550 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277646400, interval (us) = 340
+12-28 14:28:32.567 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277663206, interval (us) = 360
+12-28 14:28:32.620 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277716381, interval (us) = 248
+12-28 14:28:32.623 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277719214, interval (us) = 326
+12-28 14:28:32.687 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277782938, interval (us) = 777
+12-28 14:28:32.687 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277783403, interval (us) = 465
+12-28 14:28:32.687 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277783545, interval (us) = 142
+12-28 14:28:32.713 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277809372, interval (us) = 816
+12-28 14:28:32.731 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277827158, interval (us) = 582
+12-28 14:28:32.790 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277886151, interval (us) = 787
+12-28 14:28:32.856 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 277951904, interval (us) = 725
+12-28 14:28:32.907 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278003637, interval (us) = 854
+12-28 14:28:32.937 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278033548, interval (us) = 861
+12-28 14:28:33.073 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278169247, interval (us) = 320
+12-28 14:28:33.087 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278183713, interval (us) = 177
+12-28 14:28:33.111 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278207704, interval (us) = 161
+12-28 14:28:33.133 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278229179, interval (us) = 199
+12-28 14:28:33.149 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278245231, interval (us) = 345
+12-28 14:28:33.248 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278344483, interval (us) = 646
+12-28 14:28:33.267 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278362951, interval (us) = 198
+12-28 14:28:33.280 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278376874, interval (us) = 233
+12-28 14:28:33.283 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278379201, interval (us) = 301
+12-28 14:28:33.312 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278408653, interval (us) = 368
+12-28 14:28:33.333 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278429117, interval (us) = 429
+12-28 14:28:33.347 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278443790, interval (us) = 468
+12-28 14:28:33.391 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278487229, interval (us) = 597
+12-28 14:28:33.391 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278487661, interval (us) = 432
+12-28 14:28:33.392 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278487915, interval (us) = 254
+12-28 14:28:33.407 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278503745, interval (us) = 609
+12-28 14:28:33.453 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278549300, interval (us) = 650
+12-28 14:28:33.455 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278551061, interval (us) = 613
+12-28 14:28:33.463 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278559501, interval (us) = 688
+12-28 14:28:33.493 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278589097, interval (us) = 798
+12-28 14:28:33.507 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278603554, interval (us) = 761
+12-28 14:28:33.552 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278648533, interval (us) = 837
+12-28 14:28:33.567 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278663567, interval (us) = 904
+12-28 14:28:33.599 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278694885, interval (us) = 959
+12-28 14:28:33.616 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278712657, interval (us) = 970
+12-28 14:28:33.650 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278746166, interval (us) = 309
+12-28 14:28:33.650 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 278746856, interval (us) = 690
+12-28 14:28:33.921 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 279017704, interval (us) = 590
+12-28 14:28:33.921 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 279017868, interval (us) = 164
+12-28 14:28:33.923 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 279019567, interval (us) = 699
+12-28 14:28:33.943 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 279039514, interval (us) = 786
+12-28 14:28:34.004 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 279100395, interval (us) = 711
+12-28 14:28:34.004 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 279100571, interval (us) = 176
+12-28 14:28:34.157 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 279253413, interval (us) = 944
+12-28 14:28:34.234 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 279330126, interval (us) = 371
+12-28 14:28:34.347 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 279443734, interval (us) = 378
+12-28 14:28:34.349 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 279445658, interval (us) = 924
+12-28 14:28:34.954 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 280050101, interval (us) = 237
+12-28 14:28:35.040 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 280135939, interval (us) = 891
+12-28 14:28:35.040 W/chromium( 7419): [WARNING:timestamp_aligner.cc(131)] too short translated timestamp interval: system time (us) = 280136214, interval (us) = 275
+12-28 14:28:35.254 I/ActivityTaskManager(  510): START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=http://localhost:8102/... flg=0x10000000 pkg=id.salinrupa.app cmp=id.salinrupa.app/.UtamaActivity} from uid 0
+12-28 14:28:35.311 I/CameraService(  437): disconnect: Disconnected client for camera 0 for PID 7383
+12-28 14:28:36.220 I/Camera2ClientBase(  437): Closed Camera 0. Client was: id.salinrupa.app (PID 7383, UID 10175)
+12-28 14:28:37.483 I/CameraService(  437): CameraService::connect call (PID 7383 "id.salinrupa.app", camera ID 0) and Camera API version 2
+12-28 14:28:37.483 I/Camera2ClientBase(  437): Camera 0: Opened. Client: id.salinrupa.app (PID 7383, UID 10175)
+12-28 14:28:37.483 I/CameraService(  437): makeClient: Camera2 API, override to portrait 0
+12-28 14:28:37.521 V/CameraService_proxy(  510): The activity is N or above and claims to support resizeable-activity. Crop-rotate-scale is disabled.
+12-28 14:28:37.523 E/cr_VideoCapture( 7383): CameraDevice.StateCallback onOpened
+12-28 14:28:37.551 E/chromium( 7383): [ERROR:web_contents_delegate.cc(239)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+12-28 14:28:38.216 W/chromium( 7419): [WARNING:video_receive_stream2.cc(851)] No decodable frame in 3001536 us, requesting keyframe.
+12-28 14:28:39.373 W/chromium( 7419): [WARNING:rtcp_receiver.cc(357)] OnPeriodicRttUpdate: Timeout: No increase in RTCP RR extended highest sequence number.
+12-28 14:28:46.389 W/chromium( 7419): [WARNING:rtcp_receiver.cc(355)] OnPeriodicRttUpdate: Timeout: No RTCP RR received.
+12-28 14:28:47.232 D/d.salinrupa.app( 7383): PlayerBase::PlayerBase()
+12-28 14:28:47.234 I/MediaFocusControl(  510): requestAudioFocus() from uid/pid 10175/7383 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@be06b6dorg.chromium.content.browser.AudioFocusDelegate@62ee467 callingPack=id.salinrupa.app req=1 flags=0x0 sdk=35
+12-28 14:28:47.236 D/AudioManager( 7383): dispatching onAudioFocusChange(-1) to android.media.AudioManager@be06b6dorg.chromium.content.browser.AudioFocusDelegate@29723a2
+12-28 14:28:47.236 I/MediaFocusControl(  510): abandonAudioFocus() from uid/pid 10175/7383 clientId=android.media.AudioManager@be06b6dorg.chromium.content.browser.AudioFocusDelegate@29723a2
+12-28 14:28:47.365 W/chromium( 7383): [WARNING:sync_reader.cc(170)] ASR: No room in socket buffer.: Broken pipe (32)
+12-28 14:28:47.627 I/CameraService(  437): disconnect: Disconnected client for camera 0 for PID 7383
+12-28 14:28:47.882 I/ActivityTaskManager(  510): START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=http://localhost:8101/... flg=0x10000000 pkg=id.salinrupa.app cmp=id.salinrupa.app/.UtamaActivity} from uid 0
+12-28 14:28:47.938 I/Camera2ClientBase(  437): Closed Camera 0. Client was: id.salinrupa.app (PID 7383, UID 10175)
+12-28 14:28:48.068 I/chromium( 7383): [INFO:CONSOLE(0)] "The deviceorientation events are blocked by permissions policy. See https://github.com/w3c/webappsec-permissions-policy/blob/master/features.md#sensor-features", source:  (0)
+12-28 14:28:49.457 I/CameraService(  437): CameraService::connect call (PID 7383 "id.salinrupa.app", camera ID 0) and Camera API version 2
+12-28 14:28:49.457 I/Camera2ClientBase(  437): Camera 0: Opened. Client: id.salinrupa.app (PID 7383, UID 10175)
+12-28 14:28:49.457 I/CameraService(  437): makeClient: Camera2 API, override to portrait 0
+12-28 14:28:49.479 V/CameraService_proxy(  510): The activity is N or above and claims to support resizeable-activity. Crop-rotate-scale is disabled.
+12-28 14:28:49.481 E/cr_VideoCapture( 7383): CameraDevice.StateCallback onOpened
+12-28 14:28:51.029 W/chromium( 7419): [WARNING:rtcp_receiver.cc(357)] OnPeriodicRttUpdate: Timeout: No increase in RTCP RR extended highest sequence number.
+12-28 14:28:58.029 W/chromium( 7419): [WARNING:rtcp_receiver.cc(355)] OnPeriodicRttUpdate: Timeout: No RTCP RR received.
+12-28 14:29:03.053 I/ActivityTaskManager(  510): START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=http://localhost:8101/... flg=0x10000000 pkg=id.salinrupa.app cmp=id.salinrupa.app/.UtamaActivity} from uid 0
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): Exception in upload method
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): com.google.android.apps.gsa.shared.r.d: Error code: 262182
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.i(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:12)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.j.a(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.j.a(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.j.a(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.j.a(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.c.a(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:17)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.i(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:12)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.j.a(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.c.a(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.cd.g.a.f.e(PG:2)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at java.lang.Thread.run(Thread.java:1012)
+12-28 14:29:05.019 E/cr_CronetUrlRequestContext( 1963): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-28 14:29:09.627 I/ActivityTaskManager(  510): START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=http://localhost:8101/... flg=0x10000000 pkg=id.salinrupa.app cmp=id.salinrupa.app/.UtamaActivity} from uid 0
+12-28 14:29:10.879 D/ContentCapturePerUserService(  510): Notified activity assist data for activity: Token{95fc7c8 ActivityRecord{9573061 u0 id.salinrupa.app/.UtamaActivity} t9}} without a session Id

@@ -1,0 +1,34 @@
+/home/runner/work/cover-dan-background-untuk-tes/cover-dan-background-untuk-tes/app/src/main/java/id/salinrupa/app/Tab.java:236: Warning: postMessage should only be called if the feature WEB_MESSAGE_LISTENER is present; to check call androidx.webkit.WebViewFeature#isFeatureSupported [RequiresFeature]
+                    balas.postMessage(new JSONObject().put("id", id).put("cara", cara == PEKA ? "asli" : "saring").put("atur", act.atur.untukSitus()).toString());
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/cover-dan-background-untuk-tes/cover-dan-background-untuk-tes/app/src/main/java/id/salinrupa/app/Tab.java:241: Warning: postMessage should only be called if the feature WEB_MESSAGE_LISTENER is present; to check call androidx.webkit.WebViewFeature#isFeatureSupported [RequiresFeature]
+                        balas.postMessage(new JSONObject().put("id", id).put("biner", true).toString());
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/cover-dan-background-untuk-tes/cover-dan-background-untuk-tes/app/src/main/java/id/salinrupa/app/Tab.java:244: Warning: postMessage should only be called if the feature WEB_MESSAGE_LISTENER is present; to check call androidx.webkit.WebViewFeature#isFeatureSupported [RequiresFeature]
+                        balas.postMessage(new JSONObject().put("id", id).put("b64", android.util.Base64.encodeToString(SkripKamera.tekstur(act), android.util.Base64.NO_WRAP)).toString());
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/cover-dan-background-untuk-tes/cover-dan-background-untuk-tes/app/src/main/java/id/salinrupa/app/Tab.java:301: Warning: postMessage should only be called if the feature WEB_MESSAGE_LISTENER is present; to check call androidx.webkit.WebViewFeature#isFeatureSupported [RequiresFeature]
+        for (JavaScriptReplyProxy b : saluran.keySet()) b.postMessage(o.toString());
+                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "RequiresFeature":
+   Some APIs require optional features to be present. This check makes sure
+   that calls to these APIs are surrounded by a check which enforces this.
+
+/home/runner/work/cover-dan-background-untuk-tes/cover-dan-background-untuk-tes/app/src/main/java/id/salinrupa/app/PasFoto.java:14: Warning: Custom view PasFoto is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+final class PasFoto extends View {
+            ~~~~~~~
+
+   Explanation for issues of type "ViewConstructor":
+   Some layout tools (such as the Android layout editor) need to find a
+   constructor with one of the following signatures:
+   * View(Context context)
+   * View(Context context, AttributeSet attrs)
+   * View(Context context, AttributeSet attrs, int defStyle)
+
+   If your custom view needs to perform initialization which does not apply
+   when used in a layout editor, you can surround the given code with a check
+   to see if View#isInEditMode() is false, since that method will return false
+   at runtime but true within a user interface editor.
+
+0 errors, 5 warnings

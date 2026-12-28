@@ -1,0 +1,26 @@
+Android 9 API 28 | WebView Current WebView package (name, version): (com.android.chrome, 69.0.3497.100)
+
+1. menu
+   TotalTime: 849
+  ok    WebView lama: pengguna diberi tahu 
+  ok    halaman menu dimuat 
+  ok    jembatan Android ada 
+  ok    huruf Archivo terpasang 
+  ok    jarak bilah status terisi 
+
+4r. browser di Android lama
+   WebView terlalu lama untuk filter di browser: true
+  ok    pertanyaan izin muncul 
+  ok    tanpa filter: pengguna diberi tahu "Kirim wajah asli ke Tes kamera?"
+
+11. sentuhan acak
+  ok    1500 sentuhan acak tanpa mogok "pped: keys=1 pointers=5 trackballs=0 flips=1 rotations=0\n## Network stats: elapsed time=33252ms (0ms mobile, 0ms wifi, 33252ms not connected)\n// Monkey finished"
+   !!! aplikasi tidak menjawab; pid 4380 -> 5482
+   jejak anr gagal Command failed: adb shell cat /data/anr/$(ls -t /data/anr | head -1)
+cat: /data/anr/: Is a directory
+
+  ok    tidak ada aplikasi mogok ["12-28 14:24:40.386 D/AndroidRuntime( 4560): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<","12-28 14:24:40.413 D/AndroidRuntime( 4560): Calling main entry com.android.commands.input.Input","12-28 14:24:40.416 D/AndroidRuntime( 4560): Shutting down VM","12-28 14:24:41.927 D/AndroidRuntime( 4595): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<","12-28 14:24:41.955 D/AndroidRuntime( 4595
+  ok    tidak ada layar macet (ANR) 0
+   FATAL di seluruh sistem: 0
+
+10 lulus, 0 gagal []

@@ -1,0 +1,105 @@
+Android 15 API 35 | WebView Current WebView package (name, version): (com.android.webview, 124.0.6367.219)
+
+1. menu
+   TotalTime: 963
+  ok    halaman menu dimuat 
+  ok    jembatan Android ada 
+  ok    huruf Archivo terpasang 
+  ok    jarak bilah status terisi 
+
+2. kamera
+  ok    izin kamera HP ditanyakan 
+  ok    filter terpasang di kamera HP {"alfa":1,"buram":0,"iter":7,"sumber":"kamera","w":720,"h":1280}
+  ok    kamera aplikasi: dilepas saat ditinggal {"awal":true,"lepas":true,"ms":2066}
+  ok    kamera aplikasi: menyala lagi saat kembali {"alfa":1,"buram":0,"iter":5,"sumber":"kamera","w":720,"h":1280}
+
+3. foto dan video ke galeri
+  ok    pesan tersimpan "Tersimpan di Galeri, album Salin Rupa."
+  ok    foto ada di galeri HP "Row: 0 _display_name=salin-rupa-kakek-20261228-142512.jpg, relative_path=Pictures/Salin Rupa/, _size=117519"
+  ok    video terekam {"t":"video/webm","kb":118,"w":720,"h":1280}
+  ok    video ada di galeri HP "Row: 0 _display_name=salin-rupa-kakek-20261228-142530.webm, relative_path=Movies/Salin Rupa/, _size=121371"
+  ok    tombol kembali menutup hasil dulu 
+  ok    lalu kembali ke menu 
+  ok    kamera benar-benar dilepas 
+
+4. browser dan halaman tes
+  ok    halaman awal browser menunjukkan muka 
+  ok    pertanyaan izin situs 
+  ok    situs menerima kamera terfilter {"label":"camera2 0, facing back (Salin Rupa)","w":360,"h":640,"laju":"4"}
+   skrip di halaman {"jembatan":"object","gum":"function getUserMedia(c) { return c && c.video ? ambil(this, c) : a.ap","kanvas":"function"}
+  ok    unduhan ditanyakan 
+  ok    foto dari situs masuk ke Download "Row: 0 _display_name=tes-kamera.jpg, _size=43947"
+  ok    nama halaman yang memakai kamera 
+  ok    kamera situs dimatikan dari aplikasi 
+
+5. situs biasa, CSP ketat, iframe, panggilan video
+  ok    situs biasa: halaman terbuka 
+  ok    situs biasa: ditanya izin 
+  ok    situs biasa: kamera terfilter diterima {"ms":4738,"l":"camera2 0, facing back (Salin Rupa)","a":1}
+   ketajaman gambar [11,[[12283,20.25,0],[12471,11.94,0],[13289,16.2,0],[13663,16.21,0]],[[18541,16.22,0],[18899,16.22,0]]]
+  ok    panggilan video: lawan bicara menerima gambar {"w":240,"h":320,"k":15,"kodek":"libvpx"}
+  ok    CSP ketat: halaman terbuka 
+  ok    CSP ketat: ditanya izin 
+  ok    CSP ketat: kamera terfilter diterima {"ms":2836,"l":"camera2 0, facing back (Salin Rupa)","a":1}
+   ketajaman gambar [11,[[10236,20.25,0],[10441,11.94,0],[11287,15.25,0],[11593,15.73,0]],[[13075,16.22,0],[17532,16.22,0]]]
+  ok    iframe beda alamat: ditanya 
+  ok    iframe beda alamat: kamera terfilter {"l":"camera2 0, facing back (Salin Rupa)"}
+
+6. jalan pintas ke kamera asli dan situs pemeriksa identitas
+  ok    iframe kosong tidak bisa mengambil kamera asli diam-diam {"ditanya":true,"asli":true,"r":"galat NotAllowedError"}
+  ok    situs pemeriksa identitas: ditanya untuk wajah asli 
+  ok    situs pemeriksa identitas: kamera asli, bukan filter "camera2 0, facing back"
+
+7. unggah foto lewat kamera Salin Rupa
+  ok    pilihan kamera muncul 
+  ok    kamera menyala untuk situs {"alfa":1,"buram":0,"iter":8,"sumber":"kamera","w":480,"h":640}
+  ok    situs menerima foto terfilter {"dari":"f","n":"salin-rupa-nenek-20261228-142904.jpg","s":59914,"t":"image/jpeg","w":480,"h":640}
+  ok    batal memilih: situs tidak macet 
+  ok    Kamera HP membuka aplikasi kamera "topResumedActivity=ActivityRecord{6eff9b8 u0 com.android.camera2/com.android.camera.CaptureActivity t8}"
+  ok    Galeri membuka pemilih berkas "topResumedActivity=ActivityRecord{89d4edc u0 com.android.providers.media.module/com.android.providers.media.photopicker.PhotoPickerGetContentActivity t8}"
+  ok    kembali ke situs setelah batal 
+
+8. tab, jendela baru, unduhan, tautan luar, cari, galat
+  ok    jendela yang muncul sendiri diblokir "diblokir"
+  ok    target=_blank membuka tab 
+  ok    kembali menutup tab anak 
+  ok    window.open lewat sentuhan 
+  ok    unduh blob ditanyakan dengan namanya 
+  ok    blob tersimpan utuh "Row: 0 _display_name=tes-kamera.jpg, _size=43947\nRow: 1 _display_name=laporan uji.txt, _size=780000"
+  ok    data: tersimpan "Row: 0 _display_name=tes-kamera.jpg, _size=43947\nRow: 1 _display_name=laporan uji.txt, _size=780000\nRow: 2 _display_name=data.txt, _size=10"
+  ok    unduhan biasa ditanyakan 
+  ok    unduhan biasa tersimpan "-rw-rw---- 1 u0_a134 media_rw   4096 2026-12-28 14:29 laporan bulanan.zip"
+  ok    tautan telepon ditanyakan 
+  ok    aplikasi tidak ada: pakai halaman cadangan 
+  ok    cari di halaman menghitung 
+  ok    bookmark tercatat 
+  ok    halaman bersandi: ditanya 
+  ok    halaman bersandi terbuka 
+  ok    halaman galat 
+
+9. bilah alamat dan situs https sungguhan
+  ok    https://example.com terbuka 
+   situs tanpa https: ["http://splendidgoodslowverse.neverssl.com/online/"]
+  ok    halaman contoh WebRTC resmi terbuka 
+  ok    situs https sungguhan menerima kamera terfilter {"w":360,"l":"camera2 0, facing back (Salin Rupa)"}
+  ok    video layar penuh 
+  ok    tombol kembali keluar dari layar penuh 
+  ok    ditinggal: kamera HP dilepas {"awal":true,"lepas":true,"ms":1323}
+  ok    kembali: kamera situs menyambung sendiri {"j":{"siap":"live","w":360,"jam":29.5},"j2":{"siap":"live","w":360,"jam":31.3}}
+  ok    keluar saat kamera menyala: ditanya dulu 
+  ok    kembali ke menu 
+
+10. putar layar dan mode gelap
+  ok    tab lama diingat 
+
+11. sentuhan acak
+  ok    1500 sentuhan acak tanpa mogok "pped: keys=0 pointers=0 trackballs=0 flips=1 rotations=0\n## Network stats: elapsed time=37338ms (0ms mobile, 0ms wifi, 37338ms not connected)\n// Monkey finished"
+   !!! aplikasi tidak menjawab; pid 4017 -> 4180
+   jejak anr gagal Command failed: adb shell cat /data/anr/$(ls -t /data/anr | head -1)
+cat: /data/anr/: Is a directory
+
+  ok    tidak ada aplikasi mogok ["12-28 14:25:16.162 D/AndroidRuntime( 2803): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<","12-28 14:25:16.167 I/AndroidRuntime( 2803): Using default boot image","12-28 14:25:16.167 I/AndroidRuntime( 2803): Leaving lock profiling enabled","12-28 14:25:16.301 D/AndroidRuntime( 2803): Calling main entry com.android.commands.content.Content","12-28 14:25:16.314 D/AndroidRuntime( 2803): Shutting down VM
+  ok    tidak ada layar macet (ANR) 0
+   FATAL di seluruh sistem: 0
+
+70 lulus, 0 gagal []

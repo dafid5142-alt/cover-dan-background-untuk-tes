@@ -177,10 +177,21 @@ public final class UtamaActivity extends Activity {
 
     void tampilkan(Lembar l) {
         tutupPapanKetik();
-        l.saatLepas = () -> lembar.remove(l);
+        l.saatLepas = () -> {
+            lembar.remove(l);
+            sembunyikanLatar(!lembar.isEmpty());
+        };
         lembar.push(l);
+        sembunyikanLatar(true);
         l.jarak(jarak.left, jarak.right, Math.max(jarak.bottom, papanKetik));
         l.buka(akar);
+    }
+
+    /** Pembaca layar hanya membaca lembar yang terbuka, bukan halaman di belakangnya. */
+    private void sembunyikanLatar(boolean ya) {
+        int n = ya ? View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO;
+        if (muka != null) muka.wadah.setImportantForAccessibility(n);
+        if (peramban != null) peramban.wadah.setImportantForAccessibility(n);
     }
 
     void pesan(String s) {

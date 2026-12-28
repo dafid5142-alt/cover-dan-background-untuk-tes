@@ -72,16 +72,14 @@ jobs:
   uji:
     needs: bangun
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { nama: ss-aosp-qvga, api: 35, target: default, gpu: swiftshader_indirect, ukuran: 320x240, ringkas: 0, siar: 0, bagian: '1,4' }
-          - { nama: ss-aosp-vga, api: 35, target: default, gpu: swiftshader_indirect, ukuran: 640x480, ringkas: 0, siar: 0, bagian: '1,4' }
-          - { nama: lavapipe-aosp-qvga, api: 35, target: default, gpu: lavapipe, ukuran: 320x240, ringkas: 0, siar: 0, bagian: '1,4' }
-          - { nama: swangle-aosp-qvga, api: 35, target: default, gpu: swangle_indirect, ukuran: 320x240, ringkas: 0, siar: 0, bagian: '1,4' }
-          - { nama: ss-gapi33-qvga, api: 33, target: google_apis, gpu: swiftshader_indirect, ukuran: 320x240, ringkas: 0, siar: 0, bagian: '1,4' }
+          - { nama: android15, api: 35, target: default, ringkas: 0, siar: 1, bagian: '' }
+          - { nama: android13, api: 33, target: google_apis, ringkas: 0, siar: 0, bagian: '1,4,5,6' }
+          - { nama: android9, api: 28, target: google_apis, ringkas: 1, siar: 0, bagian: '' }
     steps:
       - uses: actions/checkout@v5
 
@@ -100,33 +98,16 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Kamera virtual berisi wajah buatan
+      - name: Gambar wajah buatan di ruang virtual emulator
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg v4l-utils || true
-          sudo apt-get install -y -qq "linux-headers-$(uname -r)" "linux-modules-extra-$(uname -r)" || true
-          sudo apt-get install -y -qq v4l2loopback-dkms || true
-          sudo modprobe v4l2loopback devices=1 video_nr=0 card_label="Kamera uji" exclusive_caps=1 || true
-          uname -r; ls -la /dev/video* || true
-          if [ -e /dev/video0 ]; then
-            sudo chmod 666 /dev/video0
-            echo 0 > /tmp/putar
-            UKURAN=${{ matrix.ukuran }} nohup python3 uji/umpan.py app/src/main/assets/app/contoh.mp4 /dev/video0 > /tmp/umpan.log 2>&1 &
-            sleep 8; cat /tmp/umpan.log; v4l2-ctl -d /dev/video0 --all | head -40 || true
-            echo "DEPAN=webcam0" >> "$GITHUB_ENV"
-          else
-            echo "DEPAN=emulated" >> "$GITHUB_ENV"
-          fi
-
-      - name: Gambar wajah di ruang virtual (kamera belakang)
-        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install emulator > /dev/null || true
           R="$ANDROID_HOME/emulator/resources"
           ls "$R" | head -40 || true
-          ffmpeg -y -loglevel error -ss 1 -i app/src/main/assets/app/contoh.mp4 -frames:v 1 /tmp/wajah.png
+          ffmpeg -y -loglevel error -i app/src/main/assets/app/contoh.mp4 -frames:v 1 /tmp/wajah.png
           if [ -f "$R/Toren1BD.posters" ]; then
             cp /tmp/wajah.png "$R/wajah.png"
-            { printf 'poster wajah\nsize 1.1 1.95\nposition 0 0 -1.6\nrotation 0 0 0\ndefault wajah.png\n\n'; cat "$R/Toren1BD.posters"; } > /tmp/p && cp /tmp/p "$R/Toren1BD.posters"
+            { printf 'poster wajah\nsize 1.1 1.95\nposition 0.4 -0.2 -1.3\nrotation 0 0 0\ndefault wajah.png\n\n'; cat "$R/Toren1BD.posters"; } > /tmp/p && cp /tmp/p "$R/Toren1BD.posters"
             head -12 "$R/Toren1BD.posters"
           fi
 
@@ -155,8 +136,8 @@ jobs:
           disk-size: 4096M
           force-avd-creation: false
           disable-animations: true
-          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -no-snapshot -camera-front ${{ env.DEPAN }} -camera-back virtualscene
-          script: WEBCAM=$DEPAN node uji/emulator.cjs
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-front none -camera-back virtualscene
+          script: node uji/emulator.cjs
 
       - uses: actions/upload-artifact@v5
         if: always()

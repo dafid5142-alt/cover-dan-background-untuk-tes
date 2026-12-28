@@ -60,7 +60,7 @@ final class Peramban {
     private final ProgressBar maju;
     private final FrameLayout isi;
     private final ScrollView awal, saran;
-    private final LinearLayout awalIsi, saranIsi, galat, cari;
+    private final LinearLayout awalIsi, saranIsi, galat, cari, infoBuram;
     private final TextView galatJudul, galatIsi, hasilCari;
     private final EditText kolomCari;
     private final PasFoto awalFoto;
@@ -195,6 +195,21 @@ final class Peramban {
         cari.addView(tombolCari(R.drawable.ic_bawah, "Berikutnya", () -> aktif.web.findNext(true)));
         cari.addView(tombolCari(R.drawable.ic_silang, "Tutup pencarian", this::tutupCari));
         wadah.addView(cari, new LinearLayout.LayoutParams(Tampilan.ISI, dp(48)));
+
+        /* pemberitahuan saat situs menerima gambar buram */
+        infoBuram = new LinearLayout(act);
+        infoBuram.setGravity(Gravity.CENTER_VERTICAL);
+        infoBuram.setBackgroundColor(act.getColor(R.color.isian));
+        infoBuram.setPadding(dp(16), dp(8), dp(10), dp(8));
+        infoBuram.addView(Tampilan.teks(act, "Wajah belum terlihat, jadi situs menerima gambar buram.", 15, R.color.tinta, 500), new LinearLayout.LayoutParams(0, Tampilan.PAS, 1));
+        TextView pakaiAsli = Tampilan.tombol(act, "Pakai muka asli", false);
+        pakaiAsli.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        pakaiAsli.setOnClickListener(v -> gantiMuka(act.atur::pakaiMukaAsli));
+        LinearLayout.LayoutParams jarakAsli = new LinearLayout.LayoutParams(Tampilan.PAS, Tampilan.PAS);
+        jarakAsli.setMarginStart(dp(12));
+        infoBuram.addView(pakaiAsli, jarakAsli);
+        infoBuram.setVisibility(View.GONE);
+        wadah.addView(infoBuram, new LinearLayout.LayoutParams(Tampilan.ISI, Tampilan.PAS));
 
         /* isi */
         isi = new FrameLayout(act);
@@ -574,6 +589,7 @@ final class Peramban {
             galatIsi.setText(t.galatIsi);
         }
         if (kosong) isiPintasan();
+        infoBuram.setVisibility(!kosong && t.kirimBuram() ? View.VISIBLE : View.GONE);
         kemajuan(t);
         chip.nyala(adaKamera());
     }
@@ -757,7 +773,8 @@ final class Peramban {
             u.addView(b, new LinearLayout.LayoutParams(dp(28), dp(28)));
             TextView t = Tampilan.teks(act, x.nama, 14, R.color.tinta, y ? 750 : 500);
             t.setPadding(0, dp(3), 0, 0);
-            u.addView(t);
+            t.setGravity(Gravity.CENTER);
+            u.addView(t, new LinearLayout.LayoutParams(Tampilan.ISI, Tampilan.PAS));
             u.setBackground(Tampilan.sentuh(act, y ? Tampilan.tepi(act, R.color.biru, 2.5f, 3) : null, 3));
             u.setClickable(true);
             u.setFocusable(true);
@@ -778,6 +795,7 @@ final class Peramban {
     void kameraBerubah(Tab t) {
         act.layarMenyala("situs", adaKamera());
         tandaChip();
+        if (t == aktif) infoBuram.setVisibility(!t.kosong() && t.kirimBuram() ? View.VISIBLE : View.GONE);
         lepasBilaPerlu(t);
         if (t != aktif && t.kameraMenyala() && t.wadah.getParent() == null) isi.addView(t.wadah, 0, new FrameLayout.LayoutParams(Tampilan.ISI, Tampilan.ISI));
     }

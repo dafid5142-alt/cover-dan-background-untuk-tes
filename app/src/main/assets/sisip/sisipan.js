@@ -47,7 +47,6 @@
       const k = () => { const c = document.createElement('canvas'); return [c, c.getContext('2d', { willReadFrequently: true })]; };
       [this.kecil, this.kc] = k(); const [kal, kx] = k(); kal.width = this.M.KW; kal.height = this.M.KH; this.kx = kx;
       this.jepret = []; this.akhir = null; this.tLihat = -1e9; this.alfa = 0; this.buram = 1; this.tLalu = 0; this.iterasi = 0; this.baru = true; this.minta = false; this.tVid = -1; this.skala = 1; this.beban = 0; this.nBeban = 0; this.tMulai = 0;
-      this.belakang = (asli.getSettings.call(asal).facingMode || '') === 'environment';
     }
     pakaiAtur(a) { if (!a || !a.muka || a.muka === 'asli') { this.tanpa = !!a; return; } this.tanpa = false; this.kuat = a.kuat; if (a.muka !== this.R.nama || JSON.stringify(a) !== this.kunci) { this.kunci = JSON.stringify(a); this.R.pilih(a.muka, a); } }
     async mulai(a) {
@@ -89,10 +88,11 @@
       else {
         const m = this.lacak(el, w, h, W); if (m) { this.akhir = m; if (m.sah) this.tLihat = t; }
         const ada = this.akhir && t - this.tLihat < 380; this.alfa += ((ada ? 1 : 0) - this.alfa) * (1 - Math.exp(-dt / (ada ? .055 : .10))); if (!ada && this.alfa < .01) this.akhir = null;
-        // selama filter belum terpasang gambar dikirim buram; kamera belakang yang memang tidak melihat wajah dibuka setelah 2,5 detik
-        const lama = t - Math.max(this.tMulai, this.tLihat), tujuan = ada || this.belakang && lama > 2500 ? 0 : 1; this.buram += (tujuan - this.buram) * (1 - Math.exp(-dt / (tujuan > this.buram ? .05 : .07))); if (this.buram < .02) this.buram = 0;
+        // selama filter belum terpasang, yang dikirim selalu gambar buram, seberapa lama pun
+        const tujuan = ada ? 0 : 1; this.buram += (tujuan - this.buram) * (1 - Math.exp(-dt / (tujuan > this.buram ? .05 : .07))); if (this.buram < .02) this.buram = 0;
         this.R.gambar(el, W, H, this.akhir ? Object.assign({ alfa: this.alfa }, this.akhir) : null, { cermin: false, buram: this.buram, kuat: this.kuat, waktu: t / 1000 });
       }
+      if (this.buram < .5) this.tJelas = t; const lama = t - (this.tJelas || this.tMulai) > 4000; if (lama !== !!this.lamaBuram) { this.lamaBuram = lama; kirim({ t: 'buram', id: this.id, ya: lama }); }    // aplikasi menjelaskan sebabnya ke pengguna
       for (const j of this.jepret.splice(0)) this.kanvas.toBlob(b => b ? j.ya(b) : j.tidak(new DOMException('Foto gagal dibuat', 'UnknownError')), 'image/jpeg', .93);
       // perangkat lambat: turunkan ukuran sekali saja di awal supaya ukuran video tidak berubah-ubah di tengah panggilan
       if (this.nBeban >= 0) { this.beban += performance.now() - t0; if (++this.nBeban >= 40) { if (this.beban / this.nBeban > 42 && Math.min(W, H) > 400) this.skala = .7; this.nBeban = -1; } }

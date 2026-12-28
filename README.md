@@ -18,7 +18,7 @@ Semua pengolahan wajah terjadi di HP. Tidak ada server dan tidak ada data yang d
 
 - Situs yang memakai kamera untuk memeriksa identitas (verifikasi KTP dan wajah, bank dan dompet digital, situs pemerintah, pengawas ujian) selalu menerima kamera asli. Daftarnya ada di `SitusPeka.java`. Pengguna ditanya dulu sebelum wajah aslinya dikirim.
 - Kalau filter gagal jalan di sebuah halaman, kamera tidak dibuka sama sekali.
-- Selama wajah belum ketemu, gambar kamera depan yang dikirim buram.
+- Selama wajah belum ketemu, situs menerima gambar buram. Pengguna diberi tahu dan bisa memilih muka asli.
 
 ## Membangun
 

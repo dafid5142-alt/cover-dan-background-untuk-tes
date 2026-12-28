@@ -36,6 +36,9 @@ const tiruan=(b64,opsi)=>`(()=>{const T=new EventTarget(),P=[];const O=${JSON.st
   // gambar tajam tanpa rambut hijau = wajah asli terlihat
   const bocor=d.filter(x=>x[1]>2.4&&x[2]<.02),ada=d.filter(x=>x[2]>.02).length;cek(`${k}: ${d.length} gambar, tidak ada wajah asli yang tajam`,bocor.length===0&&ada>5,{pertama:d.slice(0,4),bocor:bocor.slice(0,5),ada});await b.close();}
 
+ // kamera tanpa wajah sama sekali: tetap buram, dan aplikasi diberi tahu supaya bisa menjelaskan
+ {const b=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});const c=await b.newContext({permissions:['camera']});await c.addInitScript({content:tiruan(B,{cara:'saring',atur:{muka:'wanita',kuat:1}})+'\n'+SK});const p=await c.newPage();await p.goto(S.url+'/situs.html');await p.evaluate(()=>buka({video:{facingMode:'environment'}}));await p.waitForTimeout(8000);const r=await p.evaluate(()=>({n:deret.length,maks:Math.max(...deret.map(d=>d[1])),m:__pesan.filter(m=>m.t==='buram')}));cek('tanpa wajah: selalu buram, aplikasi diberi tahu',r.n>10&&r.m.length===1&&r.m[0].ya===true,r);await p.evaluate(()=>__balas({t:'atur',atur:{muka:'asli'}}));await p.waitForTimeout(1200);const q=await p.evaluate(()=>({t:deret.slice(-1)[0],m:__pesan.filter(m=>m.t==='buram').pop()}));cek('muka asli dipilih: gambar jelas lagi',q.m.ya===false,q);await b.close();}
+
  console.log('2. situs dengan CSP ketat dan Trusted Types');
  {const {b,p}=await mula({atur:{muka:'nenek',kuat:1}});await p.goto(C.url+'/situs.html');await p.evaluate(()=>buka());const d=await terpasang(p);cek('tetap terfilter',!!d,d);await p.waitForTimeout(600);await simpan(p,'2_csp');await b.close();}
  {const {b,p}=await mula({atur:{muka:'tua',kuat:1},b64:1});await p.goto(C.url+'/situs.html');await p.evaluate(()=>buka());const d=await terpasang(p);cek('tekstur lewat teks (WebView lama)',!!d,d);await b.close();}

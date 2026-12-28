@@ -38,8 +38,10 @@ import org.json.JSONObject;
 import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 
 /** Satu tab browser: WebView, skrip kamera yang dipasang di setiap halamannya, dan percakapan dengan skrip itu. */
 final class Tab {
@@ -76,6 +78,7 @@ final class Tab {
             return size() > 20;
         }
     };
+    private final Set<String> buram = new HashSet<>();                        // sesi yang sudah lama tidak melihat wajah
     private String asalKamera = "";
     private boolean kameraAsli;
     private final Runnable periksaKabar = this::periksaSesi;
@@ -187,7 +190,12 @@ final class Tab {
     }
 
     String asalKamera() {
-        return Alamat.pendek(asalKamera);
+        return asalKamera.equals("https://" + Alamat.ASET) ? "Tes kamera" : Alamat.pendek(asalKamera);
+    }
+
+    /** Kamera menyala tetapi wajah belum ketemu, jadi situs menerima gambar buram. */
+    boolean kirimBuram() {
+        return !buram.isEmpty();
     }
 
     boolean kameraAsli() {
@@ -227,7 +235,11 @@ final class Tab {
                     jam.postDelayed(periksaKabar, UMUR_KABAR);
                     if (baru) p.kameraBerubah(this);
                     break;
+                case "buram":
+                    if (sesi.containsKey(id) && (d.optBoolean("ya") ? buram.add(id) : buram.remove(id))) p.kameraBerubah(this);
+                    break;
                 case "mati":
+                    buram.remove(id);
                     if (sesi.remove(id) != null) p.kameraBerubah(this);
                     break;
                 case "gagal":
@@ -249,13 +261,17 @@ final class Tab {
     /** Skrip mengabarkan tiap 5 detik selama kamera menyala; bila berhenti (halaman ditutup paksa), tandanya dipadamkan. */
     private void periksaSesi() {
         long batas = SystemClock.elapsedRealtime() - UMUR_KABAR + 500;
-        if (sesi.values().removeIf(t -> t < batas)) p.kameraBerubah(this);
+        if (sesi.values().removeIf(t -> t < batas)) {
+            buram.retainAll(sesi.keySet());
+            p.kameraBerubah(this);
+        }
         if (!sesi.isEmpty()) jam.postDelayed(periksaKabar, UMUR_KABAR / 2);
     }
 
     private void bersihkanSesi() {
         boolean ada = !sesi.isEmpty();
         sesi.clear();
+        buram.clear();
         saluran.clear();
         permintaan.clear();
         if (ada) p.kameraBerubah(this);
@@ -280,6 +296,7 @@ final class Tab {
             throw new IllegalStateException(e);
         }
         sesi.clear();
+        buram.clear();
         p.kameraBerubah(this);
     }
 

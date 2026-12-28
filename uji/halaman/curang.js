@@ -1,0 +1,2 @@
+// mengambil getUserMedia "bersih" dari iframe kosong untuk melewati skrip kamera
+window.curang=async()=>{const f=document.createElement('iframe');document.body.append(f);const w=f.contentWindow;const s=/native code/.test(Function.prototype.toString.call(w.MediaDevices.prototype.getUserMedia));let r;try{const m=await w.navigator.mediaDevices.getUserMedia({video:true});r=m.getVideoTracks()[0].label;m.getTracks().forEach(t=>t.stop());}catch(e){r='galat '+e.name;}return {asli:s,r};};

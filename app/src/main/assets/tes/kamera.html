@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tes kamera</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<style>
+/* Situs contoh. Tidak memakai apa pun dari aplikasi: kamera diminta dengan cara yang sama seperti situs lain. */
+@font-face{font-family:Archivo;src:url(/assets/app/huruf/archivo.ttf);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--kertas:#fff;--tinta:#141a26;--samar:#4d5669;--garis:#d5dae3;--biru:#1264b0;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--kertas:#0e1420;--tinta:#f3f5f9;--samar:#aab4c6;--garis:#2a3448}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--kertas);color:var(--tinta);font:16px/1.45 Archivo,system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:16px 16px 28px}
+.layar{position:relative;background:var(--biru);aspect-ratio:3/4;max-height:62vh;margin:0 auto;overflow:hidden;display:grid;place-items:center}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+video.cermin{transform:scaleX(-1)}
+[hidden]{display:none!important}
+.layar p{color:#fff;font-size:19px;font-weight:650;text-align:center;padding:24px;margin:0;line-height:1.3}
+.tombol{display:flex;gap:10px;margin:14px 0}
+button{flex:1;font:inherit;font-weight:650;min-height:48px;padding:8px 12px;border:0;border-radius:3px;background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+button.utama{background:var(--biru);color:#fff;box-shadow:none}
+button:disabled{opacity:.4}
+button:focus-visible{outline:3px solid #ffd23e;outline-offset:2px}
+dl{margin:0;border-top:1px solid var(--garis)}
+dl div{display:flex;gap:16px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--garis)}
+dt{color:var(--samar);flex:none}dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+main>p{color:var(--samar);margin:14px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <div class="layar"><p id="pesan">Menunggu izin kamera…</p><video id="v" playsinline autoplay muted hidden></video></div>
+  <div class="tombol"><button class="utama" id="nyala">Nyalakan kamera</button><button id="ganti" disabled>Kamera belakang</button><button id="foto" disabled>Simpan foto</button></div>
+  <dl>
+    <div><dt>Kamera</dt><dd id="label">Belum menyala</dd></div>
+    <div><dt>Ukuran gambar</dt><dd id="ukuran">–</dd></div>
+    <div><dt>Gambar per detik</dt><dd id="laju">–</dd></div>
+  </dl>
+  <p>Halaman ini meminta kamera seperti situs biasa. Gambar di atas sama dengan yang akan diterima situs lain.</p>
+</main>
+<script src="kamera.js"></script>
+</body>
+</html>

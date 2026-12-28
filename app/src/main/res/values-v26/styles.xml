@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- mulai Android 8 ikon bilah navigasi bisa digelapkan, jadi latarnya boleh tembus pandang -->
+<resources>
+    <style name="Tema" parent="Dasar">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

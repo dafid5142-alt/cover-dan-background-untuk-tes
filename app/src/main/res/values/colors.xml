@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- sama dengan warna di assets/app/index.html -->
+<resources>
+    <color name="merah">#C4181E</color>
+    <color name="biru">#1264B0</color>
+    <color name="rekam">#E3262D</color>
+    <color name="putih">#FFFFFF</color>
+    <color name="kertas">#FFFFFF</color>
+    <color name="tinta">#141A26</color>
+    <color name="samar">#4D5669</color>
+    <color name="garis">#D5DAE3</color>
+    <color name="isian">#EDF0F5</color>
+    <color name="sentuh">#26141A26</color>
+</resources>

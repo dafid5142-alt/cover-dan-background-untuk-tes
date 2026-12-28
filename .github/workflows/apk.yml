@@ -1,0 +1,179 @@
+name: APK Salin Rupa
+
+on:
+  push:
+    branches: [salin-rupa]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: salin-rupa
+  cancel-in-progress: true
+
+jobs:
+  bangun:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Daftar muka di Java dan JavaScript harus sama
+        run: node uji/samakan.cjs
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v5
+
+      - name: Huruf Archivo (hanya bila belum ada di repo)
+        run: |
+          F=app/src/main/assets/app/huruf/archivo.ttf
+          if [ ! -f "$F" ]; then
+            mkdir -p "$(dirname "$F")" huruf-baru
+            curl -fsSL -o /tmp/penuh.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/archivo/Archivo%5Bwdth%2Cwght%5D.ttf"
+            curl -fsSL -o huruf-baru/OFL.txt "https://raw.githubusercontent.com/google/fonts/main/ofl/archivo/OFL.txt"
+            python3 -m venv /tmp/v && /tmp/v/bin/pip -q install fonttools brotli
+            /tmp/v/bin/fonttools varLib.instancer /tmp/penuh.ttf wght=400:800 wdth=100:125 -o /tmp/sempit.ttf
+            /tmp/v/bin/pyftsubset /tmp/sempit.ttf --unicodes="U+0020-007E,U+00A0-017F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2030,U+2032,U+2033,U+2039,U+203A,U+20AC,U+2122,U+2190-2193,U+2212" --layout-features='kern,liga,mark,mkmk,ccmp,locl,tnum,lnum' --output-file="$F"
+            cp "$F" huruf-baru/
+          fi
+          ls -la "$(dirname "$F")"
+
+      - name: Uji, periksa, dan bangun
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease :pelayan:assembleDebug --no-daemon --stacktrace
+
+      - name: Kumpulkan hasil
+        if: always()
+        run: |
+          mkdir -p keluar
+          cp app/build/outputs/apk/release/app-release.apk keluar/SalinRupa-ci.apk || true
+          cp uji/pelayan/build/outputs/apk/debug/*.apk keluar/pelayan.apk || true
+          cp app/build/reports/lint-results-release.txt keluar/lint.txt || true
+          cp app/build/outputs/mapping/release/mapping.txt keluar/ || true
+          cp "$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)lib/apksigner.jar" keluar/ || true
+          [ -d huruf-baru ] && cp -r huruf-baru keluar/ || true
+          ls -la keluar
+
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: bangun
+          path: keluar
+
+  uji:
+    needs: bangun
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: 35
+            ringkas: 0
+          - api: 28
+            ringkas: 1
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: bangun
+          path: keluar
+
+      - name: Izinkan KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Kamera virtual berisi wajah buatan
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg v4l-utils || true
+          sudo apt-get install -y -qq "linux-headers-$(uname -r)" "linux-modules-extra-$(uname -r)" || true
+          sudo apt-get install -y -qq v4l2loopback-dkms || true
+          sudo modprobe v4l2loopback devices=1 video_nr=0 card_label="Kamera uji" exclusive_caps=1 || true
+          uname -r; ls -la /dev/video* || true
+          if [ -e /dev/video0 ]; then
+            sudo chmod 666 /dev/video0
+            echo 0 > /tmp/putar
+            nohup python3 uji/umpan.py app/src/main/assets/app/contoh.mp4 /dev/video0 > /tmp/umpan.log 2>&1 &
+            sleep 8; cat /tmp/umpan.log; v4l2-ctl -d /dev/video0 --all | head -40 || true
+            echo "DEPAN=webcam0" >> "$GITHUB_ENV"
+          else
+            echo "DEPAN=emulated" >> "$GITHUB_ENV"
+          fi
+
+      - name: Gambar wajah di ruang virtual (kamera belakang)
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install emulator > /dev/null || true
+          R="$ANDROID_HOME/emulator/resources"
+          ls "$R" | head -40 || true
+          ffmpeg -y -loglevel error -ss 1 -i app/src/main/assets/app/contoh.mp4 -frames:v 1 /tmp/wajah.png
+          if [ -f "$R/Toren1BD.posters" ]; then
+            cp /tmp/wajah.png "$R/wajah.png"
+            { printf 'poster wajah\nsize 1.1 1.95\nposition 0 0 -1.6\nrotation 0 0 0\ndefault wajah.png\n\n'; cat "$R/Toren1BD.posters"; } > /tmp/p && cp /tmp/p "$R/Toren1BD.posters"
+            head -12 "$R/Toren1BD.posters"
+          fi
+
+      - name: Uji di emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          APK: keluar/SalinRupa-ci.apk
+          PELAYAN: keluar/pelayan.apk
+          HASIL: hasil/api${{ matrix.api }}
+          RINGKAS: ${{ matrix.ringkas }}
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          heap-size: 512M
+          disk-size: 4096M
+          force-avd-creation: false
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-front ${{ env.DEPAN }} -camera-back virtualscene
+          script: WEBCAM=$DEPAN node uji/emulator.cjs
+
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: hasil-${{ matrix.api }}
+          path: hasil
+
+  kirim:
+    needs: [bangun, uji]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: semua
+
+      - name: Taruh hasil di cabang salin-rupa-hasil
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd semua
+          find . -type f | head -200
+          git init -q -b salin-rupa-hasil
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Hasil uji ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" salin-rupa-hasil

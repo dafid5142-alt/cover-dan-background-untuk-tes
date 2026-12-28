@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Dasar" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/kertas</item>
+        <item name="android:colorAccent">@color/biru</item>
+        <item name="android:colorPrimary">@color/tinta</item>
+        <item name="android:colorPrimaryDark">@color/tinta</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">#66000000</item>
+        <item name="android:colorControlHighlight">@color/sentuh</item>
+    </style>
+    <style name="Tema" parent="Dasar"/>
+</resources>

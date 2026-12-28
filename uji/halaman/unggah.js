@@ -1,0 +1,1 @@
+for(const id of ['f','g'])document.getElementById(id).onchange=async e=>{const b=e.target.files[0];if(!b){window.__berkas={kosong:1};return;}const o={dari:id,n:b.name,s:b.size,t:b.type};window.__buf=b;if(/^image/.test(b.type)){const i=document.getElementById('i');i.src=URL.createObjectURL(b);await i.decode();o.w=i.naturalWidth;o.h=i.naturalHeight;}window.__berkas=o;};

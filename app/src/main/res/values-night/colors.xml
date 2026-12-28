@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="rekam">#FF5A5F</color>
+    <color name="kertas">#0E1420</color>
+    <color name="tinta">#F3F5F9</color>
+    <color name="samar">#AAB4C6</color>
+    <color name="garis">#2A3448</color>
+    <color name="isian">#1C2536</color>
+    <color name="sentuh">#33F3F5F9</color>
+</resources>

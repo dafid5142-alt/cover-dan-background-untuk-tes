@@ -49,7 +49,7 @@ jobs:
       - name: Uji, periksa, dan bangun
         run: |
           chmod +x gradlew
-          ./gradlew :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease :pelayan:assembleDebug --no-daemon --stacktrace
+          ./gradlew :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease :pelayan:assembleDebug --no-daemon
 
       - name: Kumpulkan hasil
         if: always()

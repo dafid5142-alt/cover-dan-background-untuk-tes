@@ -423,7 +423,7 @@ final class Tab {
             buat();
             memuat = false;
             galatJudul = "Halaman berhenti";
-            galatIsi = d.didCrash() ? "Halaman ini mogok." : "Android menutup halaman ini karena memori hampir habis.";
+            galatIsi = "Halaman ini mogok atau ditutup Android karena memori hampir habis. Muat ulang untuk membukanya lagi.";
             p.segarkan(Tab.this);
             return true;
         }

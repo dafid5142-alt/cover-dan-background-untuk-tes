@@ -38,7 +38,6 @@
     <application
         android:label="@string/nama"
         android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher"
         android:theme="@style/Tema"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/cadangan"

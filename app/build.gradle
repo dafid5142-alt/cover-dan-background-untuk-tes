@@ -42,6 +42,12 @@ android {
         disable 'GradleDependency', 'AndroidGradlePluginVersion', 'OldTargetApi', 'SetTextI18n', 'HardcodedText'
     }
 
+    packaging {
+        resources {
+            excludes += ['kotlin/**', 'DebugProbesKt.bin', 'META-INF/*.version', 'META-INF/**/LICENSE.txt', 'META-INF/com/android/build/gradle/app-metadata.properties']
+        }
+    }
+
     dependenciesInfo {
         includeInApk false
         includeInBundle false
